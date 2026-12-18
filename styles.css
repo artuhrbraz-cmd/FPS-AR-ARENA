@@ -353,3 +353,23 @@ html,body{min-height:100%;overscroll-behavior:none}
 .training-ammo strong i{font-size:.42em;letter-spacing:.4px}
 .reload-control.reloading{border-color:#d5f078;box-shadow:0 0 18px #d5f07855,inset 0 0 18px #d5f07822;animation:reloadPulse .42s ease-in-out infinite alternate}
 @keyframes reloadPulse{from{transform:scale(1)}to{transform:scale(1.055)}}
+
+ 
+/* v0.6.37 — aviso de instalação e opção permanente no menu */
+.install-entry .btn-icon{font-size:27px;color:var(--lime)}
+.install-entry{border-color:#d5f07866;background:linear-gradient(100deg,#1b2b22ed,#101a20e8)}
+.install-entry:before{background:var(--lime)}
+.install-entry.is-installed{opacity:.7;cursor:default}
+.install-notice{position:fixed;z-index:30;left:50%;top:max(18px,env(safe-area-inset-top));transform:translate(-50%,-18px);width:min(490px,calc(100vw - 28px));display:grid;grid-template-columns:58px 1fr auto;align-items:center;gap:13px;padding:15px 17px;background:linear-gradient(135deg,#101d25f5,#071018f5);border:1px solid #d5f078a8;box-shadow:0 14px 48px #000b,0 0 24px #d5f07820;opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s ease;backdrop-filter:blur(14px)}
+.install-notice.visible{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.install-notice[hidden],.install-help[hidden]{display:none}
+.install-notice>img{width:58px;height:58px;border:1px solid #d5f07880;border-radius:10px;background:#080b0e;padding:5px}
+.install-copy b{display:block;color:var(--lime);font:800 15px 'Barlow Condensed';letter-spacing:1.3px}
+.install-copy span{display:block;color:#c4d0d1;font-size:11px;line-height:1.35;margin-top:4px}
+.install-cta{min-height:42px;padding:0 15px;border:1px solid #d5f078;background:var(--lime);color:#10170c;font:900 13px 'Barlow Condensed';letter-spacing:1.2px}
+.install-close{position:absolute;right:5px;top:3px;border:0;background:transparent;color:#aebdc0;font-size:22px;line-height:24px;padding:0 5px}
+.install-help{position:fixed;inset:0;z-index:31;display:grid;place-items:center;padding:20px;background:#000b}
+.install-help-card{position:relative;width:min(410px,100%);padding:27px;background:linear-gradient(135deg,#101d25,#071018);border:1px solid #d5f07888;box-shadow:0 18px 55px #000a}
+.install-help-card h3{font:900 32px 'Barlow Condensed';margin:10px 0;color:#f1f4f1}
+.install-help-card p{color:#c0ccce;font-size:14px;line-height:1.5;margin:0 0 20px}
+@media(max-width:560px){.install-notice{grid-template-columns:45px 1fr auto;gap:9px;padding:13px 12px}.install-notice>img{width:45px;height:45px}.install-copy b{font-size:13px}.install-copy span{font-size:10px}.install-cta{padding:0 10px;min-height:38px;font-size:11px}}
