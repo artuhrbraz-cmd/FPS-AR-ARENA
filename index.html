@@ -1,28 +1,12 @@
 <!doctype html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#080d12"><title>FPS AR Arena — Protótipo 0.1</title>
-<link rel="stylesheet" href="styles.css">
-<script src="https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.js" crossorigin="anonymous"></script>
-</head>
-<body>
-<main class="app">
-<header><div class="brand"><span class="dot"></span><div><strong>FPS <i>AR</i> ARENA</strong><small>PROTÓTIPO DE CAMPO · v0.1</small></div></div><div class="status" id="status">SISTEMA EM ESPERA</div></header>
-<section class="stage" id="stage">
-<video id="camera" autoplay playsinline muted></video><canvas id="overlay"></canvas>
-<div class="scanline"></div>
-<div class="top-hud"><span>CAM 01 / REAR</span><span id="fps">-- FPS</span></div>
-<div class="reticle"><span></span></div>
-<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
-<div class="bottom-hud"><span id="vision">VISÃO: DESLIGADA</span><span id="target">ALVOS: 0</span></div>
-<div class="intro" id="intro"><div class="cross">＋</div><h1>ARENA DE TESTE</h1><p>Ative a câmera para iniciar a calibração do ambiente.</p></div>
-<div class="hit" id="hit">×</div>
-</section>
-<section class="scorebar"><div><small>PONTUAÇÃO</small><strong id="score">0000</strong></div><div><small>ACERTOS</small><strong id="hits">00</strong></div><div><small>PRECISÃO</small><strong id="accuracy">0%</strong></div><div><small>MUNIÇÃO</small><strong id="ammo">∞</strong></div></section>
-<section class="controls"><button class="primary" id="start">ATIVAR CÂMERA</button><button id="fire" disabled>DISPARAR</button><button id="reset">REINICIAR</button></section>
-<p class="notice" id="notice">A câmera e o reconhecimento são processados neste aparelho. Nenhum vídeo é enviado para um servidor.</p>
-<details><summary>Sobre esta versão</summary><p>Esta é a primeira prova técnica: câmera traseira, detecção corporal experimental e HUD de pontuação. Ainda não há multiplayer, salas online, armas reais ou validação competitiva de acertos. O disparo é um teste local de mira sobre os pontos corporais detectados.</p></details>
-<footer>FPS AR ARENA · PROJETO INDEPENDENTE</footer>
-</main><script src="app.js"></script>
-</body></html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#080b0e"><title>FPS AR ARENA</title><link rel="stylesheet" href="styles.css"><script src="https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.js" crossorigin="anonymous"></script></head>
+<body><div class="grain"></div>
+<header class="top"><div class="brand"><span class="mark">A</span><div><b>FPS <em>AR</em> ARENA</b><small>TACTICAL AUGMENTED COMBAT</small></div></div><div class="topright"><span class="online"><i></i> SISTEMA ONLINE</span><span class="profile">OPERADOR <b>01</b></span></div></header>
+<main>
+<section id="home" class="screen home active"><div class="hero"><div class="hero-copy"><div class="eyebrow"><span>SEASON 01</span><span class="line"></span><span>EARLY ACCESS</span></div><div class="kicker">A REALIDADE É O CAMPO DE BATALHA</div><h1>ENTRE NA<br><strong>ARENA.</strong></h1><p>Um novo tipo de combate. O seu ambiente, seus movimentos e seus adversários fazem parte da partida.</p><button class="cta" id="enter">INICIAR OPERAÇÃO <b>↗</b></button><div class="hero-foot"><span>01 / EXPERIENCE</span><span>REALITY IS YOUR BATTLEFIELD</span></div></div><div class="operator"><div class="halo"></div><div class="soldier"><div class="helmet"></div><div class="head"></div><div class="torso"></div><div class="vest"></div><div class="arm a1"></div><div class="arm a2"></div></div><div class="op-label"><b>GHOST UNIT</b><small>AR FIELD OPERATIVE</small></div><div class="vertical">FPS AR ARENA · FIELD DIVISION</div></div><div class="hero-index">01<span>—</span>05</div></div><nav class="mainnav"><button class="navitem selected" data-page="home"><small>01</small> INÍCIO</button><button class="navitem" data-page="modes"><small>02</small> MODOS</button><button class="navitem" data-page="armory"><small>03</small> ARMAMENTO</button><button class="navitem" data-page="profile"><small>04</small> OPERADOR</button><span class="build">BUILD 0.2.0 / WEB</span></nav></section>
+<section id="modes" class="screen sub"><div class="subhead"><span>DEPLOYMENT / 02</span><h2>SELECIONE A <em>OPERAÇÃO</em></h2><p>Escolha como deseja entrar em campo.</p></div><div class="modegrid"><article class="modecard featured"><div class="mode-no">01 / SOLO</div><div class="modeart targetart">◎</div><div><h3>CAMPO DE TREINAMENTO</h3><p>Teste a câmera, reconhecimento corporal e sistema de mira em seu próprio ambiente.</p></div><button class="modebtn" id="training">INICIAR TREINAMENTO ↗</button></article><article class="modecard locked"><div class="mode-no">02 / PVP</div><div class="modeart">⌁</div><div><h3>MULTIPLAYER</h3><p>Confronte outros operadores em salas privadas.</p></div><button class="modebtn" disabled>EM DESENVOLVIMENTO</button></article></div><button class="back" data-page="home">← VOLTAR AO MENU</button></section>
+<section id="armory" class="screen sub"><div class="subhead"><span>ARSENAL / 03</span><h2>SEU EQUIPAMENTO</h2><p>Personalização visual e sistema de armamento serão adicionados nas próximas versões.</p></div><div class="featurepanel"><div class="weapon-silhouette">╱╲━━━━━━</div><div><span class="tag">LOADOUT 01</span><h3>CONFIGURAÇÃO PADRÃO</h3><p>O combate atual utiliza disparo virtual por toque na tela.</p></div></div><button class="back" data-page="home">← VOLTAR AO MENU</button></section>
+<section id="profile" class="screen sub"><div class="subhead"><span>IDENTIDADE / 04</span><h2>OPERADOR <em>01</em></h2><p>Perfil local de teste. Sistema de contas será integrado posteriormente.</p></div><div class="featurepanel"><div class="avatar">01</div><div><span class="tag">RECRUTA</span><h3>OPERADOR ANÔNIMO</h3><p>STATUS: PRONTO PARA OPERAÇÃO</p></div></div><button class="back" data-page="home">← VOLTAR AO MENU</button></section>
+<section id="loading" class="screen loading"><div class="loadmark">A</div><span class="tag">FPS AR ARENA / FIELD SYSTEM</span><h2>PREPARANDO <em>OPERAÇÃO</em></h2><p id="loadtext">INICIALIZANDO SISTEMAS...</p><div class="loadtrack"><i id="loadbar"></i></div><small>CALIBRAÇÃO DO AMBIENTE · NÃO MOVA O DISPOSITIVO</small></section>
+<section id="game" class="screen game"><div class="gamebar"><b>FPS <em>AR</em> ARENA</b><span id="gamestatus">CAMPO DE TREINAMENTO</span><button id="exit">✕ SAIR</button></div><div class="stage"><video id="camera" autoplay playsinline muted></video><canvas id="overlay"></canvas><div class="vignette"></div><div class="reticle"><i></i></div><div class="corners"><i></i><i></i><i></i><i></i></div><div class="hudtop"><span>CAM 01 / REAR</span><span id="fps">-- FPS</span></div><div class="hudbottom"><span id="vision">VISÃO: AGUARDANDO</span><span id="target">ALVOS: 0</span></div><div class="gameintro" id="gameintro"><h2>CAMPO DE TREINAMENTO</h2><p>Permita o acesso à câmera para mapear o ambiente.</p><button id="startcam" class="cta">ATIVAR CÂMERA ↗</button><small id="camnotice">O processamento acontece localmente no aparelho.</small></div><div class="hit" id="hit">×</div><div class="game-score"><div><small>PONTUAÇÃO</small><b id="score">0000</b></div><div><small>ACERTOS</small><b id="hits">00</b></div><div><small>PRECISÃO</small><b id="accuracy">0%</b></div></div><button id="fire" class="fire" disabled>DISPARAR</button></div><div class="gamefoot"><span>FPS AR ARENA · TRAINING SIMULATION</span><span>USE APENAS DISPAROS VIRTUAIS</span></div></section>
+</main><script src="app.js"></script></body></html>
