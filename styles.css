@@ -348,3 +348,8 @@ html,body{min-height:100%;overscroll-behavior:none}
  68%{opacity:1;transform:translate3d(var(--dx68),var(--dy68),0) rotate(calc(var(--spin)*.76)) scale(var(--scale68));animation-timing-function:cubic-bezier(.28,.48,.62,1)}
  100%{opacity:1;transform:translate3d(var(--dx),var(--dy),0) rotate(var(--spin)) scale(var(--end-scale))}
 }
+
+/* v0.6.33 — estado visual da recarga */
+.training-ammo strong i{font-size:.42em;letter-spacing:.4px}
+.reload-control.reloading{border-color:#d5f078;box-shadow:0 0 18px #d5f07855,inset 0 0 18px #d5f07822;animation:reloadPulse .42s ease-in-out infinite alternate}
+@keyframes reloadPulse{from{transform:scale(1)}to{transform:scale(1.055)}}
