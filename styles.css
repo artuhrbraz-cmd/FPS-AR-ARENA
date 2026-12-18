@@ -235,3 +235,25 @@ html,body{min-height:100%;overscroll-behavior:none}
  68%{translate:0 15px;scale:1.055;rotate:-.7deg}
  100%{translate:0 0;scale:1;rotate:0}
 }
+
+
+/* v0.6.23 — elevar o enquadramento e deslocar a arma para a direita no recuo */
+.training-weapon{
+ bottom:-7vh!important;
+}
+@media(orientation:portrait){
+ .training-weapon{bottom:-2vh!important}
+}
+@media(max-height:440px) and (orientation:landscape){
+ .training-weapon{bottom:-7vh!important}
+}
+.training-weapon.weapon-fire{
+ animation:weaponRecoilRightV0623 .30s cubic-bezier(.16,.78,.25,1) both!important;
+}
+@keyframes weaponRecoilRightV0623{
+ 0%{translate:0 0;rotate:0;scale:1}
+ 16%{translate:8px 5px;rotate:1.5deg;scale:1.025}
+ 42%{translate:29px 15px;rotate:4.5deg;scale:1.055}
+ 66%{translate:19px 10px;rotate:3deg;scale:1.035}
+ 100%{translate:0 0;rotate:0;scale:1}
+}
