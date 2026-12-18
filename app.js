@@ -42,28 +42,32 @@ function playSfx(kind){
   setTimeout(()=>{tone(54,.16,'sine',.24,-20);},32);
  }
  else if(kind==='reload'){
-  // Sequência mecânica curta: trava/liberação, retirada, inserção, assentamento e ferrolho.
+  // Foley sintético em camadas: liberação do carregador, retirada, encaixe e acionamento mecânico.
   const c=audioReady();if(!c)return;const base=c.currentTime;
-  const click=(at,bright=1,weight=1)=>{
-   const t=base+at;
-   const n=Math.floor(c.sampleRate*.055),buf=c.createBuffer(1,n,c.sampleRate),d=buf.getChannelData(0);
-   for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2);
-   const src=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();
-   src.buffer=buf;f.type='bandpass';f.frequency.value=bright?2800:850;f.Q.value=bright?1.8:.9;
-   g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.12*weight,t+.002);g.gain.exponentialRampToValueAtTime(.0001,t+.052);
+  const metal=(at,freq=1250,weight=1,decay=.07)=>{
+   const t=base+at,o=c.createOscillator(),g=c.createGain(),f=c.createBiquadFilter();
+   o.type='triangle';o.frequency.setValueAtTime(freq,t);o.frequency.exponentialRampToValueAtTime(Math.max(90,freq*.32),t+decay);
+   f.type='bandpass';f.frequency.value=Math.min(4200,freq*1.25);f.Q.value=1.35;
+   g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.13*weight,t+.003);g.gain.exponentialRampToValueAtTime(.0001,t+decay);
+   o.connect(f);f.connect(g);g.connect(audioSfxGain);o.start(t);o.stop(t+decay+.01);
+  };
+  const rustle=(at,duration=.16,volume=.045,frequency=1250)=>{
+   const t=base+at,n=Math.floor(c.sampleRate*duration),buf=c.createBuffer(1,n,c.sampleRate),d=buf.getChannelData(0);
+   for(let i=0;i<n;i++){const env=Math.pow(1-i/n,1.6);d[i]=(Math.random()*2-1)*env;}
+   const src=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();src.buffer=buf;f.type='bandpass';f.frequency.value=frequency;f.Q.value=.8;
+   g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(volume,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+duration);
    src.connect(f);f.connect(g);g.connect(audioSfxGain);src.start(t);
-   const o=c.createOscillator(),og=c.createGain();o.type='triangle';o.frequency.setValueAtTime(bright?1450:210,t);o.frequency.exponentialRampToValueAtTime(bright?430:78,t+.045);
-   og.gain.setValueAtTime(.0001,t);og.gain.exponentialRampToValueAtTime(.095*weight,t+.003);og.gain.exponentialRampToValueAtTime(.0001,t+.065);
-   o.connect(og);og.connect(audioSfxGain);o.start(t);o.stop(t+.075);
   };
-  const thump=(at,weight=1)=>{
-   const t=base+at,o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.setValueAtTime(125,t);o.frequency.exponentialRampToValueAtTime(48,t+.105);
-   g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.22*weight,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+.13);
-   o.connect(g);g.connect(audioSfxGain);o.start(t);o.stop(t+.14);
+  const thud=(at,weight=1)=>{
+   const t=base+at,o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.setValueAtTime(105,t);o.frequency.exponentialRampToValueAtTime(42,t+.12);
+   g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.2*weight,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+.15);
+   o.connect(g);g.connect(audioSfxGain);o.start(t);o.stop(t+.16);
   };
-  click(0,1,.9);click(.16,0,1.05);thump(.34,.55);
-  click(.58,0,1.2);thump(.61,.9);click(.78,1,.85);
-  click(1.02,1,1.15);click(1.13,0,.75);
+  metal(0,1550,.72,.045);rustle(.08,.12,.025,1900);
+  metal(.22,620,1,.12);rustle(.27,.2,.04,850);
+  metal(.56,980,.8,.085);thud(.61,.72);metal(.72,1780,.72,.05);
+  rustle(.91,.1,.025,2200);metal(1.04,1180,.9,.07);
+  metal(1.18,420,1.05,.13);thud(1.2,.82);metal(1.34,1620,.82,.055);
  }
 }
 
@@ -128,22 +132,22 @@ $('vibrationToggle').onchange=e=>localStorage.setItem('fpsar_vibration',e.target
 $('quality').onchange=e=>localStorage.setItem('fpsar_quality',e.target.value);
 try{$('soundToggle').checked=localStorage.getItem('fpsar_sound')!=='0';$('vibrationToggle').checked=localStorage.getItem('fpsar_vibration')!=='0';const mv=localStorage.getItem('fpsar_music_volume'),sv=localStorage.getItem('fpsar_sfx_volume');if(mv!==null)$('musicVolume').value=mv;if(sv!==null)$('sfxVolume').value=sv;$('musicVolumeValue').textContent=$('musicVolume').value+'%';$('sfxVolumeValue').textContent=$('sfxVolume').value+'%';$('musicVolume').style.setProperty('--volume-progress',$('musicVolume').value+'%');$('sfxVolume').style.setProperty('--volume-progress',$('sfxVolume').value+'%');const savedQuality=localStorage.getItem('fpsar_quality');if(savedQuality)$('quality').value=savedQuality;}catch(e){}
 if(location.search.includes('room=')){const code=new URLSearchParams(location.search).get('room');$('joinCode').value=(code||'').toUpperCase();show('join');}
-let cameraStream=null,ammo=30,reserve=120,reloading=false,toastTimer;
+let cameraStream=null,ammo=30,reserveMags=10,reloading=false,toastTimer;
 function toast(msg){const el=$('trainingToast');el.textContent=msg;el.classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('visible'),1500);}
 async function enterTraining(){show('training');$('cameraStatus').textContent='SOLICITANDO ACESSO À CÂMERA';try{if(!navigator.mediaDevices?.getUserMedia)throw new Error('Câmera indisponível. Abra o jogo em HTTPS no Chrome.');cameraStream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}}});$('trainingCamera').srcObject=cameraStream;await $('trainingCamera').play();$('cameraStatus').textContent='CÂMERA ATIVA · AMBIENTE REAL';}catch(err){$('cameraStatus').textContent='CÂMERA NÃO DISPONÍVEL';toast(err.name==='NotAllowedError'?'Permita o acesso à câmera para jogar.':(err.message||'Não foi possível abrir a câmera.'));}}
 $('trainingBtn').onclick=enterTraining;
 function stopTraining(){if(cameraStream){cameraStream.getTracks().forEach(t=>t.stop());cameraStream=null;}$('trainingCamera').srcObject=null;show('home');}
 $('trainingBack').onclick=stopTraining;
-function updateAmmo(){$('ammoCount').innerHTML='∞ <i>/ ∞</i>';}
+function updateAmmo(){$('ammoCount').innerHTML=ammo+' <i>/ '+reserveMags+' PENTES</i>';}
 let autoFireTimer=null;
 
 function ejectCasing(){const layer=$('casingLayer');if(!layer)return;const shell=document.createElement('span');shell.className='spent-casing';const fall=window.innerHeight*(.82+Math.random()*.68);const dx=125+Math.random()*205;const arc=-(105+Math.random()*65);const drift=(Math.random()*54-27);const spin=(520+Math.random()*650)*(Math.random()<.5?-1:1);const variation=Math.random();shell.style.setProperty('--sx',(53+Math.random()*7)+'%');shell.style.setProperty('--sy',(64+Math.random()*7)+'%');shell.style.setProperty('--dx',dx.toFixed(1)+'px');shell.style.setProperty('--dx10',(dx*.19+drift*.08).toFixed(1)+'px');shell.style.setProperty('--dx35',(dx*.48+drift*.32).toFixed(1)+'px');shell.style.setProperty('--dx68',(dx*.78+drift*.72).toFixed(1)+'px');shell.style.setProperty('--dy',fall.toFixed(1)+'px');shell.style.setProperty('--dy10',(-12-variation*10).toFixed(1)+'px');shell.style.setProperty('--dy35',arc.toFixed(1)+'px');shell.style.setProperty('--dy68',(fall*.43).toFixed(1)+'px');shell.style.setProperty('--spin',spin.toFixed(1)+'deg');shell.style.setProperty('--scale35',(1.05+variation*.08).toFixed(2));shell.style.setProperty('--scale68',(1.02+variation*.12).toFixed(2));shell.style.setProperty('--end-scale',(0.82+variation*.28).toFixed(2));shell.style.setProperty('--flight',(1.12+Math.random()*.28)+'s');layer.appendChild(shell);shell.addEventListener('animationend',()=>shell.remove(),{once:true});}
-function fireOnce(){playSfx('shot');ejectCasing();$('ammoState').textContent='MUNIÇÃO INFINITA';$('fireBtn').classList.add('firing');const weapon=$('trainingWeapon');weapon.classList.remove('weapon-fire');void weapon.offsetWidth;weapon.classList.add('weapon-fire');setTimeout(()=>weapon.classList.remove('weapon-fire'),220);if(navigator.vibrate&&localStorage.getItem('fpsar_vibration')!=='0')navigator.vibrate(20);setTimeout(()=>$('fireBtn').classList.remove('firing'),100);setTimeout(()=>{if(!autoFireTimer)$('ammoState').textContent='MUNIÇÃO INFINITA';},140);}
+function fireOnce(){if(reloading)return false;if(ammo<=0){stopAutoFire();$('ammoState').textContent='SEM MUNIÇÃO · RECARREGUE';toast('PENTE VAZIO · RECARREGUE');return false;}ammo--;updateAmmo();playSfx('shot');ejectCasing();$('ammoState').textContent=ammo===0?'PENTE VAZIO':'DISPARO';$('fireBtn').classList.add('firing');const weapon=$('trainingWeapon');weapon.classList.remove('weapon-fire');void weapon.offsetWidth;weapon.classList.add('weapon-fire');setTimeout(()=>weapon.classList.remove('weapon-fire'),220);if(navigator.vibrate&&localStorage.getItem('fpsar_vibration')!=='0')navigator.vibrate(20);setTimeout(()=>$('fireBtn').classList.remove('firing'),100);setTimeout(()=>{if(!autoFireTimer&&ammo>0)$('ammoState').textContent='PRONTO';},140);return true;}
 function stopAutoFire(){if(autoFireTimer){clearInterval(autoFireTimer);autoFireTimer=null;}}
 $('fireBtn').addEventListener('pointerdown',e=>{e.preventDefault();if(autoFireTimer||reloading)return;fireOnce();autoFireTimer=setInterval(fireOnce,145);});
 ['pointerup','pointercancel','pointerleave','lostpointercapture'].forEach(type=>$('fireBtn').addEventListener(type,stopAutoFire));
 window.addEventListener('pointerup',stopAutoFire);window.addEventListener('blur',stopAutoFire);
-$('reloadBtn').onclick=()=>{toast('MUNIÇÃO INFINITA · NÃO PRECISA RECARREGAR');$('ammoState').textContent='MUNIÇÃO INFINITA';};
+$('reloadBtn').onclick=()=>{if(reloading||ammo===30)return;if(reserveMags<=0){reserveMags=10;toast('RESERVA DE TREINO REABASTECIDA');}reloading=true;stopAutoFire();$('ammoState').textContent='RECARREGANDO';$('reloadBtn').classList.add('reloading');playSfx('reload');setTimeout(()=>{reserveMags--;ammo=30;reloading=false;$('reloadBtn').classList.remove('reloading');updateAmmo();$('ammoState').textContent='PRONTO';toast('PENTE INSERIDO');},1450);};
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
 
 /* Interface de acerto para ser chamada pelo sistema de alvos quando houver colisão confirmada. */
