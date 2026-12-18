@@ -294,3 +294,18 @@ html,body{min-height:100%;overscroll-behavior:none}
 .training-weapon{bottom:2vh!important}
 @media(orientation:portrait){.training-weapon{bottom:3vh!important}}
 @media(max-height:440px) and (orientation:landscape){.training-weapon{bottom:2vh!important}}
+
+
+/* v0.6.29 — cápsulas em trajetória contínua, sem ressalto/colisão visual */
+.spent-casing{
+ opacity:1!important;
+ animation-name:casingNoBounceV0629!important;
+ animation-timing-function:cubic-bezier(.18,.58,.28,1)!important;
+ animation-fill-mode:forwards!important;
+}
+@keyframes casingNoBounceV0629{
+ 0%{opacity:1;transform:translate3d(0,0,0) rotate(0deg) rotateX(0deg) rotateY(0deg) scale(1)}
+ 28%{opacity:1;transform:translate3d(calc(var(--dx)*.22),calc(var(--dy)*.12),calc(var(--depth)*.28)) rotate(calc(var(--spin)*.28)) rotateX(100deg) rotateY(calc(var(--tilt)*.28)) scale(1.08)}
+ 62%{opacity:1;transform:translate3d(calc(var(--dx)*.61),calc(var(--dy)*.52),calc(var(--depth)*.64)) rotate(calc(var(--spin)*.62)) rotateX(245deg) rotateY(calc(var(--tilt)*.62)) scale(1.04)}
+ 100%{opacity:1;transform:translate3d(var(--dx),var(--dy),var(--depth)) rotate(var(--spin)) rotateX(390deg) rotateY(var(--tilt)) scale(var(--end-scale))}
+}
