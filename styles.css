@@ -156,3 +156,17 @@ html,body{min-height:100%;overscroll-behavior:none}
  mix-blend-mode:normal!important;
  filter:brightness(.9) contrast(1.24) saturate(1.08) drop-shadow(0 12px 18px #000e)!important;
 }
+
+/* v0.6.13 — mira alinhada ao cano, recorte transparente e volumes */
+.training-weapon{
+ left:calc(50% + 4.2vw)!important;
+ right:auto!important;
+ mix-blend-mode:normal!important;
+ opacity:1!important;
+ filter:brightness(.92) contrast(1.22) saturate(1.06) drop-shadow(0 12px 18px #000e)!important;
+}
+@media(orientation:portrait){.training-weapon{left:calc(50% + 4vw)!important}}
+.volume-setting{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(130px,42%);gap:8px 18px!important}
+.volume-setting>span{grid-column:1/-1;display:grid;grid-template-columns:1fr auto;align-items:center}
+.volume-setting>span small{grid-column:1/-1}
+.volume-slider{width:100%;accent-color:var(--lime);cursor:pointer}
