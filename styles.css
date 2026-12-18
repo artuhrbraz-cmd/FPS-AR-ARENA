@@ -268,3 +268,15 @@ html,body{min-height:100%;overscroll-behavior:none}
 .spent-casing{position:absolute;left:var(--sx);top:var(--sy);width:6px;height:15px;border-radius:3px 3px 2px 2px;background:linear-gradient(90deg,#49300d 0%,#bd9340 20%,#f7dc83 46%,#98702a 74%,#3b280c 100%);border:1px solid #e6c36a;box-shadow:0 2px 5px #000c,inset 0 0 2px #fff9;transform-origin:50% 50%;animation:casingFlight var(--flight) cubic-bezier(.18,.65,.28,1) forwards;will-change:transform,opacity}
 .spent-casing:after{content:'';position:absolute;left:-2px;right:-2px;bottom:-2px;height:3px;border-radius:50%;background:#e6c36a;border:1px solid #624719}
 @keyframes casingFlight{0%{opacity:1;transform:translate3d(0,0,0) rotate(0) rotateX(0) scale(1)}13%{transform:translate3d(12px,-17px,0) rotate(105deg) rotateX(38deg) scale(1.08)}34%{transform:translate3d(calc(var(--dx)*.48),var(--arc),0) rotate(calc(var(--spin)*.42)) rotateX(115deg) scale(1.12)}57%{transform:translate3d(calc(var(--dx)*.82),calc(var(--dy)*.42),0) rotate(calc(var(--spin)*.76)) rotateX(205deg) scale(1.02)}73%{transform:translate3d(var(--dx),calc(var(--dy)*.78),0) rotate(var(--spin)) rotateX(280deg) scale(.96)}82%{transform:translate3d(calc(var(--dx)*1.02),calc(var(--dy)*.94),0) rotate(calc(var(--spin)*1.12)) rotateX(330deg) scale(.9)}89%{transform:translate3d(calc(var(--dx)*.98),calc(var(--dy)*.82),0) rotate(calc(var(--spin)*1.27)) rotateX(380deg) scale(.88)}94%{transform:translate3d(calc(var(--dx)*1.06),var(--dy),0) rotate(calc(var(--spin)*1.38)) rotateX(420deg) scale(.85)}100%{opacity:0;transform:translate3d(calc(var(--dx)*1.07),calc(var(--dy)*.96),0) rotate(calc(var(--spin)*1.52)) rotateX(455deg) scale(.82)}}
+
+
+/* v0.6.26 — estojos em queda contínua, sem fade e com profundidade variável */
+.casing-layer{perspective:850px;perspective-origin:50% 50%;transform-style:preserve-3d}
+.spent-casing{opacity:1!important;animation:casingContinuousV0626 var(--flight) linear forwards!important;transform-style:preserve-3d;backface-visibility:visible}
+@keyframes casingContinuousV0626{
+  0%{opacity:1;transform:translate3d(0,0,0) rotate(0deg) rotateX(0deg) rotateY(0deg) scale(1)}
+  13%{opacity:1;transform:translate3d(12px,-22px,calc(var(--depth)*.12)) rotate(calc(var(--spin)*.13)) rotateX(55deg) rotateY(calc(var(--tilt)*.35)) scale(1.04)}
+  38%{opacity:1;transform:translate3d(calc(var(--dx)*.36),var(--arc),calc(var(--depth)*.48)) rotate(calc(var(--spin)*.48)) rotateX(165deg) rotateY(var(--tilt)) scale(1.12)}
+  68%{opacity:1;transform:translate3d(calc(var(--dx)*.73),calc(var(--dy)*.43),calc(var(--depth)*.82)) rotate(calc(var(--spin)*.82)) rotateX(285deg) rotateY(calc(var(--tilt)*-.6)) scale(1.08)}
+  100%{opacity:1;transform:translate3d(var(--dx),var(--dy),var(--depth)) rotate(var(--spin)) rotateX(460deg) rotateY(var(--tilt)) scale(var(--end-scale))}
+}
