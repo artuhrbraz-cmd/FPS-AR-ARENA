@@ -320,3 +320,14 @@ html,body{min-height:100%;overscroll-behavior:none}
 68%{opacity:1;transform:translate3d(var(--dx68),var(--dy68),var(--depth68)) rotate(calc(var(--spin)*.82)) rotateX(285deg) rotateY(calc(var(--tilt)*-.6)) scale(1.08)}
 100%{opacity:1;transform:translate3d(var(--dx),var(--dy),var(--depth)) rotate(var(--spin)) rotateX(460deg) rotateY(var(--tilt)) scale(var(--end-scale))}
 }
+
+
+/* v0.6.31 — estojos 2D com rotação no plano da tela e trajetória balística mais orgânica */
+.spent-casing{opacity:1!important;animation-name:casingFlight2DV0631!important;animation-timing-function:linear!important;animation-fill-mode:forwards!important;transform-style:flat!important;backface-visibility:visible!important;}
+@keyframes casingFlight2DV0631{
+0%{opacity:1;transform:translate3d(0,0,0) rotate(0deg) scale(1)}
+13%{opacity:1;transform:translate3d(var(--dx13),var(--dy13),0) rotate(calc(var(--spin)*.13)) scale(1.04)}
+38%{opacity:1;transform:translate3d(var(--dx38),var(--arc),0) rotate(calc(var(--spin)*.42)) scale(var(--scale38))}
+68%{opacity:1;transform:translate3d(var(--dx68),var(--dy68),0) rotate(calc(var(--spin)*.78)) scale(var(--scale68))}
+100%{opacity:1;transform:translate3d(var(--dx),var(--dy),0) rotate(var(--spin)) scale(var(--end-scale))}
+}
