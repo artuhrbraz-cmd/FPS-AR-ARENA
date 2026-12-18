@@ -118,3 +118,26 @@ html,body{min-height:100%;overscroll-behavior:none}
 @keyframes hitPop{0%{opacity:0;transform:translate(-50%,-50%) scale(.55)}18%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}72%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(.95)}}
 @media(orientation:portrait){.training-weapon{height:48vh!important;max-width:84vw!important;bottom:-1vh!important}}
 @media(max-height:440px) and (orientation:landscape){.training-weapon{height:68vh!important;max-width:68vw!important;bottom:-4vh!important}}
+
+/* v0.6.10 — arma mais baixa e totalmente opaca */
+.training-weapon{
+  left:50%!important;
+  right:auto!important;
+  bottom:-14vh!important;
+  height:70vh!important;
+  width:auto!important;
+  max-width:68vw!important;
+  max-height:none!important;
+  object-fit:contain!important;
+  object-position:center bottom!important;
+  transform:translateX(-50%)!important;
+  opacity:1!important;
+  mix-blend-mode:normal!important;
+  filter:brightness(1.18) contrast(1.22) saturate(1.08) drop-shadow(0 10px 16px #000b)!important;
+}
+@media(orientation:portrait){
+  .training-weapon{height:48vh!important;max-width:84vw!important;bottom:-8vh!important}
+}
+@media(max-height:440px) and (orientation:landscape){
+  .training-weapon{height:68vh!important;max-width:68vw!important;bottom:-13vh!important}
+}
