@@ -63,6 +63,8 @@ function playSfx(kind){
   hit(.92,.09,.16,2850,360);
  }
 
+}
+
 function playCasingDrop(){
  const c=audioReady();if(!c||!$('soundToggle')?.checked)return;const start=c.currentTime+.60;
  const strike=(at,freq,vol,dur)=>{const o=c.createOscillator(),g=c.createGain(),filter=c.createBiquadFilter();o.type='triangle';o.frequency.setValueAtTime(freq,start+at);o.frequency.exponentialRampToValueAtTime(Math.max(150,freq*.48),start+at+dur);filter.type='highpass';filter.frequency.value=1050;g.gain.setValueAtTime(.0001,start+at);g.gain.exponentialRampToValueAtTime(vol,start+at+.003);g.gain.exponentialRampToValueAtTime(.0001,start+at+dur);o.connect(filter);filter.connect(g);g.connect(audioSfxGain);o.start(start+at);o.stop(start+at+dur+.02);};
