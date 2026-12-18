@@ -389,3 +389,16 @@ html,body{min-height:100%;overscroll-behavior:none}
 @media(max-width:760px){.promo-copy{left:48%;max-width:48vw;padding:14px}.promo-copy h2{font-size:clamp(30px,5vw,48px)}.promo-copy p{font-size:8px}.promo-weapon{right:0;width:40vw;bottom:10%}.promo-actions{gap:6px}.promo-play,.promo-share{min-height:38px;padding:0 11px;font-size:11px}}
 @media(orientation:portrait){.promo-copy{left:5%;right:5%;top:3%;bottom:auto;max-width:none;padding:14px 16px}.promo-copy h2{font-size:clamp(38px,11vw,56px);margin:10px 0}.promo-copy p{max-width:100%;font-size:9px}.promo-weapon{width:min(70vw,390px);right:2%;bottom:2%}.promo-actions{margin-top:12px}.promo-foot{margin-top:8px}}
 @media(max-height:520px) and (orientation:landscape){.promo-copy{left:39%;bottom:12%;padding:12px;max-width:48vw}.promo-copy h2{font-size:38px;margin:8px 0}.promo-copy p{margin:5px 0}.promo-actions{margin-top:8px}.promo-foot{margin-top:6px;font-size:7px}.promo-weapon{width:35vw;bottom:5%}}
+
+/* v0.6.43 — menu com atmosfera cinematográfica e arma em idle */
+.backdrop{background-image:url('/warzone-bg.webp');animation:arenaDrift 34s ease-in-out infinite alternate;will-change:transform}
+.battle-haze{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden;opacity:.45;background:radial-gradient(ellipse at 72% 76%,#a6b2a51c 0,transparent 42%),linear-gradient(115deg,transparent 35%,#c2c9c90a 50%,transparent 67%);animation:hazeShift 18s ease-in-out infinite alternate}
+.battle-haze:before,.battle-haze:after{content:"";position:absolute;inset:-25%;background:radial-gradient(ellipse at 50% 55%,#bfc8c817 0,transparent 35%);filter:blur(24px);animation:smokeDrift 23s ease-in-out infinite alternate}
+.battle-haze:after{background:radial-gradient(ellipse at 70% 45%,#d0d6d40e 0,transparent 30%);animation-duration:31s;animation-direction:alternate-reverse}
+.promo-weapon{transform-origin:70% 80%;animation:weaponIdle 5.8s ease-in-out infinite;will-change:transform}
+.promo-weapon img{filter:drop-shadow(0 0 12px #b8c6c822)}
+@keyframes arenaDrift{0%{transform:scale(1.02) translate3d(0,0,0)}100%{transform:scale(1.075) translate3d(-.5%,.2%,0)}}
+@keyframes hazeShift{0%{opacity:.25;transform:translateX(-2%)}100%{opacity:.52;transform:translateX(2%)}}
+@keyframes smokeDrift{0%{transform:translate3d(-2%,1%,0) scale(.96)}100%{transform:translate3d(2%,-1%,0) scale(1.05)}}
+@keyframes weaponIdle{0%,100%{transform:translate3d(0,0,0) rotate(0deg)}25%{transform:translate3d(-3px,-4px,0) rotate(-.22deg)}55%{transform:translate3d(2px,2px,0) rotate(.16deg)}78%{transform:translate3d(1px,-2px,0) rotate(.08deg)}}
+@media(prefers-reduced-motion:reduce){.backdrop,.battle-haze,.battle-haze:before,.battle-haze:after,.promo-weapon{animation:none!important}}
