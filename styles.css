@@ -257,3 +257,13 @@ html,body{min-height:100%;overscroll-behavior:none}
  66%{translate:19px 10px;rotate:3deg;scale:1.035}
  100%{translate:0 0;rotate:0;scale:1}
 }
+
+
+/* v0.6.24 — ejeção visual de estojos e novo enquadramento */
+.training-weapon{bottom:-5vh!important}
+@media(orientation:portrait){.training-weapon{bottom:0vh!important}}
+@media(max-height:440px) and (orientation:landscape){.training-weapon{bottom:-5vh!important}}
+.casing-layer{position:absolute;inset:0;z-index:7;overflow:hidden;pointer-events:none}
+.spent-casing{position:absolute;left:var(--sx);top:var(--sy);width:7px;height:17px;border-radius:3px 3px 2px 2px;background:linear-gradient(90deg,#4d3511 0%,#d8b45a 22%,#f5df8c 48%,#8b6422 76%,#3d2a0e 100%);border:1px solid #f4d47a;box-shadow:0 1px 5px #000b, inset 0 0 2px #fff9;transform-origin:center;animation:casingFlight .72s cubic-bezier(.16,.72,.28,1) forwards}
+.spent-casing:after{content:'';position:absolute;left:-2px;right:-2px;bottom:-2px;height:3px;border-radius:50%;background:#f0d27a;border:1px solid #624719}
+@keyframes casingFlight{0%{opacity:1;transform:translate(0,0) rotate(0) scale(1)}35%{opacity:1;transform:translate(calc(var(--dx)*.48),calc(var(--dy)*-.62)) rotate(calc(var(--spin)*.55)) scale(1.08)}72%{opacity:1;transform:translate(var(--dx),calc(var(--dy)*.72)) rotate(var(--spin)) scale(.96)}88%{opacity:1;transform:translate(calc(var(--dx)*1.05),var(--dy)) rotate(calc(var(--spin)*1.25)) scale(.92)}100%{opacity:0;transform:translate(calc(var(--dx)*1.08),var(--dy)) rotate(calc(var(--spin)*1.4)) scale(.88)}}
