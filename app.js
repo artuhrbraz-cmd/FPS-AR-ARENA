@@ -151,7 +151,7 @@ function updateInstallMenu(){
  if(isInstalledApp()){button.querySelector('span:nth-child(2)').innerHTML='JOGO INSTALADO<small>FPS AR ARENA NO CELULAR</small>';button.querySelector('b').textContent='✓';button.disabled=true;button.classList.add('is-installed');}
 }
 function showInstallNotice(){
- if(isInstalledApp()||!deferredInstallPrompt)return;
+ if(isInstalledApp())return;
  const notice=$('installNotice');if(!notice)return;
  notice.hidden=false;requestAnimationFrame(()=>notice.classList.add('visible'));
 }
