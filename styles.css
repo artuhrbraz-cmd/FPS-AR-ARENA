@@ -100,3 +100,6 @@ html,body{min-height:100%;overscroll-behavior:none}
 @keyframes weaponReload{0%,100%{transform:translate3d(0,0,0) rotate(0)}24%{transform:translate3d(-10px,28px,0) rotate(7deg)}55%{transform:translate3d(-6px,34px,0) rotate(10deg)}82%{transform:translate3d(-2px,12px,0) rotate(3deg)}}
 @media(orientation:portrait){.training-weapon{height:52vh;max-width:78vw;right:4vw;bottom:0}}
 @media(max-height:440px) and (orientation:landscape){.training-weapon{height:86vh;max-width:60vw;right:10vw;bottom:-4vh}}
+
+/* v0.6.8 — remove o fundo preto do recorte do rifle ao compor sobre a câmera */
+.training-weapon{mix-blend-mode:screen;filter:brightness(1.25) contrast(1.12)}
