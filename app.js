@@ -96,7 +96,7 @@ function stopMenuMusic(){
 }
 document.addEventListener('click',e=>{const btn=e.target.closest('button');if(!btn)return;if(!$('training')?.classList.contains('active'))startMenuMusic();if(!['fireBtn','reloadBtn'].includes(btn.id))playSfx('tap');},{capture:true});
 
-const screens=[...document.querySelectorAll('.screen')];
+const screens=[...document.querySelectorAll('.screen')];\nfunction shareGame(){const payload={title:'FPS AR ARENA',text:'🎯 A batalha está no seu ambiente! Entre na arena e teste o FPS AR ARENA direto pelo celular:',url:location.origin+'/'};if(navigator.share){navigator.share(payload).catch(()=>{});}else if(navigator.clipboard?.writeText){navigator.clipboard.writeText(payload.text+' '+payload.url).then(()=>toast('LINK COPIADO PARA COMPARTILHAR')).catch(()=>{});}else{prompt('Copie o link do FPS AR ARENA:',payload.url);}}\n$('promoPlay')?.addEventListener('click',()=>show('modes'));$('promoShare')?.addEventListener('click',shareGame);
 function show(id){screens.forEach(s=>s.classList.toggle('active',s.id===id));if(id==='training')stopMenuMusic();else startMenuMusic();}
 function immersive(){const root=document.documentElement;try{if(!document.fullscreenElement&&root.requestFullscreen){const p=root.requestFullscreen({navigationUI:'hide'});if(p?.catch)p.catch(()=>{});}}catch(e){}try{if(screen.orientation?.lock)screen.orientation.lock('landscape').catch(()=>{});}catch(e){}}
 document.addEventListener('click',e=>{if(e.target.closest('button'))immersive();});
