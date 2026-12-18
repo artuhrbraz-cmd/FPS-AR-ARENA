@@ -141,3 +141,11 @@ html,body{min-height:100%;overscroll-behavior:none}
 @media(max-height:440px) and (orientation:landscape){
   .training-weapon{height:68vh!important;max-width:68vw!important;bottom:-13vh!important}
 }
+
+/* v0.6.11 — corrigir aspecto lavado da arma e baixar o enquadramento */
+.training-weapon{
+  bottom:-18vh!important;
+  filter:brightness(.72) contrast(1.58) saturate(1.16) drop-shadow(0 12px 18px #000e)!important;
+}
+@media(orientation:portrait){.training-weapon{bottom:-11vh!important}}
+@media(max-height:440px) and (orientation:landscape){.training-weapon{bottom:-17vh!important}}
