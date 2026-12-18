@@ -28,18 +28,29 @@ function noise(duration,volume,filterFreq){
  const src=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();src.buffer=buf;f.type='lowpass';f.frequency.value=filterFreq;g.gain.setValueAtTime(volume,c.currentTime);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+duration);
  src.connect(f);f.connect(g);g.connect(audioSfxGain);src.start();
 }
+function mechClick(){
+ const c=audioReady();if(!c)return;const t=c.currentTime;
+ const hit=(freq,at,dur,vol,type='square')=>{const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(freq,t+at);o.frequency.exponentialRampToValueAtTime(Math.max(35,freq*.48),t+at+dur);g.gain.setValueAtTime(.0001,t+at);g.gain.exponentialRampToValueAtTime(vol,t+at+.004);g.gain.exponentialRampToValueAtTime(.0001,t+at+dur);o.connect(g);g.connect(audioSfxGain);o.start(t+at);o.stop(t+at+dur+.01);};
+ hit(1150,0,.025,.09);hit(420,.025,.055,.11,'triangle');noise(.045,.055,2400);
+}
 function playSfx(kind){
  if(!$('soundToggle')?.checked)return;
- if(kind==='tap')tone(640,.055,'square',.045,120);
- else if(kind==='shot'){noise(.16,.38,1800);tone(105,.13,'sawtooth',.18,-55);}
- else if(kind==='reload'){tone(480,.08,'triangle',.1,-170);setTimeout(()=>tone(260,.13,'triangle',.11,-70),240);setTimeout(()=>tone(720,.09,'square',.06,-240),1080);}
+ if(kind==='tap')mechClick();
+ else if(kind==='shot'){noise(.20,.42,2100);tone(92,.17,'sawtooth',.22,-58);setTimeout(()=>{noise(.055,.12,3200);},75);}
+ else if(kind==='reload'){
+  mechClick();setTimeout(()=>{noise(.10,.16,1100);tone(190,.12,'square',.09,-75);},180);
+  setTimeout(()=>{noise(.07,.11,2600);tone(760,.055,'triangle',.075,-300);},520);
+  setTimeout(()=>{tone(115,.11,'sawtooth',.10,-65);noise(.05,.08,1900);},860);
+ }
 }
 function startMenuMusic(){
  if(musicStarted)return;const c=audioReady();if(!c)return;musicStarted=true;
- const pad=[110,164.81,220,329.63];pad.forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain();o.type=i===1?'triangle':'sine';o.frequency.value=f;g.gain.value=[.11,.065,.045,.025][i];o.connect(g);g.connect(audioMusicGain);o.start();musicNodes.push(o,g);});
- const melody=c.createOscillator(),melodyGain=c.createGain();melody.type='sine';melody.frequency.value=220;melodyGain.gain.value=.035;melody.connect(melodyGain);melodyGain.connect(audioMusicGain);melody.start();musicNodes.push(melody,melodyGain);
- const notes=[220,261.63,329.63,293.66,196,220,261.63,246.94];let step=0;
- musicTimer=setInterval(()=>{if(!audioContext||!musicStarted)return;melody.frequency.setTargetAtTime(notes[step++%notes.length],audioContext.currentTime,.16);},1150);
+ // Original cinematic tactical ambience: low drone, distant pulse and restrained brass-like motif.
+ const drone=[55,82.41,110,164.81];drone.forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain(),filter=c.createBiquadFilter();o.type=i===1?'sawtooth':'triangle';o.frequency.value=f;filter.type='lowpass';filter.frequency.value=260;g.gain.value=[.16,.075,.045,.018][i];o.connect(filter);filter.connect(g);g.connect(audioMusicGain);o.start();musicNodes.push(o,g,filter);});
+ const pulse=c.createOscillator(),pg=c.createGain();pulse.type='sine';pulse.frequency.value=43;pg.gain.value=.045;pulse.connect(pg);pg.connect(audioMusicGain);pulse.start();musicNodes.push(pulse,pg);
+ const motif=c.createOscillator(),mg=c.createGain(),mf=c.createBiquadFilter();motif.type='sawtooth';motif.frequency.value=146.83;mf.type='lowpass';mf.frequency.value=520;mg.gain.value=.012;motif.connect(mf);mf.connect(mg);mg.connect(audioMusicGain);motif.start();musicNodes.push(motif,mg,mf);
+ const notes=[146.83,174.61,130.81,110,146.83,196,174.61,130.81];let step=0;
+ musicTimer=setInterval(()=>{if(!audioContext||!musicStarted)return;const now=audioContext.currentTime;motif.frequency.setTargetAtTime(notes[step++%notes.length],now,.22);},1450);
 }
 function stopMenuMusic(){
  if(!musicStarted)return;if(musicTimer){clearInterval(musicTimer);musicTimer=null;}
