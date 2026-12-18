@@ -87,3 +87,16 @@ html,body{min-height:100%;overscroll-behavior:none}
 
 @media(max-height:440px) and (orientation:landscape){}
 
+
+
+/* v0.6.7 — rifle em primeira pessoa reaproveitado do Laser Wars */
+.training-weapon{position:absolute;z-index:2;right:clamp(48px,8vw,170px);bottom:-4vh;height:min(82vh,740px);width:auto;max-width:62vw;object-fit:contain;pointer-events:none;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;filter:drop-shadow(0 9px 13px #0009);transform-origin:70% 92%;will-change:transform}
+.training-top,.training-hud-left,.training-ammo,.training-reticle{z-index:5}
+.training-controls{z-index:6}
+.training-toast{z-index:7}
+.training-weapon.weapon-fire{animation:weaponShot .16s ease-out}
+.training-weapon.weapon-reload{animation:weaponReload 1.5s ease-in-out}
+@keyframes weaponShot{0%{transform:translate3d(0,0,0) rotate(0)}32%{transform:translate3d(-4px,10px,0) rotate(-1.2deg)}100%{transform:translate3d(0,0,0) rotate(0)}}
+@keyframes weaponReload{0%,100%{transform:translate3d(0,0,0) rotate(0)}24%{transform:translate3d(-10px,28px,0) rotate(7deg)}55%{transform:translate3d(-6px,34px,0) rotate(10deg)}82%{transform:translate3d(-2px,12px,0) rotate(3deg)}}
+@media(orientation:portrait){.training-weapon{height:52vh;max-width:78vw;right:4vw;bottom:0}}
+@media(max-height:440px) and (orientation:landscape){.training-weapon{height:86vh;max-width:60vw;right:10vw;bottom:-4vh}}
