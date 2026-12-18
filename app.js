@@ -42,11 +42,28 @@ function playSfx(kind){
   setTimeout(()=>{tone(54,.16,'sine',.24,-20);},32);
  }
  else if(kind==='reload'){
-  noise(.075,.22,1750);tone(310,.10,'square',.16,-185);
-  setTimeout(()=>{noise(.14,.28,1250);tone(145,.19,'sawtooth',.18,-82);tone(520,.07,'triangle',.10,-240);},190);
-  setTimeout(()=>{noise(.10,.23,3100);tone(980,.065,'triangle',.12,-410);},485);
-  setTimeout(()=>{noise(.12,.26,1900);tone(205,.15,'square',.16,-125);},760);
-  setTimeout(()=>{tone(92,.18,'sawtooth',.20,-48);noise(.07,.16,2500);},1010);
+  // Sequência mecânica curta: trava/liberação, retirada, inserção, assentamento e ferrolho.
+  const c=audioReady();if(!c)return;const base=c.currentTime;
+  const click=(at,bright=1,weight=1)=>{
+   const t=base+at;
+   const n=Math.floor(c.sampleRate*.055),buf=c.createBuffer(1,n,c.sampleRate),d=buf.getChannelData(0);
+   for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2);
+   const src=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();
+   src.buffer=buf;f.type='bandpass';f.frequency.value=bright?2800:850;f.Q.value=bright?1.8:.9;
+   g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.12*weight,t+.002);g.gain.exponentialRampToValueAtTime(.0001,t+.052);
+   src.connect(f);f.connect(g);g.connect(audioSfxGain);src.start(t);
+   const o=c.createOscillator(),og=c.createGain();o.type='triangle';o.frequency.setValueAtTime(bright?1450:210,t);o.frequency.exponentialRampToValueAtTime(bright?430:78,t+.045);
+   og.gain.setValueAtTime(.0001,t);og.gain.exponentialRampToValueAtTime(.095*weight,t+.003);og.gain.exponentialRampToValueAtTime(.0001,t+.065);
+   o.connect(og);og.connect(audioSfxGain);o.start(t);o.stop(t+.075);
+  };
+  const thump=(at,weight=1)=>{
+   const t=base+at,o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.setValueAtTime(125,t);o.frequency.exponentialRampToValueAtTime(48,t+.105);
+   g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.22*weight,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+.13);
+   o.connect(g);g.connect(audioSfxGain);o.start(t);o.stop(t+.14);
+  };
+  click(0,1,.9);click(.16,0,1.05);thump(.34,.55);
+  click(.58,0,1.2);thump(.61,.9);click(.78,1,.85);
+  click(1.02,1,1.15);click(1.13,0,.75);
  }
 }
 
