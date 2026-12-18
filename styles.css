@@ -259,11 +259,12 @@ html,body{min-height:100%;overscroll-behavior:none}
 }
 
 
-/* v0.6.24 — ejeção visual de estojos e novo enquadramento */
+
+/* v0.6.25 — física visual mais natural dos estojos */
 .training-weapon{bottom:-5vh!important}
 @media(orientation:portrait){.training-weapon{bottom:0vh!important}}
 @media(max-height:440px) and (orientation:landscape){.training-weapon{bottom:-5vh!important}}
 .casing-layer{position:absolute;inset:0;z-index:7;overflow:hidden;pointer-events:none}
-.spent-casing{position:absolute;left:var(--sx);top:var(--sy);width:7px;height:17px;border-radius:3px 3px 2px 2px;background:linear-gradient(90deg,#4d3511 0%,#d8b45a 22%,#f5df8c 48%,#8b6422 76%,#3d2a0e 100%);border:1px solid #f4d47a;box-shadow:0 1px 5px #000b, inset 0 0 2px #fff9;transform-origin:center;animation:casingFlight .72s cubic-bezier(.16,.72,.28,1) forwards}
-.spent-casing:after{content:'';position:absolute;left:-2px;right:-2px;bottom:-2px;height:3px;border-radius:50%;background:#f0d27a;border:1px solid #624719}
-@keyframes casingFlight{0%{opacity:1;transform:translate(0,0) rotate(0) scale(1)}35%{opacity:1;transform:translate(calc(var(--dx)*.48),calc(var(--dy)*-.62)) rotate(calc(var(--spin)*.55)) scale(1.08)}72%{opacity:1;transform:translate(var(--dx),calc(var(--dy)*.72)) rotate(var(--spin)) scale(.96)}88%{opacity:1;transform:translate(calc(var(--dx)*1.05),var(--dy)) rotate(calc(var(--spin)*1.25)) scale(.92)}100%{opacity:0;transform:translate(calc(var(--dx)*1.08),var(--dy)) rotate(calc(var(--spin)*1.4)) scale(.88)}}
+.spent-casing{position:absolute;left:var(--sx);top:var(--sy);width:6px;height:15px;border-radius:3px 3px 2px 2px;background:linear-gradient(90deg,#49300d 0%,#bd9340 20%,#f7dc83 46%,#98702a 74%,#3b280c 100%);border:1px solid #e6c36a;box-shadow:0 2px 5px #000c,inset 0 0 2px #fff9;transform-origin:50% 50%;animation:casingFlight var(--flight) cubic-bezier(.18,.65,.28,1) forwards;will-change:transform,opacity}
+.spent-casing:after{content:'';position:absolute;left:-2px;right:-2px;bottom:-2px;height:3px;border-radius:50%;background:#e6c36a;border:1px solid #624719}
+@keyframes casingFlight{0%{opacity:1;transform:translate3d(0,0,0) rotate(0) rotateX(0) scale(1)}13%{transform:translate3d(12px,-17px,0) rotate(105deg) rotateX(38deg) scale(1.08)}34%{transform:translate3d(calc(var(--dx)*.48),var(--arc),0) rotate(calc(var(--spin)*.42)) rotateX(115deg) scale(1.12)}57%{transform:translate3d(calc(var(--dx)*.82),calc(var(--dy)*.42),0) rotate(calc(var(--spin)*.76)) rotateX(205deg) scale(1.02)}73%{transform:translate3d(var(--dx),calc(var(--dy)*.78),0) rotate(var(--spin)) rotateX(280deg) scale(.96)}82%{transform:translate3d(calc(var(--dx)*1.02),calc(var(--dy)*.94),0) rotate(calc(var(--spin)*1.12)) rotateX(330deg) scale(.9)}89%{transform:translate3d(calc(var(--dx)*.98),calc(var(--dy)*.82),0) rotate(calc(var(--spin)*1.27)) rotateX(380deg) scale(.88)}94%{transform:translate3d(calc(var(--dx)*1.06),var(--dy),0) rotate(calc(var(--spin)*1.38)) rotateX(420deg) scale(.85)}100%{opacity:0;transform:translate3d(calc(var(--dx)*1.07),calc(var(--dy)*.96),0) rotate(calc(var(--spin)*1.52)) rotateX(455deg) scale(.82)}}
