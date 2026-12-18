@@ -211,3 +211,27 @@ html,body{min-height:100%;overscroll-behavior:none}
 .setting input.volume-slider::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:22px;height:22px;margin-top:-8px;border-radius:50%;background:#f5ffd8;border:3px solid #789b32;box-shadow:0 0 0 4px #d5f07826}
 .setting input.volume-slider::-moz-range-thumb{width:17px;height:17px;border-radius:50%;background:#f5ffd8;border:3px solid #789b32;box-shadow:0 0 0 4px #d5f07826}
 .setting input.volume-slider:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
+
+
+/* v0.6.22 — centralização do cano e recuo perceptível no disparo */
+.training-weapon{
+ left:50%!important;
+ right:auto!important;
+ transform:translateX(-50%)!important;
+}
+@media(orientation:portrait){
+ .training-weapon{left:50%!important}
+}
+@media(max-height:440px) and (orientation:landscape){
+ .training-weapon{left:50%!important}
+}
+.training-weapon.weapon-fire{
+ animation:weaponRecoilV0622 .22s cubic-bezier(.18,.72,.28,1) both!important;
+}
+@keyframes weaponRecoilV0622{
+ 0%{translate:0 0;scale:1;rotate:0}
+ 18%{translate:0 8px;scale:1.045;rotate:-.8deg}
+ 42%{translate:0 23px;scale:1.075;rotate:-1.35deg}
+ 68%{translate:0 15px;scale:1.055;rotate:-.7deg}
+ 100%{translate:0 0;scale:1;rotate:0}
+}
