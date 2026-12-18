@@ -43,6 +43,13 @@ function playSfx(kind){
   setTimeout(()=>{tone(115,.11,'sawtooth',.10,-65);noise(.05,.08,1900);},860);
  }
 }
+
+function playCasingDrop(){
+ const c=audioReady();if(!c||!$('soundToggle')?.checked)return;const start=c.currentTime+.24;
+ const strike=(at,freq,vol,dur)=>{const o=c.createOscillator(),g=c.createGain(),filter=c.createBiquadFilter();o.type='triangle';o.frequency.setValueAtTime(freq,start+at);o.frequency.exponentialRampToValueAtTime(Math.max(180,freq*.52),start+at+dur);filter.type='highpass';filter.frequency.value=900;g.gain.setValueAtTime(.0001,start+at);g.gain.exponentialRampToValueAtTime(vol,start+at+.003);g.gain.exponentialRampToValueAtTime(.0001,start+at+dur);o.connect(filter);filter.connect(g);g.connect(audioSfxGain);o.start(start+at);o.stop(start+at+dur+.02);};
+ strike(0,2100,.13,.045);strike(.055,1450,.085,.065);strike(.13,780,.055,.085);
+ const n=Math.floor(c.sampleRate*.11),buf=c.createBuffer(1,n,c.sampleRate),data=buf.getChannelData(0);for(let i=0;i<n;i++)data[i]=(Math.random()*2-1)*(1-i/n);const src=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();src.buffer=buf;f.type='bandpass';f.frequency.value=2600;f.Q.value=1.5;g.gain.value=.035;g.gain.exponentialRampToValueAtTime(.0001,start+.11);src.connect(f);f.connect(g);g.connect(audioSfxGain);src.start(start);
+}
 function startMenuMusic(){
  if(musicStarted)return;const c=audioReady();if(!c)return;musicStarted=true;
  // Original cinematic tactical ambience: low drone, distant pulse and restrained brass-like motif.
@@ -96,7 +103,9 @@ function stopTraining(){if(cameraStream){cameraStream.getTracks().forEach(t=>t.s
 $('trainingBack').onclick=stopTraining;
 function updateAmmo(){$('ammoCount').innerHTML=ammo+' <i>/ '+reserve+'</i>';}
 let autoFireTimer=null;
-function fireOnce(){if(reloading)return;if(ammo<=0){stopAutoFire();toast('SEM MUNIÇÃO · RECARREGUE');$('ammoState').textContent='SEM MUNIÇÃO';return;}ammo--;updateAmmo();playSfx('shot');$('ammoState').textContent='DISPARO AUTOMÁTICO';$('fireBtn').classList.add('firing');const weapon=$('trainingWeapon');weapon.classList.remove('weapon-fire');void weapon.offsetWidth;weapon.classList.add('weapon-fire');setTimeout(()=>weapon.classList.remove('weapon-fire'),220);if(navigator.vibrate&&localStorage.getItem('fpsar_vibration')!=='0')navigator.vibrate(20);setTimeout(()=>$('fireBtn').classList.remove('firing'),100);setTimeout(()=>{if(!autoFireTimer)$('ammoState').textContent=ammo===0?'SEM MUNIÇÃO':'PRONTO';},140);}
+
+function ejectCasing(){const layer=$('casingLayer');if(!layer)return;const shell=document.createElement('span');shell.className='spent-casing';shell.style.setProperty('--sx',(53+Math.random()*5)+'%');shell.style.setProperty('--sy',(70+Math.random()*5)+'%');shell.style.setProperty('--dx',(55+Math.random()*55)+'px');shell.style.setProperty('--dy',(100+Math.random()*65)+'px');shell.style.setProperty('--spin',(520+Math.random()*520)+'deg');layer.appendChild(shell);shell.addEventListener('animationend',()=>shell.remove(),{once:true});playCasingDrop();}
+function fireOnce(){if(reloading)return;if(ammo<=0){stopAutoFire();toast('SEM MUNIÇÃO · RECARREGUE');$('ammoState').textContent='SEM MUNIÇÃO';return;}ammo--;updateAmmo();playSfx('shot');ejectCasing();$('ammoState').textContent='DISPARO AUTOMÁTICO';$('fireBtn').classList.add('firing');const weapon=$('trainingWeapon');weapon.classList.remove('weapon-fire');void weapon.offsetWidth;weapon.classList.add('weapon-fire');setTimeout(()=>weapon.classList.remove('weapon-fire'),220);if(navigator.vibrate&&localStorage.getItem('fpsar_vibration')!=='0')navigator.vibrate(20);setTimeout(()=>$('fireBtn').classList.remove('firing'),100);setTimeout(()=>{if(!autoFireTimer)$('ammoState').textContent=ammo===0?'SEM MUNIÇÃO':'PRONTO';},140);}
 function stopAutoFire(){if(autoFireTimer){clearInterval(autoFireTimer);autoFireTimer=null;}}
 $('fireBtn').addEventListener('pointerdown',e=>{e.preventDefault();if(autoFireTimer||reloading)return;fireOnce();if(ammo>0)autoFireTimer=setInterval(fireOnce,145);});
 ['pointerup','pointercancel','pointerleave','lostpointercapture'].forEach(type=>$('fireBtn').addEventListener(type,stopAutoFire));
