@@ -391,7 +391,7 @@ html,body{min-height:100%;overscroll-behavior:none}
 @media(max-height:520px) and (orientation:landscape){.promo-copy{left:39%;bottom:12%;padding:12px;max-width:48vw}.promo-copy h2{font-size:38px;margin:8px 0}.promo-copy p{margin:5px 0}.promo-actions{margin-top:8px}.promo-foot{margin-top:6px;font-size:7px}.promo-weapon{width:35vw;bottom:5%}}
 
 /* v0.6.43 — menu com atmosfera cinematográfica e arma em idle */
-.backdrop{background-image:url('/warzone-bg.webp');animation:arenaDrift 34s ease-in-out infinite alternate;will-change:transform}
+.backdrop{background-image:url('https://warrock2.com.tr/assets/images/thumb3.jpg'),url('/warzone-bg.webp');background-color:#081018;animation:arenaDrift 34s ease-in-out infinite alternate;will-change:transform}
 .battle-haze{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden;opacity:.45;background:radial-gradient(ellipse at 72% 76%,#a6b2a51c 0,transparent 42%),linear-gradient(115deg,transparent 35%,#c2c9c90a 50%,transparent 67%);animation:hazeShift 18s ease-in-out infinite alternate}
 .battle-haze:before,.battle-haze:after{content:"";position:absolute;inset:-25%;background:radial-gradient(ellipse at 50% 55%,#bfc8c817 0,transparent 35%);filter:blur(24px);animation:smokeDrift 23s ease-in-out infinite alternate}
 .battle-haze:after{background:radial-gradient(ellipse at 70% 45%,#d0d6d40e 0,transparent 30%);animation-duration:31s;animation-direction:alternate-reverse}
