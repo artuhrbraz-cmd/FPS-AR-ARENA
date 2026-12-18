@@ -10,3 +10,7 @@ Jogo web mobile de realidade aumentada em desenvolvimento.
 - Salas multiplayer permanecem demonstrativas até a integração do serviço online.
 
 Projeto independente do Laser Wars.
+
+
+## Créditos do fundo
+Imagem de fundo: “Battlefield at Sunset”, StockCake. Licença indicada na página da imagem: uso comercial gratuito, com atribuição. https://stockcake.com/i/campo-de-batalha-ao-p%C3%B4r-do-sol_5323323_2169801
