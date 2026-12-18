@@ -15,3 +15,12 @@ function shoot(){if(!running||performance.now()-lastShot<260)return;lastShot=per
 $('startcam').onclick=()=>{enterImmersive();startCamera()};$('fire').onclick=shoot;$('fire').addEventListener('touchstart',e=>{e.preventDefault();shoot()},{passive:false});$('exit').onclick=()=>{running=false;cancelAnimationFrame(raf);if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;landmarker=null;$('camera').srcObject=null;$('gameintro').classList.remove('hidden');$('fire').disabled=true;$('vision').textContent='VISÃO: AGUARDANDO';$('startcam').disabled=false;$('camnotice').textContent='O processamento acontece localmente no aparelho.';show('home');try{screen.orientation.unlock()}catch(e){}try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}};
 window.addEventListener('resize',resize);window.addEventListener('beforeunload',()=>{running=false;if(stream)stream.getTracks().forEach(t=>t.stop())});
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
+
+const createRoom=()=>{const code='AR'+Math.random().toString(36).slice(2,6).toUpperCase();$('roomCode').textContent=code;$('roomStatus').textContent='Código gerado neste dispositivo. O convite multiplayer ainda não conecta jogadores: essa integração será feita na próxima etapa.';show('create')};
+$('createRoom')?.addEventListener('click',createRoom);$('createRoomSide')?.addEventListener('click',createRoom);
+$('copyRoom')?.addEventListener('click',async()=>{const code=$('roomCode').textContent;try{await navigator.clipboard.writeText(code);$('copyRoom').textContent='CÓDIGO COPIADO!'}catch(e){$('copyRoom').textContent='CÓDIGO: '+code}});
+$('exitMenu')?.addEventListener('click',()=>$('exitDialog').hidden=false);$('closeExitDialog')?.addEventListener('click',()=>$('exitDialog').hidden=true);
+document.querySelectorAll('.tab,.rail-btn[data-page]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.page===b.dataset.page));document.querySelectorAll('.rail-btn').forEach(t=>t.classList.toggle('active',t.dataset.page===b.dataset.page));}));
+$('soundToggle')?.addEventListener('change',e=>localStorage.setItem('fpsar_sound',e.target.checked?'1':'0'));
+$('vibrationToggle')?.addEventListener('change',e=>localStorage.setItem('fpsar_vibration',e.target.checked?'1':'0'));
+$('qualitySelect')?.addEventListener('change',e=>{document.documentElement.dataset.quality=e.target.value;localStorage.setItem('fpsar_quality',e.target.value)});
