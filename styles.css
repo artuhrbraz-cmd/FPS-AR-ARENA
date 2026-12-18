@@ -331,3 +331,20 @@ html,body{min-height:100%;overscroll-behavior:none}
 68%{opacity:1;transform:translate3d(var(--dx68),var(--dy68),0) rotate(calc(var(--spin)*.78)) scale(var(--scale68))}
 100%{opacity:1;transform:translate3d(var(--dx),var(--dy),0) rotate(var(--spin)) scale(var(--end-scale))}
 }
+
+
+/* v0.6.32 — impulso inicial forte, desaceleração e queda com gravidade em 2D */
+.spent-casing{
+ opacity:1!important;
+ animation-name:casingImpulseGravityV0632!important;
+ animation-timing-function:linear!important;
+ animation-fill-mode:forwards!important;
+ transform-style:flat!important;
+}
+@keyframes casingImpulseGravityV0632{
+ 0%{opacity:1;transform:translate3d(0,0,0) rotate(0deg) scale(1);animation-timing-function:cubic-bezier(.04,.78,.16,1)}
+ 10%{opacity:1;transform:translate3d(var(--dx10),var(--dy10),0) rotate(calc(var(--spin)*.16)) scale(1.04);animation-timing-function:cubic-bezier(.22,.05,.48,.92)}
+ 35%{opacity:1;transform:translate3d(var(--dx35),var(--dy35),0) rotate(calc(var(--spin)*.43)) scale(var(--scale35));animation-timing-function:cubic-bezier(.35,.02,.72,.58)}
+ 68%{opacity:1;transform:translate3d(var(--dx68),var(--dy68),0) rotate(calc(var(--spin)*.76)) scale(var(--scale68));animation-timing-function:cubic-bezier(.28,.48,.62,1)}
+ 100%{opacity:1;transform:translate3d(var(--dx),var(--dy),0) rotate(var(--spin)) scale(var(--end-scale))}
+}
