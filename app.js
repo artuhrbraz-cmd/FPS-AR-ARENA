@@ -42,32 +42,38 @@ function playSfx(kind){
   setTimeout(()=>{tone(54,.16,'sine',.24,-20);},32);
  }
  else if(kind==='reload'){
-  // Foley sintético em camadas: liberação do carregador, retirada, encaixe e acionamento mecânico.
+  // Foley mecânico sintético: pancadas sólidas, fricção curta e acionamento final.
   const c=audioReady();if(!c)return;const base=c.currentTime;
-  const metal=(at,freq=1250,weight=1,decay=.07)=>{
-   const t=base+at,o=c.createOscillator(),g=c.createGain(),f=c.createBiquadFilter();
-   o.type='triangle';o.frequency.setValueAtTime(freq,t);o.frequency.exponentialRampToValueAtTime(Math.max(90,freq*.32),t+decay);
-   f.type='bandpass';f.frequency.value=Math.min(4200,freq*1.25);f.Q.value=1.35;
-   g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.13*weight,t+.003);g.gain.exponentialRampToValueAtTime(.0001,t+decay);
-   o.connect(f);f.connect(g);g.connect(audioSfxGain);o.start(t);o.stop(t+decay+.01);
-  };
-  const rustle=(at,duration=.16,volume=.045,frequency=1250)=>{
+  const impact=(at,low=95,high=1500,volume=.2,duration=.12)=>{
    const t=base+at,n=Math.floor(c.sampleRate*duration),buf=c.createBuffer(1,n,c.sampleRate),d=buf.getChannelData(0);
-   for(let i=0;i<n;i++){const env=Math.pow(1-i/n,1.6);d[i]=(Math.random()*2-1)*env;}
-   const src=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();src.buffer=buf;f.type='bandpass';f.frequency.value=frequency;f.Q.value=.8;
-   g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(volume,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+duration);
+   for(let i=0;i<n;i++){const x=i/n;d[i]=(Math.random()*2-1)*Math.pow(1-x,2.4);}
+   const src=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();
+   src.buffer=buf;f.type='bandpass';f.frequency.value=high;f.Q.value=.72;
+   g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(volume,t+.002);g.gain.exponentialRampToValueAtTime(.0001,t+duration);
+   src.connect(f);f.connect(g);g.connect(audioSfxGain);src.start(t);
+   const o=c.createOscillator(),og=c.createGain();o.type='sine';o.frequency.setValueAtTime(low,t);o.frequency.exponentialRampToValueAtTime(Math.max(38,low*.48),t+duration*.8);
+   og.gain.setValueAtTime(.0001,t);og.gain.exponentialRampToValueAtTime(volume*.7,t+.004);og.gain.exponentialRampToValueAtTime(.0001,t+duration);
+   o.connect(og);og.connect(audioSfxGain);o.start(t);o.stop(t+duration+.01);
+  };
+  const scrape=(at,duration=.18,volume=.055,frequency=1450)=>{
+   const t=base+at,n=Math.floor(c.sampleRate*duration),buf=c.createBuffer(1,n,c.sampleRate),d=buf.getChannelData(0);
+   for(let i=0;i<n;i++){const x=i/n,env=Math.sin(Math.PI*x)*Math.pow(1-x*.35,.8);d[i]=(Math.random()*2-1)*env;}
+   const src=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();src.buffer=buf;f.type='bandpass';f.frequency.value=frequency;f.Q.value=.58;
+   g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(volume,t+.025);g.gain.exponentialRampToValueAtTime(.0001,t+duration);
    src.connect(f);f.connect(g);g.connect(audioSfxGain);src.start(t);
   };
-  const thud=(at,weight=1)=>{
-   const t=base+at,o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.setValueAtTime(105,t);o.frequency.exponentialRampToValueAtTime(42,t+.12);
-   g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.2*weight,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+.15);
-   o.connect(g);g.connect(audioSfxGain);o.start(t);o.stop(t+.16);
+  const spring=(at,volume=.09)=>{
+   const t=base+at,o=c.createOscillator(),f=c.createBiquadFilter(),g=c.createGain();
+   o.type='triangle';o.frequency.setValueAtTime(780,t);o.frequency.exponentialRampToValueAtTime(260,t+.19);
+   f.type='highpass';f.frequency.value=480;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(volume,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+.2);
+   o.connect(f);f.connect(g);g.connect(audioSfxGain);o.start(t);o.stop(t+.21);
   };
-  metal(0,1550,.72,.045);rustle(.08,.12,.025,1900);
-  metal(.22,620,1,.12);rustle(.27,.2,.04,850);
-  metal(.56,980,.8,.085);thud(.61,.72);metal(.72,1780,.72,.05);
-  rustle(.91,.1,.025,2200);metal(1.04,1180,.9,.07);
-  metal(1.18,420,1.05,.13);thud(1.2,.82);metal(1.34,1620,.82,.055);
+  // Soltar e retirar o carregador.
+  impact(0,118,780,.19,.10);scrape(.09,.22,.052,1050);impact(.31,78,520,.25,.15);
+  // Pegar e encaixar o carregador novo: um único impacto pesado, sem cadência repetitiva.
+  scrape(.57,.24,.045,760);impact(.82,92,1050,.31,.16);spring(.88,.075);
+  // Puxar e soltar o ferrolho, terminando com um estalo metálico firme.
+  scrape(1.08,.18,.05,1850);impact(1.29,145,1650,.27,.12);spring(1.32,.11);impact(1.48,72,620,.16,.11);
  }
 }
 
