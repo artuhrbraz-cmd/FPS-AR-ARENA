@@ -45,7 +45,7 @@
 <section id="training" class="screen training-screen" aria-label="Sala de teste">
  <video id="trainingCamera" autoplay playsinline muted></video><div class="training-vignette"></div><img id="trainingWeapon" class="training-weapon" src="/weapon-fps-ar.png" alt="" aria-hidden="true" draggable="false">
  <div class="training-top"><button class="training-back" id="trainingBack">✕ SAIR DO TREINO</button><div class="training-title">FPS <em>AR</em> ARENA <small>CAMPO DE TREINAMENTO</small></div><div class="training-status" id="cameraStatus">INICIANDO CÂMERA...</div></div>
- <div class="training-reticle"><i></i><b></b></div>
+ <div class="training-reticle" aria-hidden="true"><i></i><b></b></div><div class="hit-feedback" id="hitMarker" aria-live="polite"><strong>×</strong><span id="hitScore">+100</span></div>
  <div class="training-hud-left"><span> MODO SOLO</span><b>AMBIENTE REAL</b><small>APONTE PARA UM ESPAÇO LIVRE</small></div>
  <div class="training-ammo"><small>MUNIÇÃO</small><strong id="ammoCount">30 <i>/ 120</i></strong><span id="ammoState">PRONTO</span></div>
  <div class="training-controls"><button class="touch-control reload-control" id="reloadBtn"><span>⟳</span><b>RECARREGAR</b></button><button class="touch-control fire-control" id="fireBtn"><span>✦</span><b>ATIRAR</b></button></div>
