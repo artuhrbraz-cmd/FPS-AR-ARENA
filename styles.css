@@ -373,3 +373,4 @@ html,body{min-height:100%;overscroll-behavior:none}
 .install-help-card h3{font:900 32px 'Barlow Condensed';margin:10px 0;color:#f1f4f1}
 .install-help-card p{color:#c0ccce;font-size:14px;line-height:1.5;margin:0 0 20px}
 @media(max-width:560px){.install-notice{grid-template-columns:45px 1fr auto;gap:9px;padding:13px 12px}.install-notice>img{width:45px;height:45px}.install-copy b{font-size:13px}.install-copy span{font-size:10px}.install-cta{padding:0 10px;min-height:38px;font-size:11px}}
+\n/* v0.6.39 — ação de saída com alternativa para navegadores */\n.dialog .exit-confirm{margin-top:18px;background:#d5f078;color:#10170c;border-color:#d5f078}.dialog .action.secondary{background:transparent;color:#d5e0e1;border:1px solid #52646a}\n
