@@ -42,40 +42,26 @@ function playSfx(kind){
   setTimeout(()=>{tone(54,.16,'sine',.24,-20);},32);
  }
  else if(kind==='reload'){
-  // Foley mecânico sintético: pancadas sólidas, fricção curta e acionamento final.
-  const c=audioReady();if(!c)return;const base=c.currentTime;
-  const impact=(at,low=95,high=1500,volume=.2,duration=.12)=>{
-   const t=base+at,n=Math.floor(c.sampleRate*duration),buf=c.createBuffer(1,n,c.sampleRate),d=buf.getChannelData(0);
-   for(let i=0;i<n;i++){const x=i/n;d[i]=(Math.random()*2-1)*Math.pow(1-x,2.4);}
+  // Recarga com impacto grave inspirado na textura do disparo, mas mais curto e abafado.
+  const c=audioReady();if(!c)return;const t=c.currentTime;
+  const hit=(delay,duration,volume,cutoff,pitch)=>{
+   const at=t+delay,n=Math.floor(c.sampleRate*duration),buf=c.createBuffer(1,n,c.sampleRate),d=buf.getChannelData(0);
+   for(let i=0;i<n;i++){const x=i/n;d[i]=(Math.random()*2-1)*Math.pow(1-x,2.1);}
    const src=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();
-   src.buffer=buf;f.type='bandpass';f.frequency.value=high;f.Q.value=.72;
-   g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(volume,t+.002);g.gain.exponentialRampToValueAtTime(.0001,t+duration);
-   src.connect(f);f.connect(g);g.connect(audioSfxGain);src.start(t);
-   const o=c.createOscillator(),og=c.createGain();o.type='sine';o.frequency.setValueAtTime(low,t);o.frequency.exponentialRampToValueAtTime(Math.max(38,low*.48),t+duration*.8);
-   og.gain.setValueAtTime(.0001,t);og.gain.exponentialRampToValueAtTime(volume*.7,t+.004);og.gain.exponentialRampToValueAtTime(.0001,t+duration);
-   o.connect(og);og.connect(audioSfxGain);o.start(t);o.stop(t+duration+.01);
+   src.buffer=buf;f.type='lowpass';f.frequency.value=cutoff;f.Q.value=.8;
+   g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(volume,at+.003);g.gain.exponentialRampToValueAtTime(.0001,at+duration);
+   src.connect(f);f.connect(g);g.connect(audioSfxGain);src.start(at);
+   const o=c.createOscillator(),og=c.createGain();o.type='triangle';o.frequency.setValueAtTime(pitch,at);o.frequency.exponentialRampToValueAtTime(Math.max(42,pitch*.52),at+duration);
+   og.gain.setValueAtTime(.0001,at);og.gain.exponentialRampToValueAtTime(volume*.72,at+.005);og.gain.exponentialRampToValueAtTime(.0001,at+duration);
+   o.connect(og);og.connect(audioSfxGain);o.start(at);o.stop(at+duration+.015);
   };
-  const scrape=(at,duration=.18,volume=.055,frequency=1450)=>{
-   const t=base+at,n=Math.floor(c.sampleRate*duration),buf=c.createBuffer(1,n,c.sampleRate),d=buf.getChannelData(0);
-   for(let i=0;i<n;i++){const x=i/n,env=Math.sin(Math.PI*x)*Math.pow(1-x*.35,.8);d[i]=(Math.random()*2-1)*env;}
-   const src=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();src.buffer=buf;f.type='bandpass';f.frequency.value=frequency;f.Q.value=.58;
-   g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(volume,t+.025);g.gain.exponentialRampToValueAtTime(.0001,t+duration);
-   src.connect(f);f.connect(g);g.connect(audioSfxGain);src.start(t);
-  };
-  const spring=(at,volume=.09)=>{
-   const t=base+at,o=c.createOscillator(),f=c.createBiquadFilter(),g=c.createGain();
-   o.type='triangle';o.frequency.setValueAtTime(780,t);o.frequency.exponentialRampToValueAtTime(260,t+.19);
-   f.type='highpass';f.frequency.value=480;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(volume,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+.2);
-   o.connect(f);f.connect(g);g.connect(audioSfxGain);o.start(t);o.stop(t+.21);
-  };
-  // Soltar e retirar o carregador.
-  impact(0,118,780,.19,.10);scrape(.09,.22,.052,1050);impact(.31,78,520,.25,.15);
-  // Pegar e encaixar o carregador novo: um único impacto pesado, sem cadência repetitiva.
-  scrape(.57,.24,.045,760);impact(.82,92,1050,.31,.16);spring(.88,.075);
-  // Puxar e soltar o ferrolho, terminando com um estalo metálico firme.
-  scrape(1.08,.18,.05,1850);impact(1.29,145,1650,.27,.12);spring(1.32,.11);impact(1.48,72,620,.16,.11);
+  // Primeiro movimento: batida abafada e curta.
+  hit(0,.13,.27,1650,105);
+  // Encaixe do carregador: impacto mais cheio, sem imitar o estampido do tiro.
+  hit(.48,.17,.34,1250,88);
+  // Travamento final: clique seco e agudo, bem mais discreto que o disparo.
+  hit(.92,.09,.16,2850,360);
  }
-}
 
 function playCasingDrop(){
  const c=audioReady();if(!c||!$('soundToggle')?.checked)return;const start=c.currentTime+.60;
@@ -153,7 +139,7 @@ function stopAutoFire(){if(autoFireTimer){clearInterval(autoFireTimer);autoFireT
 $('fireBtn').addEventListener('pointerdown',e=>{e.preventDefault();if(autoFireTimer||reloading)return;fireOnce();autoFireTimer=setInterval(fireOnce,145);});
 ['pointerup','pointercancel','pointerleave','lostpointercapture'].forEach(type=>$('fireBtn').addEventListener(type,stopAutoFire));
 window.addEventListener('pointerup',stopAutoFire);window.addEventListener('blur',stopAutoFire);
-$('reloadBtn').onclick=()=>{if(reloading||ammo===30)return;if(reserveMags<=0){reserveMags=10;toast('RESERVA DE TREINO REABASTECIDA');}reloading=true;stopAutoFire();$('ammoState').textContent='RECARREGANDO';$('reloadBtn').classList.add('reloading');playSfx('reload');setTimeout(()=>{reserveMags--;ammo=30;reloading=false;$('reloadBtn').classList.remove('reloading');updateAmmo();$('ammoState').textContent='PRONTO';toast('PENTE INSERIDO');},1450);};
+$('reloadBtn').onclick=()=>{if(reloading||ammo===30)return;if(reserveMags<=0){reserveMags=10;toast('RESERVA DE TREINO REABASTECIDA');}reloading=true;stopAutoFire();$('ammoState').textContent='RECARREGANDO';$('reloadBtn').classList.add('reloading');const weapon=$('trainingWeapon');weapon.classList.remove('weapon-reload');void weapon.offsetWidth;weapon.classList.add('weapon-reload');playSfx('reload');setTimeout(()=>{reserveMags--;ammo=30;reloading=false;$('reloadBtn').classList.remove('reloading');weapon.classList.remove('weapon-reload');updateAmmo();$('ammoState').textContent='PRONTO';toast('PENTE INSERIDO');},1500);};
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
 
 /* Interface de acerto para ser chamada pelo sistema de alvos quando houver colisão confirmada. */
