@@ -280,3 +280,17 @@ html,body{min-height:100%;overscroll-behavior:none}
   68%{opacity:1;transform:translate3d(calc(var(--dx)*.73),calc(var(--dy)*.43),calc(var(--depth)*.82)) rotate(calc(var(--spin)*.82)) rotateX(285deg) rotateY(calc(var(--tilt)*-.6)) scale(1.08)}
   100%{opacity:1;transform:translate3d(var(--dx),var(--dy),var(--depth)) rotate(var(--spin)) rotateX(460deg) rotateY(var(--tilt)) scale(var(--end-scale))}
 }
+
+/* v0.6.27 — estojo mantém opacidade até sair da tela; arma um pouco mais elevada */
+.spent-casing{opacity:1!important;animation-fill-mode:forwards!important}
+@keyframes casingContinuousV0627{
+0%{opacity:1;transform:translate3d(0,0,0) rotate(0deg) rotateX(0deg) rotateY(0deg) scale(1)}
+13%{opacity:1;transform:translate3d(12px,-22px,calc(var(--depth)*.12)) rotate(calc(var(--spin)*.13)) rotateX(55deg) rotateY(calc(var(--tilt)*.35)) scale(1.04)}
+38%{opacity:1;transform:translate3d(calc(var(--dx)*.36),var(--arc),calc(var(--depth)*.48)) rotate(calc(var(--spin)*.48)) rotateX(165deg) rotateY(var(--tilt)) scale(1.12)}
+68%{opacity:1;transform:translate3d(calc(var(--dx)*.73),calc(var(--dy)*.43),calc(var(--depth)*.82)) rotate(calc(var(--spin)*.82)) rotateX(285deg) rotateY(calc(var(--tilt)*-.6)) scale(1.08)}
+100%{opacity:1;transform:translate3d(var(--dx),var(--dy),var(--depth)) rotate(var(--spin)) rotateX(460deg) rotateY(var(--tilt)) scale(var(--end-scale))}
+}
+.spent-casing{animation-name:casingContinuousV0627!important}
+.training-weapon{bottom:2vh!important}
+@media(orientation:portrait){.training-weapon{bottom:3vh!important}}
+@media(max-height:440px) and (orientation:landscape){.training-weapon{bottom:2vh!important}}
