@@ -12,9 +12,9 @@ function readVolume(id,key,fallback){const el=$(id),stored=localStorage.getItem(
 function applyAudioVolumes(){
  if(!audioContext||!audioMaster)return;
  const music=readVolume('musicVolume','fpsar_music_volume',35),sfx=readVolume('sfxVolume','fpsar_sfx_volume',75),effectsEnabled=$('soundToggle')?.checked!==false,now=audioContext.currentTime;
- audioMaster.gain.setTargetAtTime(.82,now,.035);
- audioMusicGain.gain.setTargetAtTime(music,now,.035);
- audioSfxGain.gain.setTargetAtTime(effectsEnabled?sfx:0,now,.035);
+ audioMaster.gain.setTargetAtTime(1.08,now,.035);
+ audioMusicGain.gain.setTargetAtTime(music*1.45,now,.035);
+ audioSfxGain.gain.setTargetAtTime(effectsEnabled?sfx*1.55:0,now,.035);
 }
 function tone(freq,duration,type='sine',volume=.12,slide=0){
  const c=audioReady();if(!c)return;const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(freq,c.currentTime);
