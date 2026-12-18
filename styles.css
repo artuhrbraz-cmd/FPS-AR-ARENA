@@ -102,4 +102,19 @@ html,body{min-height:100%;overscroll-behavior:none}
 @media(max-height:440px) and (orientation:landscape){.training-weapon{height:86vh;max-width:60vw;right:10vw;bottom:-4vh}}
 
 /* v0.6.8 — remove o fundo preto do recorte do rifle ao compor sobre a câmera */
-.training-weapon{mix-blend-mode:screen;filter:brightness(1.25) contrast(1.12)}
+.training-weapon{mix-blend-mode:screen;filter:brightness(2.05) contrast(1.28) saturate(1.08)}
+
+/* v0.6.9 — arma centralizada, mira limpa e feedback de acerto */
+.training-weapon{left:50%!important;right:auto!important;bottom:-5vh!important;height:70vh!important;width:auto!important;max-width:68vw!important;max-height:none!important;object-fit:contain!important;transform:translateX(-50%);filter:brightness(2.05) contrast(1.28) saturate(1.08) drop-shadow(0 10px 16px #000b)!important;mix-blend-mode:screen}
+.training-reticle{display:none!important}
+.training-weapon.weapon-fire{animation:weaponShotCentered .16s ease-out!important}
+.training-weapon.weapon-reload{animation:weaponReloadCentered 1.5s ease-in-out!important}
+@keyframes weaponShotCentered{0%{translate:0 0;rotate:0}32%{translate:0 10px;rotate:-1deg}100%{translate:0 0;rotate:0}}
+@keyframes weaponReloadCentered{0%,100%{translate:0 0;rotate:0}24%{translate:-7px 24px;rotate:6deg}55%{translate:-5px 30px;rotate:9deg}82%{translate:-2px 10px;rotate:2deg}}
+.hit-feedback{position:absolute;z-index:8;left:50%;top:50%;transform:translate(-50%,-50%) scale(.7);display:flex;flex-direction:column;align-items:center;gap:0;opacity:0;pointer-events:none;text-shadow:0 2px 6px #000}
+.hit-feedback strong{font:900 48px/38px Arial;color:#ff3434}
+.hit-feedback span{font:900 17px 'Barlow Condensed';letter-spacing:1px;color:#fff}
+.hit-feedback.show{animation:hitPop .58s ease-out forwards}
+@keyframes hitPop{0%{opacity:0;transform:translate(-50%,-50%) scale(.55)}18%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}72%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(.95)}}
+@media(orientation:portrait){.training-weapon{height:48vh!important;max-width:84vw!important;bottom:-1vh!important}}
+@media(max-height:440px) and (orientation:landscape){.training-weapon{height:68vh!important;max-width:68vw!important;bottom:-4vh!important}}
