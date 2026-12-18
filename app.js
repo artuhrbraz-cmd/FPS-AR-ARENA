@@ -142,6 +142,52 @@ $('fireBtn').addEventListener('pointerdown',e=>{e.preventDefault();if(autoFireTi
 ['pointerup','pointercancel','pointerleave','lostpointercapture'].forEach(type=>$('fireBtn').addEventListener(type,stopAutoFire));
 window.addEventListener('pointerup',stopAutoFire);window.addEventListener('blur',stopAutoFire);
 $('reloadBtn').onclick=()=>{if(reloading||ammo===30)return;if(reserveMags<=0){reserveMags=10;toast('RESERVA DE TREINO REABASTECIDA');}reloading=true;stopAutoFire();$('ammoState').textContent='RECARREGANDO';$('reloadBtn').classList.add('reloading');const weapon=$('trainingWeapon');weapon.classList.remove('weapon-reload');void weapon.offsetWidth;weapon.classList.add('weapon-reload');playSfx('reload');setTimeout(()=>{reserveMags--;ammo=30;reloading=false;$('reloadBtn').classList.remove('reloading');weapon.classList.remove('weapon-reload');updateAmmo();$('ammoState').textContent='PRONTO';toast('PENTE INSERIDO');},1500);};
+
+/* v0.6.37 — instalação PWA integrada ao menu e aviso inicial */
+let deferredInstallPrompt=null,installNoticeTimer=null;
+const isInstalledApp=()=>window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+function updateInstallMenu(){
+ const button=$('installMenu');if(!button)return;
+ if(isInstalledApp()){button.querySelector('span:nth-child(2)').innerHTML='JOGO INSTALADO<small>FPS AR ARENA NO CELULAR</small>';button.querySelector('b').textContent='✓';button.disabled=true;button.classList.add('is-installed');}
+}
+function showInstallNotice(){
+ if(isInstalledApp()||!deferredInstallPrompt)return;
+ const notice=$('installNotice');if(!notice)return;
+ notice.hidden=false;requestAnimationFrame(()=>notice.classList.add('visible'));
+}
+function hideInstallNotice(){
+ const notice=$('installNotice');if(!notice)return;
+ notice.classList.remove('visible');setTimeout(()=>notice.hidden=true,220);
+}
+function showInstallHelp(){
+ const help=$('installHelp');if(!help)return;
+ $('installHelpText').textContent=isInstalledApp()?'O FPS AR ARENA já está instalado neste dispositivo.':'No Chrome, toque no menu ⋮ e escolha “Instalar aplicativo”. Se essa opção não aparecer, escolha “Adicionar à tela inicial”.';
+ help.hidden=false;
+}
+async function installGame(){
+ if(isInstalledApp()){updateInstallMenu();return;}
+ if(deferredInstallPrompt){
+  deferredInstallPrompt.prompt();
+  try{const choice=await deferredInstallPrompt.userChoice;if(choice?.outcome==='accepted')hideInstallNotice();}catch(e){}
+  deferredInstallPrompt=null;
+ }else showInstallHelp();
+}
+window.addEventListener('beforeinstallprompt',event=>{
+ event.preventDefault();deferredInstallPrompt=event;
+ clearTimeout(installNoticeTimer);
+ installNoticeTimer=setTimeout(showInstallNotice,1300);
+});
+window.addEventListener('appinstalled',()=>{
+ deferredInstallPrompt=null;hideInstallNotice();updateInstallMenu();
+});
+$('installNow')?.addEventListener('click',installGame);
+$('installClose')?.addEventListener('click',hideInstallNotice);
+$('installMenu')?.addEventListener('click',installGame);
+$('installHelpClose')?.addEventListener('click',()=>$('installHelp').hidden=true);
+$('installHelpOk')?.addEventListener('click',()=>$('installHelp').hidden=true);
+updateInstallMenu();
+if(!isInstalledApp())installNoticeTimer=setTimeout(showInstallNotice,4200);
+
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
 
 /* Interface de acerto para ser chamada pelo sistema de alvos quando houver colisão confirmada. */
