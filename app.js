@@ -32,9 +32,26 @@ $('trainingBtn').onclick=enterTraining;
 function stopTraining(){if(cameraStream){cameraStream.getTracks().forEach(t=>t.stop());cameraStream=null;}$('trainingCamera').srcObject=null;show('home');}
 $('trainingBack').onclick=stopTraining;
 function updateAmmo(){$('ammoCount').innerHTML=ammo+' <i>/ '+reserve+'</i>';}
-$('fireBtn').addEventListener('pointerdown',e=>{e.preventDefault();if(reloading)return;if(ammo<=0){toast('SEM MUNIÇÃO · RECARREGUE');return;}ammo--;updateAmmo();playSfx('shot');$('ammoState').textContent='DISPARO';$('fireBtn').classList.add('firing');const weapon=$('trainingWeapon');weapon.classList.remove('weapon-fire');void weapon.offsetWidth;weapon.classList.add('weapon-fire');setTimeout(()=>weapon.classList.remove('weapon-fire'),160);if(navigator.vibrate&&localStorage.getItem('fpsar_vibration')!=='0')navigator.vibrate(25);setTimeout(()=>$('fireBtn').classList.remove('firing'),110);setTimeout(()=>{$('ammoState').textContent=ammo===0?'SEM MUNIÇÃO':'PRONTO';},140);});
+let autoFireTimer=null;
+function fireOnce(){if(reloading)return;if(ammo<=0){stopAutoFire();toast('SEM MUNIÇÃO · RECARREGUE');$('ammoState').textContent='SEM MUNIÇÃO';return;}ammo--;updateAmmo();playSfx('shot');$('ammoState').textContent='DISPARO AUTOMÁTICO';$('fireBtn').classList.add('firing');const weapon=$('trainingWeapon');weapon.classList.remove('weapon-fire');void weapon.offsetWidth;weapon.classList.add('weapon-fire');setTimeout(()=>weapon.classList.remove('weapon-fire'),160);if(navigator.vibrate&&localStorage.getItem('fpsar_vibration')!=='0')navigator.vibrate(20);setTimeout(()=>$('fireBtn').classList.remove('firing'),100);setTimeout(()=>{if(!autoFireTimer)$('ammoState').textContent=ammo===0?'SEM MUNIÇÃO':'PRONTO';},140);}
+function stopAutoFire(){if(autoFireTimer){clearInterval(autoFireTimer);autoFireTimer=null;}}
+$('fireBtn').addEventListener('pointerdown',e=>{e.preventDefault();if(autoFireTimer||reloading)return;fireOnce();if(ammo>0)autoFireTimer=setInterval(fireOnce,145);});
+['pointerup','pointercancel','pointerleave','lostpointercapture'].forEach(type=>$('fireBtn').addEventListener(type,stopAutoFire));
+window.addEventListener('pointerup',stopAutoFire);window.addEventListener('blur',stopAutoFire);
 $('reloadBtn').onclick=()=>{if(reloading||ammo===30||reserve===0){if(reserve===0)toast('SEM RESERVA');return;}reloading=true;playSfx('reload');$('ammoState').textContent='RECARREGANDO';$('reloadBtn').classList.add('reloading');$('trainingWeapon').classList.add('weapon-reload');toast('RECARREGANDO...');setTimeout(()=>{const needed=30-ammo,loaded=Math.min(needed,reserve);ammo+=loaded;reserve-=loaded;reloading=false;$('reloadBtn').classList.remove('reloading');$('trainingWeapon').classList.remove('weapon-reload');updateAmmo();$('ammoState').textContent='PRONTO';toast('ARMA RECARREGADA');},1500);};
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
 
 /* Interface de acerto para ser chamada pelo sistema de alvos quando houver colisão confirmada. */
 window.registerTargetHit=function(points=100){const marker=$('hitMarker');if(!marker)return;$('hitScore').textContent='+'+Math.max(0,Number(points)||0);marker.classList.remove('show');void marker.offsetWidth;marker.classList.add('show');tone(880,.09,'sine',.08,260);};
+
+/* Normaliza o canal alfa do PNG do rifle para eliminar o aspecto fantasma. */
+(function makeWeaponSolid(){
+ const img=$('trainingWeapon');if(!img)return;
+ const process=()=>{if(img.dataset.solidProcessed==='1'||!img.naturalWidth)return;img.dataset.solidProcessed='1';
+  try{const canvas=document.createElement('canvas');canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0);const frame=ctx.getImageData(0,0,canvas.width,canvas.height);const px=frame.data;
+   for(let i=0;i<px.length;i+=4){if(px[i+3]<24){px[i+3]=0;continue;}px[i]=Math.min(255,Math.round(px[i]*.78));px[i+1]=Math.min(255,Math.round(px[i+1]*.78));px[i+2]=Math.min(255,Math.round(px[i+2]*.78));px[i+3]=255;}
+   ctx.putImageData(frame,0,0);img.src=canvas.toDataURL('image/png');
+  }catch(err){img.style.opacity='1';img.style.mixBlendMode='normal';}
+ };
+ if(img.complete)process();else img.addEventListener('load',process,{once:true});
+})();
