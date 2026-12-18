@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080b0e"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
-<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg"><title>FPS AR ARENA</title><link rel="stylesheet" href="/styles.css?v=0636">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg"><title>FPS AR ARENA</title><link rel="stylesheet" href="/styles.css?v=0637">
 </head>
 <body>
 <div class="backdrop"></div><div class="shade"></div><div class="grain"></div>
@@ -24,9 +24,10 @@
    <button class="menu-button" id="joinRoom"><span class="btn-icon">♧</span><span>ENTRAR EM SALA<small>USAR CÓDIGO DE CONVITE</small></span><b>›</b></button>
    <button class="menu-button" data-page="armory"><span class="btn-icon">▤</span><span>ARSENAL<small>EQUIPAMENTOS</small></span><b>›</b></button>
    <button class="menu-button" data-page="settings"><span class="btn-icon">⚙</span><span>CONFIGURAÇÃO<small>AJUSTES DO SISTEMA</small></span><b>›</b></button>
+   <button class="menu-button install-entry" id="installMenu"><span class="btn-icon">↓</span><span>INSTALAR JOGO<small>ADICIONAR AO CELULAR</small></span><b>›</b></button>
    <button class="menu-button exit" id="exitMenu"><span class="btn-icon">⇥</span><span>SAIR<small>FECHAR MENU</small></span><b>›</b></button>
   </nav>
-  <div class="menu-status"><span class="green-dot"></span><b>SISTEMA CONECTADO</b><small>BUILD 0.6.31 · WEB</small></div>
+  <div class="menu-status"><span class="green-dot"></span><b>SISTEMA CONECTADO</b><small>BUILD 0.6.37 · WEB</small></div>
  </aside>
  <div class="scene-copy"><span class="scene-label">OPERAÇÃO · REALIDADE AUMENTADA</span><h2>ENTRE NA<br><em>BATALHA.</em></h2><p>PREPARE-SE. O CAMPO DE BATALHA ESTÁ AO SEU REDOR.</p></div>
  <div class="bottom-right">FPS AR ARENA <span>·</span> TACTICAL COMBAT NETWORK</div>
@@ -43,7 +44,7 @@
 </main>
 
 <section id="training" class="screen training-screen" aria-label="Sala de teste">
- <video id="trainingCamera" autoplay playsinline muted></video><div class="training-vignette"></div><img id="trainingWeapon" class="training-weapon" src="/Arma_principal.png?v=0636" alt="" aria-hidden="true" draggable="false"><div id="casingLayer" class="casing-layer" aria-hidden="true"></div>
+ <video id="trainingCamera" autoplay playsinline muted></video><div class="training-vignette"></div><img id="trainingWeapon" class="training-weapon" src="/Arma_principal.png?v=0637" alt="" aria-hidden="true" draggable="false"><div id="casingLayer" class="casing-layer" aria-hidden="true"></div>
  <div class="training-top"><button class="training-back" id="trainingBack">✕ SAIR DO TREINO</button><div class="training-title">FPS <em>AR</em> ARENA <small>CAMPO DE TREINAMENTO</small></div><div class="training-status" id="cameraStatus">INICIANDO CÂMERA...</div></div>
  <div class="training-reticle" aria-hidden="true"><i></i><b></b></div><div class="hit-feedback" id="hitMarker" aria-live="polite"><strong>×</strong><span id="hitScore">+100</span></div>
  <div class="training-hud-left"><span> MODO SOLO</span><b>AMBIENTE REAL</b><small>APONTE PARA UM ESPAÇO LIVRE</small></div>
@@ -51,6 +52,8 @@
  <div class="training-controls"><button class="touch-control reload-control" id="reloadBtn"><span>⟳</span><b>RECARREGAR</b></button><button class="touch-control fire-control" id="fireBtn"><span>✦</span><b>ATIRAR</b></button></div>
  <div class="training-toast" id="trainingToast" aria-live="polite"></div>
 </section>
+<div class="install-notice" id="installNotice" hidden role="dialog" aria-label="Instalar FPS AR ARENA"><button class="install-close" id="installClose" aria-label="Fechar aviso">×</button><img src="/icon.svg" alt="Logo FPS AR ARENA"><div class="install-copy"><b>LEVE A BATALHA COM VOCÊ</b><span>Instale o FPS AR ARENA no seu celular e acesse direto pela tela inicial.</span></div><button class="install-cta" id="installNow">INSTALAR</button></div>
+<div class="install-help" id="installHelp" hidden><div class="install-help-card"><button class="install-close" id="installHelpClose" aria-label="Fechar">×</button><span class="eyebrow">FPS AR ARENA</span><h3>INSTALAÇÃO</h3><p id="installHelpText">Para instalar, abra o menu do navegador e escolha “Instalar aplicativo” ou “Adicionar à tela inicial”.</p><button class="action" id="installHelpOk">ENTENDI</button></div></div>
 <div class="dialog-backdrop" id="exitDialog" hidden><div class="dialog"><span class="eyebrow">FPS AR ARENA</span><h3>DESEJA SAIR?</h3><p>Você pode fechar esta aba ou continuar no menu.</p><button class="action" id="continueBtn">CONTINUAR JOGANDO</button></div></div>
-<script src="/app.js?v=0636"></script>
+<script src="/app.js?v=0637"></script>
 </body></html>
