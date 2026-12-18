@@ -309,3 +309,14 @@ html,body{min-height:100%;overscroll-behavior:none}
  62%{opacity:1;transform:translate3d(calc(var(--dx)*.61),calc(var(--dy)*.52),calc(var(--depth)*.64)) rotate(calc(var(--spin)*.62)) rotateX(245deg) rotateY(calc(var(--tilt)*.62)) scale(1.04)}
  100%{opacity:1;transform:translate3d(var(--dx),var(--dy),var(--depth)) rotate(var(--spin)) rotateX(390deg) rotateY(var(--tilt)) scale(var(--end-scale))}
 }
+
+
+/* v0.6.30 — trajetória balística restaurada; sem keyframes inválidos de calc() */
+.spent-casing{opacity:1!important;animation-name:casingBallisticV0630!important;animation-timing-function:linear!important;animation-fill-mode:forwards!important;}
+@keyframes casingBallisticV0630{
+0%{opacity:1;transform:translate3d(0,0,0) rotate(0deg) rotateX(0deg) rotateY(0deg) scale(1)}
+13%{opacity:1;transform:translate3d(var(--dx13),-22px,var(--depth13)) rotate(calc(var(--spin)*.13)) rotateX(55deg) rotateY(calc(var(--tilt)*.35)) scale(1.04)}
+38%{opacity:1;transform:translate3d(var(--dx38),var(--arc),var(--depth38)) rotate(calc(var(--spin)*.48)) rotateX(165deg) rotateY(var(--tilt)) scale(1.12)}
+68%{opacity:1;transform:translate3d(var(--dx68),var(--dy68),var(--depth68)) rotate(calc(var(--spin)*.82)) rotateX(285deg) rotateY(calc(var(--tilt)*-.6)) scale(1.08)}
+100%{opacity:1;transform:translate3d(var(--dx),var(--dy),var(--depth)) rotate(var(--spin)) rotateX(460deg) rotateY(var(--tilt)) scale(var(--end-scale))}
+}
