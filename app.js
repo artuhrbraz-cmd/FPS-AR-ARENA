@@ -44,24 +44,3 @@ if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serv
 /* Interface de acerto para ser chamada pelo sistema de alvos quando houver colisão confirmada. */
 window.registerTargetHit=function(points=100){const marker=$('hitMarker');if(!marker)return;$('hitScore').textContent='+'+Math.max(0,Number(points)||0);marker.classList.remove('show');void marker.offsetWidth;marker.classList.add('show');tone(880,.09,'sine',.08,260);};
 
-/* Recorta apenas o fundo preto conectado às bordas, preservando as partes escuras do rifle. */
-(function removeWeaponBackdrop(){
- const img=$('trainingWeapon');if(!img)return;
- const process=()=>{if(img.dataset.backdropRemoved==='1'||!img.naturalWidth)return;img.dataset.backdropRemoved='1';
-  try{
-   const canvas=document.createElement('canvas');canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;
-   const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0);
-   const frame=ctx.getImageData(0,0,canvas.width,canvas.height),px=frame.data,w=canvas.width,h=canvas.height,total=w*h;
-   const seen=new Uint8Array(total),queue=new Int32Array(total);let head=0,tail=0;
-   const isBackdrop=i=>{const p=i*4,r=px[p],g=px[p+1],b=px[p+2];return Math.max(r,g,b)<58 && Math.max(r,g,b)-Math.min(r,g,b)<34;};
-   const add=i=>{if(i<0||i>=total||seen[i]||!isBackdrop(i))return;seen[i]=1;queue[tail++]=i;};
-   for(let x=0;x<w;x++){add(x);add((h-1)*w+x);}for(let y=1;y<h-1;y++){add(y*w);add(y*w+w-1);}
-   while(head<tail){const i=queue[head++];const p=i*4;px[p+3]=0;const x=i%w;
-    if(x>0)add(i-1);if(x<w-1)add(i+1);if(i>=w)add(i-w);if(i<total-w)add(i+w);
-    if(x>0&&i>=w)add(i-w-1);if(x<w-1&&i>=w)add(i-w+1);if(x>0&&i<total-w)add(i+w-1);if(x<w-1&&i<total-w)add(i+w+1);
-   }
-   ctx.putImageData(frame,0,0);img.src=canvas.toDataURL('image/png');
-  }catch(err){img.style.opacity='1';img.style.mixBlendMode='normal';}
- };
- if(img.complete)process();else img.addEventListener('load',process,{once:true});
-})();
