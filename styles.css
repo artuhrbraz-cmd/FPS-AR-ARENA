@@ -614,3 +614,21 @@ html.ios-browser body,body.ios-browser{min-height:100%;-webkit-text-size-adjust:
 .shot-flash{position:absolute;z-index:8;left:50%;bottom:23%;width:72px;height:72px;transform:translate(-50%,50%) scale(.3);border-radius:50%;pointer-events:none;opacity:0;background:radial-gradient(circle,#fff 0 5%,#ffe7a0 10%,#ff9c28 22%,#ff6a1244 48%,transparent 70%);mix-blend-mode:screen}
 .shot-flash.active{animation:shotFlash .12s ease-out}
 @keyframes shotFlash{0%{opacity:0;transform:translate(-50%,50%) scale(.25)}25%{opacity:1;transform:translate(-50%,50%) scale(1.2)}100%{opacity:0;transform:translate(-50%,50%) scale(.65)}}
+
+
+/* BUILD 0.6.56 — centro do disparo, vinheta tática e alvo virtual */
+body.training-active .training-reticle{display:block!important;z-index:5!important}
+body.training-active .training-vignette{z-index:3!important;opacity:1!important;background:linear-gradient(180deg,rgba(2,7,10,.68),transparent 23%,transparent 66%,rgba(2,7,10,.76)),radial-gradient(ellipse at center,transparent 34%,rgba(0,0,0,.56) 100%)!important}
+body.training-active .training-screen.night-vision:after{z-index:4!important;opacity:1!important;background:radial-gradient(ellipse at center,transparent 36%,rgba(20,95,32,.55) 100%),repeating-linear-gradient(0deg,rgba(185,255,189,.10) 0 1px,transparent 1px 4px)!important;box-shadow:inset 0 0 95px 24px rgba(34,255,74,.2)}
+body.training-active .training-screen.night-vision #trainingCamera{filter:grayscale(1) sepia(1) hue-rotate(58deg) saturate(3.2) brightness(1.25) contrast(1.22)!important}
+.training-target{position:absolute;z-index:4;left:50%;top:50%;width:82px;height:154px;transform:translate(-50%,-50%);opacity:0;pointer-events:none;transition:opacity .18s ease;filter:drop-shadow(0 0 8px rgba(105,255,112,.65))}
+.training-target .target-head{position:absolute;left:31px;top:2px;width:20px;height:22px;border:2px solid #baffb4;border-radius:50%;background:rgba(73,255,91,.13);box-shadow:0 0 12px #68ff70}
+.training-target .target-body{position:absolute;left:13px;top:28px;width:56px;height:105px;border:2px solid #baffb4;background:linear-gradient(180deg,rgba(96,255,103,.24),rgba(38,150,49,.08));clip-path:polygon(24% 0,76% 0,100% 28%,84% 39%,76% 32%,83% 100%,17% 100%,24% 32%,16% 39%,0 28%);box-shadow:inset 0 0 14px #6aff7244}
+.training-target small{position:absolute;left:50%;bottom:-17px;transform:translateX(-50%);font:800 9px Rajdhani;color:#d5ffd0;letter-spacing:1px;text-shadow:0 1px 4px #000;white-space:nowrap}
+.training-screen.night-vision .training-target{opacity:1}
+.training-target.defeated{opacity:0!important;transform:translate(-50%,-50%) scale(.82);transition:opacity .2s,transform .2s}
+body.training-active .shot-flash{left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;width:112px!important;height:112px!important;transform:translate(-50%,-50%) scale(.25)!important;z-index:8!important}
+body.training-active .shot-flash.active{animation:shotFlashCenterV656 .13s ease-out!important}
+@keyframes shotFlashCenterV656{0%{opacity:0;transform:translate(-50%,-50%) scale(.22)}22%{opacity:1;transform:translate(-50%,-50%) scale(1.18)}100%{opacity:0;transform:translate(-50%,-50%) scale(.72)}}
+body.training-active .impact-layer{z-index:6!important;overflow:visible!important}
+body.training-active .bullet-impact{width:22px;height:22px;border-width:2px;box-shadow:0 0 0 2px rgba(0,0,0,.6),0 0 10px rgba(255,255,255,.55),inset 0 0 5px #000}
