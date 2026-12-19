@@ -1059,3 +1059,23 @@ body.training-active .spent-casing{z-index:11!important}
   100%{opacity:0;transform:translate(-50%,-50%) scale(.58)}
 }
 @media(orientation:portrait){#home .promo-weapon .menu-muzzle-flash-instance{width:84px!important;height:84px!important}}
+
+
+/* BUILD 0.6.84 — recuo lateral extremo, clarão mais baixo e cápsula em diagonal */
+#home .promo-weapon.menu-shot{animation:menuWeaponRecoilV684 .34s cubic-bezier(.04,.96,.12,1)!important}
+@keyframes menuWeaponRecoilV684{
+  0%{transform:translate3d(0,0,0) rotate(0) scale(1)}
+  7%{transform:translate3d(88px,4px,0) rotate(6deg) scale(1.025)}
+  22%{transform:translate3d(58px,3px,0) rotate(3.8deg) scale(1.012)}
+  48%{transform:translate3d(17px,1px,0) rotate(1deg) scale(1)}
+  100%{transform:translate3d(0,0,0) rotate(0) scale(1)}
+}
+#home .promo-weapon .menu-muzzle-flash-instance{top:13.5%!important}
+#home .promo-weapon::after{top:13.5%!important}
+@keyframes menuCasingFlightV683{
+  0%{opacity:1;transform:translate3d(0,0,0) rotate(0) scale(1)}
+  18%{opacity:1;transform:translate3d(38px,-38px,0) rotate(130deg) scale(1.12)}
+  42%{opacity:1;transform:translate3d(calc(var(--dx)*.52),var(--arc),0) rotate(290deg) scale(1.18)}
+  68%{opacity:1;transform:translate3d(calc(var(--dx)*.82),calc(var(--arc)*.48),0) rotate(470deg) scale(1.12)}
+  100%{opacity:0;transform:translate3d(var(--dx),calc(var(--arc)*.62),0) rotate(690deg) scale(1)}
+}
