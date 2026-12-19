@@ -632,3 +632,15 @@ body.training-active .shot-flash.active{animation:shotFlashCenterV656 .13s ease-
 @keyframes shotFlashCenterV656{0%{opacity:0;transform:translate(-50%,-50%) scale(.22)}22%{opacity:1;transform:translate(-50%,-50%) scale(1.18)}100%{opacity:0;transform:translate(-50%,-50%) scale(.72)}}
 body.training-active .impact-layer{z-index:6!important;overflow:visible!important}
 body.training-active .bullet-impact{width:22px;height:22px;border-width:2px;box-shadow:0 0 0 2px rgba(0,0,0,.6),0 0 10px rgba(255,255,255,.55),inset 0 0 5px #000}
+
+
+/* BUILD 0.6.57 — arma deslocada, flash na boca do cano e feedback somente no acerto virtual */
+body.training-active .training-weapon{left:calc(50% + 8vw)!important;right:auto!important}
+@media(orientation:portrait){body.training-active .training-weapon{left:calc(50% + 6vw)!important}}
+@media(max-height:440px) and (orientation:landscape){body.training-active .training-weapon{left:calc(50% + 8vw)!important}}
+body.training-active .shot-flash{left:calc(50% + 8vw)!important;top:auto!important;right:auto!important;bottom:42vh!important;width:64px!important;height:64px!important;transform:translate(-50%,50%) scale(.2)!important}
+body.training-active .shot-flash.active{animation:shotFlashMuzzleV657 .12s ease-out!important}
+@keyframes shotFlashMuzzleV657{0%{opacity:0;transform:translate(-50%,50%) scale(.2)}25%{opacity:1;transform:translate(-50%,50%) scale(1.15)}100%{opacity:0;transform:translate(-50%,50%) scale(.62)}}
+body.training-active .training-reticle{display:none!important}
+body.training-active .hit-feedback strong{color:#fff!important;text-shadow:0 0 10px #fff,0 2px 5px #000}
+body.training-active .hit-feedback.show{animation:hitPop .58s ease-out forwards}
