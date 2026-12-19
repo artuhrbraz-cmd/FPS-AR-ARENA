@@ -114,8 +114,26 @@ function ejectMenuCasing(){
 }
 function playMenuWeaponShot(){
  const weapon=$('promoWeapon');if(!weapon)return;
- weapon.classList.remove('menu-shot');void weapon.offsetWidth;weapon.classList.add('menu-shot');
- const flash=$('menuMuzzleFlash');if(flash){flash.classList.remove('active');void flash.offsetWidth;flash.classList.add('active');}
+ // O recuo é temporário e não interrompe o movimento suave de espera.
+ if(weapon.animate){
+  weapon.getAnimations().filter(a=>a.id==='menu-shot-recoil').forEach(a=>a.cancel());
+  const recoil=weapon.animate(
+   [{translate:'0 0',rotate:'0deg'},{translate:'13px 2px',rotate:'1.15deg',offset:.28},{translate:'0 0',rotate:'0deg'}],
+   {duration:230,easing:'cubic-bezier(.18,.72,.25,1)'}
+  );
+  recoil.id='menu-shot-recoil';recoil.onfinish=()=>recoil.cancel();
+ }else{
+  weapon.classList.remove('menu-shot');void weapon.offsetWidth;weapon.classList.add('menu-shot');
+  setTimeout(()=>weapon.classList.remove('menu-shot'),240);
+ }
+ const flash=$('menuMuzzleFlash');
+ if(flash){
+  if(flash.animate){
+   flash.getAnimations().forEach(a=>a.cancel());
+   const flare=flash.animate([{opacity:0,scale:.22},{opacity:1,scale:1.28,offset:.24},{opacity:0,scale:.68}],{duration:175,easing:'ease-out'});
+   flare.onfinish=()=>{flash.style.opacity='';flash.style.scale='';flare.cancel();};
+  }else{flash.classList.remove('active');void flash.offsetWidth;flash.classList.add('active');}
+ }
  ejectMenuCasing();playSfx('shot');
 }
 let menuReplayClick=false,menuShotLock=false;
@@ -241,9 +259,10 @@ function fireOnce(){
  const weapon=$('trainingWeapon');
  if(weapon?.animate){
   if(weaponRecoilAnimation)weaponRecoilAnimation.cancel();
+  // Recuo lateral para a direita, sem empurrar a arma para baixo.
   weaponRecoilAnimation=weapon.animate(
-   [{translate:'0 0',rotate:'0deg'},{translate:'-3px 9px',rotate:'-.9deg',offset:.32},{translate:'0 0',rotate:'0deg'}],
-   {duration:155,easing:'ease-out'}
+   [{translate:'0 0',rotate:'0deg'},{translate:'14px 1px',rotate:'1.1deg',offset:.3},{translate:'0 0',rotate:'0deg'}],
+   {duration:175,easing:'cubic-bezier(.18,.72,.25,1)'}
   );
  }
  if(navigator.vibrate&&localStorage.getItem('fpsar_vibration')!=='0'&&shotsFired%4===1)navigator.vibrate(10);
