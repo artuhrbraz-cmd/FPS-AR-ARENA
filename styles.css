@@ -593,3 +593,14 @@ body.training-active .spent-casing{
 html.ios-browser .orientation-notice,body.ios-browser .orientation-notice{display:none!important}
 html.ios-browser body,body.ios-browser{min-height:100%;-webkit-text-size-adjust:100%}
 @media(orientation:portrait){html.ios-browser .orientation-notice{display:none!important}html.ios-browser .main-menu{top:2%;bottom:2%;max-height:96%;overflow-y:auto;overscroll-behavior:contain}html.ios-browser .main-menu h1{font-size:clamp(34px,9vw,48px)}html.ios-browser .menu-buttons{gap:6px}html.ios-browser .menu-button{min-height:42px}html.ios-browser .promo-copy{left:4%;right:4%;top:2%;max-width:none}html.ios-browser .promo-weapon{width:min(62vw,330px)}}
+
+
+/* BUILD 0.6.54 — VISÃO TÁTICA: filtro visual local, ativado sob demanda */
+.vision-toggle{display:flex;align-items:center;gap:8px;min-height:38px;padding:5px 11px;background:#07120dcc;border:1px solid #9db6a855;color:#dce9d7;font:700 11px 'Barlow Condensed';letter-spacing:1.2px;white-space:nowrap}
+.vision-toggle small{color:#9eada5;font:600 8px Rajdhani;letter-spacing:1px}
+.vision-toggle[aria-pressed="true"]{background:#173b24e8;border-color:#9bdf8b;color:#d9ffd0;box-shadow:0 0 15px #79d66c45}
+.training-screen.night-vision #trainingCamera{filter:grayscale(1) sepia(1) hue-rotate(58deg) saturate(2.5) brightness(1.16) contrast(1.16)}
+.training-screen.night-vision:after{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at center,transparent 48%,#071b0d99 100%),repeating-linear-gradient(0deg,#b9ffbd08 0 1px,transparent 1px 4px);mix-blend-mode:screen}
+.training-screen.night-vision .training-vignette{opacity:.35}
+.training-screen.night-vision .training-top,.training-screen.night-vision .training-hud-left,.training-screen.night-vision .training-ammo,.training-screen.night-vision .training-controls,.training-screen.night-vision .training-toast,.training-screen.night-vision .training-weapon,.training-screen.night-vision .training-reticle,.training-screen.night-vision .hit-feedback,.training-screen.night-vision .casing-layer{z-index:3}
+@media(max-width:760px){.vision-toggle{min-height:34px;padding:4px 7px;font-size:10px}.vision-toggle small{font-size:7px}}
