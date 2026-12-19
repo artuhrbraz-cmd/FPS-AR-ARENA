@@ -140,10 +140,11 @@ function playMenuWeaponShot(){
    flash.setAttribute('aria-hidden','true');
    flash.style.left=(wr.left-hr.left+wr.width*.405)+'px';
    flash.style.top=(wr.top-hr.top+wr.height*.135)+'px';
-   // Duas labaredas cruzadas formam um X de fogo em cada disparo.
-   [45,-45].forEach(angle=>{
+   // X bem definido: dois braços largos, cruzados e criados em todo disparo.
+   [45,-45].forEach((angle,index)=>{
     const arm=document.createElement('i');arm.className='menu-flame-cross-arm';
     arm.style.setProperty('--cross-angle',angle+'deg');
+    arm.style.setProperty('--cross-delay',(index*18)+'ms');
     flash.appendChild(arm);
    });
    home.appendChild(flash);
