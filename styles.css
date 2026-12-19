@@ -520,3 +520,12 @@ html,body{min-height:100%;overscroll-behavior:none}
 @media(prefers-reduced-motion:reduce){
  .battle-haze:before{animation:none!important;transform:none!important}
 }
+
+
+/* BUILD 0.6.49 — otimização do modo treino para celulares */
+#trainingCamera{transform:translateZ(0);filter:none!important}
+.training-weapon{filter:brightness(1.75) contrast(1.18)!important;will-change:transform,translate,rotate}
+.training-weapon.weapon-fire{animation:none!important}
+.casing-layer{perspective:none!important;transform-style:flat!important}
+.spent-casing{will-change:transform;backface-visibility:hidden;transform-style:flat!important}
+@media(max-width:760px){.training-weapon{filter:brightness(1.65) contrast(1.14)!important}}
