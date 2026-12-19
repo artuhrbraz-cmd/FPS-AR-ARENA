@@ -413,3 +413,34 @@ html,body{min-height:100%;overscroll-behavior:none}
 .backdrop{background-image:url('https://www.winorm.com/pictures/blog/large/strategies-to-dominate-in-war-themed-video-games_1.webp'),url('https://images.squarespace-cdn.com/content/v1/62fbfbed423b4f1bb8caed31/0cbfa318-9a3e-46e3-9d0f-70557c310eee/3.jpg'),url('/warzone-bg.webp')!important;background-position:center center!important;background-size:cover!important;background-repeat:no-repeat!important;background-color:#081018!important;animation:none!important;transform:none!important;filter:none!important}
 .main-menu{background:linear-gradient(135deg,rgba(3,9,14,.84),rgba(4,10,15,.72))!important;backdrop-filter:blur(7px)!important;-webkit-backdrop-filter:blur(7px)!important}
 @media(orientation:portrait){.backdrop{background-position:58% center!important}.main-menu{background:linear-gradient(135deg,rgba(3,9,14,.82),rgba(4,10,15,.72))!important}}
+
+
+/* BUILD 0.6.46 — atmosfera de guerra viva: camadas independentes e movimento sutil */
+.backdrop{background-position:center center,center center,center center!important;animation:arenaBackgroundFloat 42s ease-in-out infinite alternate!important;will-change:background-position}
+.backdrop:before,.backdrop:after{content:"";position:absolute;inset:-12%;pointer-events:none;display:block}
+.backdrop:before{
+ z-index:1;opacity:.34;mix-blend-mode:screen;
+ background:
+ radial-gradient(ellipse 18% 7% at 17% 69%,#aeb9b744 0,transparent 76%),
+ radial-gradient(ellipse 22% 9% at 78% 58%,#c0c8c044 0,transparent 78%),
+ radial-gradient(ellipse 16% 6% at 53% 83%,#aeb8b83b 0,transparent 80%);
+ filter:blur(15px);animation:groundSmokeLeft 29s ease-in-out infinite alternate
+}
+.backdrop:after{
+ z-index:2;opacity:.2;
+ background:
+ radial-gradient(circle at 12% 32%,#d4d9c9 0 1px,transparent 2px),
+ radial-gradient(circle at 29% 73%,#c6cfc4 0 1px,transparent 2px),
+ radial-gradient(circle at 47% 45%,#e1d8bd 0 1px,transparent 2px),
+ radial-gradient(circle at 68% 81%,#c6cfc4 0 1.5px,transparent 2.5px),
+ radial-gradient(circle at 86% 38%,#e1d8bd 0 1px,transparent 2px),
+ radial-gradient(circle at 93% 66%,#c6cfc4 0 1px,transparent 2px);
+ background-size:100% 100%;animation:embersDrift 24s linear infinite
+}
+.battle-haze{z-index:2;opacity:.52;mix-blend-mode:screen}
+.battle-haze:before{opacity:.72;filter:blur(28px);animation:smokeDrift 27s ease-in-out infinite alternate}
+.battle-haze:after{opacity:.6;filter:blur(32px);animation:smokeDrift 36s ease-in-out infinite alternate-reverse}
+@keyframes arenaBackgroundFloat{0%{background-position:50% 50%,50% 50%,50% 50%}100%{background-position:51.2% 49.4%,49.2% 50.8%,50% 50%}}
+@keyframes groundSmokeLeft{0%{transform:translate3d(-2.5%,1%,0) scale(.96);opacity:.2}100%{transform:translate3d(2.5%,-1.5%,0) scale(1.07);opacity:.42}}
+@keyframes embersDrift{0%{transform:translate3d(-1.5%,1%,0);background-position:0 0}50%{transform:translate3d(1%, -1%,0);background-position:18px -12px}100%{transform:translate3d(2%, -2%,0);background-position:34px -25px}}
+@media(prefers-reduced-motion:reduce){.backdrop,.backdrop:before,.backdrop:after,.battle-haze,.battle-haze:before,.battle-haze:after{animation:none!important;transform:none!important}}
