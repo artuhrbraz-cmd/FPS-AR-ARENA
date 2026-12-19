@@ -1550,3 +1550,31 @@ body.training-active .spent-casing{z-index:11!important}
  35%{opacity:1;transform:translate(-50%,-50%) scale(1.26)}
  100%{opacity:0;transform:translate(-50%,-50%) scale(.58)}
 }
+
+
+/* BUILD 0.6.101 — menu sem disparos; somente idle suave, fumaça e fundo animado */
+#home .menu-muzzle-flash,
+#home .menu-muzzle-flash-instance,
+#home .menu-muzzle-flash-overlay,
+#home .menu-casing-layer,
+#home .menu-spent-casing{display:none!important;animation:none!important}
+#home .promo-weapon{animation:weaponIdleMenuV06101 6.8s ease-in-out infinite!important;transform-origin:70% 82%!important;will-change:transform}
+#home .promo-weapon .menu-muzzle-smoke{display:block!important;opacity:.46!important;animation:muzzleSmokeDriftV685 2.2s ease-out infinite!important}
+#home .promo-weapon .menu-muzzle-smoke::before{animation-duration:2.7s!important}
+#home .promo-weapon .menu-muzzle-smoke::after{animation-duration:3.1s!important;animation-delay:-1.55s!important}
+#home~.backdrop{animation:arenaBackgroundIdleV06101 42s ease-in-out infinite alternate!important}
+.backdrop{animation:arenaBackgroundIdleV06101 42s ease-in-out infinite alternate!important;transform-origin:center center;will-change:transform}
+@keyframes weaponIdleMenuV06101{
+ 0%,100%{transform:translate3d(0,0,0) rotate(0deg)}
+ 28%{transform:translate3d(-2px,-3px,0) rotate(-.14deg)}
+ 58%{transform:translate3d(2px,1px,0) rotate(.12deg)}
+ 82%{transform:translate3d(1px,-1px,0) rotate(.04deg)}
+}
+@keyframes arenaBackgroundIdleV06101{
+ 0%{transform:scale(1.025) translate3d(0,0,0)}
+ 50%{transform:scale(1.055) translate3d(-.35%,.18%,0)}
+ 100%{transform:scale(1.075) translate3d(.25%,-.15%,0)}
+}
+@media(prefers-reduced-motion:reduce){
+ #home .promo-weapon,.backdrop{animation:none!important}
+}
