@@ -529,3 +529,33 @@ html,body{min-height:100%;overscroll-behavior:none}
 .casing-layer{perspective:none!important;transform-style:flat!important}
 .spent-casing{will-change:transform;backface-visibility:hidden;transform-style:flat!important}
 @media(max-width:760px){.training-weapon{filter:brightness(1.65) contrast(1.14)!important}}
+
+
+/* BUILD 0.6.50 — modo treino econômico para Android de entrada */
+body.training-active .backdrop,
+body.training-active .battle-haze,
+body.training-active .shade,
+body.training-active .grain{display:none!important;animation:none!important;filter:none!important}
+body.training-active{background:#05090d!important}
+body.training-active .training-screen{contain:strict;isolation:isolate}
+body.training-active #trainingCamera{transform:none!important;object-fit:cover;filter:none!important}
+body.training-active .training-vignette{background:linear-gradient(180deg,#02070a88,transparent 25%,transparent 68%,#02070aaa)!important}
+body.training-active .training-weapon{filter:none!important;will-change:transform}
+body.training-active .casing-layer{contain:layout paint;perspective:none!important;transform:none!important}
+body.training-active .spent-casing{
+ width:5px!important;height:12px!important;border:1px solid #d5ad58!important;
+ border-radius:2px!important;box-shadow:none!important;
+ background:linear-gradient(90deg,#75511b,#e5c36c 55%,#75511b)!important;
+ animation:casingLiteV650 1s ease-out forwards!important;
+ transform-style:flat!important;backface-visibility:hidden!important;
+ will-change:transform,opacity
+}
+body.training-active .spent-casing:after{display:none!important}
+@keyframes casingLiteV650{
+ 0%{opacity:1;transform:translate3d(0,0,0) rotate(0deg) scale(1)}
+ 35%{opacity:1;transform:translate3d(55px,-75px,0) rotate(150deg) scale(1.05)}
+ 100%{opacity:0;transform:translate3d(150px,55vh,0) rotate(360deg) scale(.85)}
+}
+@media(max-width:760px){
+ body.training-active .training-controls{bottom:max(12px,env(safe-area-inset-bottom))}
+}
