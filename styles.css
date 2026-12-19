@@ -721,3 +721,6 @@ body.training-active .hit-feedback strong{color:#fff!important;text-shadow:0 0 1
 #hitMarker span,.hit-feedback span{font:900 11px/13px 'Barlow Condensed',Arial!important;letter-spacing:.7px!important;color:#fff!important;text-shadow:0 1px 4px #000!important}
 #hitMarker.show,.hit-feedback.show{animation:hitPopFast .30s ease-out forwards!important}
 @keyframes hitPopFast{0%{opacity:0;transform:translate(-50%,-50%) scale(.65)}20%{opacity:1;transform:translate(-50%,-50%) scale(1.05)}72%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(.96)}}
+
+/* BUILD 0.6.66 — sala teste apenas para prévia de câmera e arma */
+body.training-active #trainingTarget,body.training-active #hitMarker{display:none!important;visibility:hidden!important;opacity:0!important}
