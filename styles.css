@@ -444,3 +444,38 @@ html,body{min-height:100%;overscroll-behavior:none}
 @keyframes groundSmokeLeft{0%{transform:translate3d(-2.5%,1%,0) scale(.96);opacity:.2}100%{transform:translate3d(2.5%,-1.5%,0) scale(1.07);opacity:.42}}
 @keyframes embersDrift{0%{transform:translate3d(-1.5%,1%,0);background-position:0 0}50%{transform:translate3d(1%, -1%,0);background-position:18px -12px}100%{transform:translate3d(2%, -2%,0);background-position:34px -25px}}
 @media(prefers-reduced-motion:reduce){.backdrop,.backdrop:before,.backdrop:after,.battle-haze,.battle-haze:before,.battle-haze:after{animation:none!important;transform:none!important}}
+
+
+/* BUILD 0.6.47 — correção de camadas: efeitos visíveis acima do sombreado */
+.battle-haze{
+ z-index:3!important;opacity:.82!important;overflow:hidden!important;pointer-events:none!important;
+ background:
+ radial-gradient(ellipse 28% 14% at 72% 72%,rgba(166,178,165,.16),transparent 75%),
+ radial-gradient(ellipse 22% 11% at 23% 80%,rgba(185,194,187,.13),transparent 76%),
+ linear-gradient(115deg,transparent 32%,rgba(194,201,201,.045) 50%,transparent 68%)!important;
+ animation:arenaAtmosphereV647 19s ease-in-out infinite alternate!important
+}
+.battle-haze:before,.battle-haze:after{
+ content:"";position:absolute;display:block;inset:-35%;pointer-events:none;
+ background:
+ radial-gradient(ellipse 19% 8% at 24% 62%,rgba(196,205,199,.24),transparent 75%),
+ radial-gradient(ellipse 23% 10% at 68% 47%,rgba(174,185,179,.2),transparent 78%),
+ radial-gradient(ellipse 17% 7% at 83% 78%,rgba(204,211,204,.17),transparent 75%);
+ filter:blur(20px);opacity:.8;
+ animation:arenaSmokeV647 25s ease-in-out infinite alternate!important
+}
+.battle-haze:after{
+ opacity:.58;filter:blur(12px);
+ background:
+ radial-gradient(circle,rgba(220,216,190,.8) 0 1px,transparent 2px) 0 0/137px 113px,
+ radial-gradient(circle,rgba(193,204,198,.72) 0 1px,transparent 2px) 40px 30px/181px 149px,
+ radial-gradient(circle,rgba(222,215,190,.58) 0 1px,transparent 2px) 20px 70px/223px 177px;
+ animation:arenaParticlesV647 32s linear infinite!important
+}
+.main-menu{position:relative;z-index:5!important}
+.promo-weapon{z-index:4!important}
+.promo-copy{z-index:5!important}
+@keyframes arenaAtmosphereV647{0%{transform:translate3d(-1.5%,0,0);opacity:.55}100%{transform:translate3d(1.5%,-.7%,0);opacity:.9}}
+@keyframes arenaSmokeV647{0%{transform:translate3d(-3%,1.5%,0) scale(.92)}50%{transform:translate3d(0,-1%,0) scale(1.02)}100%{transform:translate3d(3%,-2%,0) scale(1.1)}}
+@keyframes arenaParticlesV647{0%{transform:translate3d(-1%,1%,0);background-position:0 0,40px 30px,20px 70px}100%{transform:translate3d(2%,-2%,0);background-position:75px -95px,-55px 105px,90px -65px}}
+@media(prefers-reduced-motion:reduce){.battle-haze,.battle-haze:before,.battle-haze:after{animation:none!important}}
