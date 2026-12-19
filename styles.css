@@ -1291,3 +1291,20 @@ body.training-active .spent-casing{z-index:11!important}
  #home .promo-weapon .menu-muzzle-flash-instance{width:126px!important;height:116px!important}
  #home .promo-weapon .menu-flame-core{width:38px!important;height:38px!important}
 }
+
+
+/* BUILD 0.6.94 — clarão fora da camada da imagem da arma */
+#home .menu-muzzle-flash-overlay{
+ position:absolute!important;z-index:9999!important;
+ display:block!important;visibility:visible!important;opacity:0;
+ width:148px!important;height:132px!important;
+ margin:0!important;padding:0!important;border:0!important;
+ border-radius:50%!important;overflow:visible!important;
+ pointer-events:none!important;transform:translate(-50%,-50%) scale(.18);
+ background:radial-gradient(circle at center,#fff 0 8%,#fffde0 15%,#ffe36a 27%,#ff9a2d 44%,#f34b13 61%,#f34b1355 73%,transparent 86%)!important;
+ filter:drop-shadow(0 0 12px #fff3a0) drop-shadow(0 0 26px #ff9b28)!important;
+ animation:menuFireBallBurstV693 380ms ease-out both!important;
+}
+#home .menu-muzzle-flash-overlay .menu-flame-ray{z-index:2!important}
+#home .menu-muzzle-flash-overlay .menu-flame-core{z-index:3!important}
+#home .menu-muzzle-flash-overlay .menu-flame-spark{z-index:4!important}
