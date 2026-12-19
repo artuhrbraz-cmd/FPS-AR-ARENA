@@ -686,3 +686,7 @@ body.training-active .hit-feedback strong{color:#fff!important;text-shadow:0 0 1
 .training-target .target-body{border:0!important;background:linear-gradient(180deg,rgba(205,215,220,.30),rgba(105,120,130,.22))!important;box-shadow:none!important}
 .training-target .target-limb{background:rgba(175,190,198,.26)!important;border:0!important;box-shadow:none!important}
 .training-target small{color:#f1f4f1!important;text-shadow:0 1px 4px #000!important}
+
+
+/* BUILD 0.6.63 — remove o boneco holográfico da câmera */
+#trainingTarget,.training-target,.hit-feedback{display:none!important;visibility:hidden!important;opacity:0!important}
