@@ -883,3 +883,16 @@ body.bomb-briefing-active .bomb-cancel{border-color:#7dbbd066;color:#d9f4ff}
 .bomb-milestone p{margin:4px 0 7px;font-size:13px;line-height:1.4}
 .bomb-milestone small{display:block;color:#8eeaff;font-size:11px;font-weight:800;line-height:1.35}
 @keyframes milestoneIn{from{opacity:0;translate:0 -9px}to{opacity:1;translate:0 0}}
+
+
+/* BUILD 0.6.77 — animações robustas e recuo lateral para a direita */
+.promo-weapon{animation:menuIdleWeapon 4.2s ease-in-out infinite!important;transform-origin:74% 82%;will-change:translate,rotate;z-index:9!important}
+@keyframes menuIdleWeapon{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -5px;rotate:.24deg}}
+.promo-weapon.menu-shot{animation:menuIdleWeapon 4.2s ease-in-out infinite!important}
+.menu-muzzle-flash{z-index:6!important;mix-blend-mode:screen;will-change:opacity,scale}
+.menu-casing-layer{z-index:7!important}
+.menu-spent-casing{z-index:7!important}
+body.training-active .training-weapon{z-index:10!important;will-change:translate,rotate,transform}
+body.training-active .shot-flash{z-index:9!important}
+body.training-active .casing-layer{z-index:11!important;pointer-events:none}
+body.training-active .spent-casing{z-index:11!important}
