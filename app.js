@@ -456,6 +456,7 @@ async function enterOnlineRoom(host,code=''){
  }catch(error){
   $('roomNote').textContent=error.message||'Não foi possível conectar.';
   toast(error.message||'Falha ao entrar na sala.');
+  if(onlineRoomToken){try{await onlineServerApi('leave')}catch(e){}}
   if(onlineChannel){try{await onlineChannel.unsubscribe()}catch(e){}onlineChannel=null;}
   onlineRoomToken=null;onlinePlayers=[];
  }
