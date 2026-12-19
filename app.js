@@ -140,10 +140,11 @@ try{$('soundToggle').checked=localStorage.getItem('fpsar_sound')!=='0';$('vibrat
 if(location.search.includes('room=')){const code=new URLSearchParams(location.search).get('room');$('joinCode').value=(code||'').toUpperCase();show('join');}
 let cameraStream=null,ammo=30,reserveMags=10,reloading=false,toastTimer,deviceTilt={gamma:0,beta:0,yaw:0},tiltReady=false,baseAlpha=null;
 function toast(msg){const el=$('trainingToast');el.textContent=msg;el.classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('visible'),1500);}
-async function enterTraining(){immersive();show('training');$('cameraStatus').textContent='SOLICITANDO ACESSO À CÂMERA';try{if(!navigator.mediaDevices?.getUserMedia)throw new Error('Câmera indisponível. Abra o jogo em HTTPS no Chrome.');cameraStream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:640,max:640},height:{ideal:480,max:480},frameRate:{ideal:24,max:24}}});$('trainingCamera').srcObject=cameraStream;await $('trainingCamera').play();$('cameraStatus').textContent='CÂMERA ATIVA · AMBIENTE REAL';startPresenceDetection();targetHp=100;targetScore=0;targetActive=true;$('trainingTarget')?.classList.remove('defeated');if($('trainingTargetHp'))$('trainingTargetHp').textContent='100 HP';}catch(err){$('cameraStatus').textContent='CÂMERA NÃO DISPONÍVEL';toast(err.name==='NotAllowedError'?'Permita o acesso à câmera para jogar.':(err.message||'Não foi possível abrir a câmera.'));}}
+async function enterTraining(){immersive();show('training');$('cameraStatus').textContent='SOLICITANDO ACESSO À CÂMERA';try{if(!navigator.mediaDevices?.getUserMedia)throw new Error('Câmera indisponível. Abra o jogo em HTTPS no Chrome.');cameraStream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:640,max:640},height:{ideal:480,max:480},frameRate:{ideal:24,max:24}}});$('trainingCamera').srcObject=cameraStream;await $('trainingCamera').play();$('cameraStatus').textContent='CÂMERA ATIVA · AMBIENTE REAL';startPresenceDetection();clearTimeout(targetRespawnTimer);targetHp=100;targetScore=0;targetActive=false;$('trainingTarget')?.classList.add('defeated');if($('trainingTargetHp'))$('trainingTargetHp').textContent='MODO TESTE';}catch(err){$('cameraStatus').textContent='CÂMERA NÃO DISPONÍVEL';toast(err.name==='NotAllowedError'?'Permita o acesso à câmera para jogar.':(err.message||'Não foi possível abrir a câmera.'));}}
 $('trainingBtn').onclick=enterTraining;
-function stopTraining(){stopPresenceDetection();setTacticalVision(false);stopAutoFire();if(cameraStream){cameraStream.getTracks().forEach(t=>t.stop());cameraStream=null;}$('trainingCamera').srcObject=null;$('casingLayer').replaceChildren();show('home');}
+function stopTraining(){stopPresenceDetection();setTacticalVision(false);stopAutoFire();clearTimeout(targetRespawnTimer);targetActive=false;if(cameraStream){cameraStream.getTracks().forEach(t=>t.stop());cameraStream=null;}$('trainingCamera').srcObject=null;$('casingLayer').replaceChildren();show('home');}
 $('trainingBack').onclick=stopTraining;
+document.addEventListener('visibilitychange',()=>{if(document.hidden){stopAutoFire();stopPresenceDetection();}else if($('training')?.classList.contains('active')&&cameraStream?.active){startPresenceDetection();}});
 function updateAmmo(){$('ammoCount').innerHTML=ammo+' <i>/ '+reserveMags+' PENTES</i>';}
 function showBulletImpact(){const layer=$('impactLayer');if(!layer)return;while(layer.childElementCount>=8)layer.firstElementChild.remove();const mark=document.createElement('span');mark.className='bullet-impact';const x=Math.max(8,Math.min(92,50-((deviceTilt.yaw||deviceTilt.gamma||0)*.72)));const y=Math.max(8,Math.min(92,50+(deviceTilt.beta||0)*.42));mark.style.left=x+'%';mark.style.top=y+'%';layer.appendChild(mark);mark.addEventListener('animationend',()=>mark.remove(),{once:true});}
 function showShotFlash(){const flash=$('shotFlash');if(!flash)return;flash.classList.remove('active');void flash.offsetWidth;flash.classList.add('active');}
@@ -246,7 +247,7 @@ async function ensurePresenceModel(){
   await tf.ready();
   presenceModel=await cocoSsd.load({base:'lite_mobilenet_v2'});
   return presenceModel;
- })();
+ })().catch(error=>{presenceScriptPromise=null;presenceModel=null;throw error;});
  return presenceScriptPromise;
 }
 function drawPresence(predictions){
