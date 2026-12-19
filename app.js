@@ -106,13 +106,13 @@ function ejectMenuCasing(){
  while(layer.childElementCount>=4)layer.firstElementChild.remove();
  const hr=home.getBoundingClientRect(),wr=weapon.getBoundingClientRect();
  const shell=document.createElement('span');shell.className='spent-casing menu-spent-casing';
- // Nasce na lateral direita da arma, sobe mais e depois cai.
- const sx=wr.left-hr.left+wr.width*.90,sy=wr.top-hr.top+wr.height*.53;
- const dx=90+Math.random()*45,fall=window.innerHeight*(.20+Math.random()*.07),spin=(540+Math.random()*700)*(Math.random()<.5?-1:1);
+ // Cápsula sai do lado direito, ganha altura e percorre um arco para cima/direita.
+ const sx=wr.left-hr.left+wr.width*.91,sy=wr.top-hr.top+wr.height*.49;
+ const dx=125+Math.random()*55,fall=window.innerHeight*(.06+Math.random()*.035),spin=(620+Math.random()*680)*(Math.random()<.5?-1:1);
  shell.style.setProperty('--sx',sx.toFixed(1)+'px');shell.style.setProperty('--sy',sy.toFixed(1)+'px');
  shell.style.setProperty('--dx',dx.toFixed(1)+'px');shell.style.setProperty('--dy',fall.toFixed(1)+'px');
- shell.style.setProperty('--arc',(-75-Math.random()*30).toFixed(1)+'px');shell.style.setProperty('--spin',spin.toFixed(1)+'deg');
- shell.style.setProperty('--flight','.78s');layer.appendChild(shell);
+ shell.style.setProperty('--arc',(-125-Math.random()*35).toFixed(1)+'px');shell.style.setProperty('--spin',spin.toFixed(1)+'deg');
+ shell.style.setProperty('--flight','.82s');layer.appendChild(shell);
  shell.addEventListener('animationend',()=>shell.remove(),{once:true});
 }
 function playMenuWeaponShot(){
@@ -122,13 +122,11 @@ function playMenuWeaponShot(){
   clearTimeout(weapon._menuShotReset);
   weapon._menuShotReset=setTimeout(()=>weapon.classList.remove('menu-shot'),260);
  }
- const flash=$('menuMuzzleFlash');
- if(flash&&weapon){
-  // O clarão passa a ser filho da própria arma: não depende de coordenadas da tela.
-  if(flash.parentElement!==weapon)weapon.appendChild(flash);
-  flash.classList.remove('active');void flash.offsetWidth;flash.classList.add('active');
-  clearTimeout(flash._menuFlashReset);
-  flash._menuFlashReset=setTimeout(()=>flash.classList.remove('active'),260);
+ if(weapon){
+  // Clarão renderizado por pseudo-elemento na própria arma, acima da imagem.
+  weapon.classList.remove('menu-muzzle-blast');void weapon.offsetWidth;weapon.classList.add('menu-muzzle-blast');
+  clearTimeout(weapon._menuFlashReset);
+  weapon._menuFlashReset=setTimeout(()=>weapon.classList.remove('menu-muzzle-blast'),300);
  }
  ejectMenuCasing();playSfx('shot');
 }
