@@ -101,21 +101,37 @@ function stopMenuMusic(){
  if(!musicStarted)return;if(musicTimer){clearInterval(musicTimer);musicTimer=null;}
  musicNodes.forEach(n=>{try{if(n.stop)n.stop();n.disconnect();}catch(e){}});musicNodes=[];musicStarted=false;
 }
-function playMenuWeaponShot(){
- const weapon=$('promoWeapon'),gun=weapon?.querySelector('img');
- if(!weapon)return;
- weapon.classList.remove('menu-shot');void weapon.offsetWidth;weapon.classList.add('menu-shot');
- if(gun&&gun.animate)gun.animate([{transform:'translate3d(0,0,0)'},{transform:'translate3d(-7px,11px,0) scale(1.015)',offset:.28},{transform:'translate3d(0,0,0)'}],{duration:190,easing:'cubic-bezier(.2,.8,.2,1)'});
- const flash=$('menuMuzzleFlash');
- if(flash){flash.classList.remove('active');void flash.offsetWidth;flash.classList.add('active');}
- try{playSfx('shot');}catch(e){}
+function ejectMenuCasing(){
+ const layer=$('menuCasingLayer');if(!layer)return;
+ while(layer.childElementCount>=4)layer.firstElementChild.remove();
+ const shell=document.createElement('span');shell.className='spent-casing menu-spent-casing';
+ const dx=100+Math.random()*95,fall=window.innerHeight*(.36+Math.random()*.12),spin=(540+Math.random()*700)*(Math.random()<.5?-1:1);
+ shell.style.setProperty('--sx','77%');shell.style.setProperty('--sy','64%');
+ shell.style.setProperty('--dx',dx.toFixed(1)+'px');shell.style.setProperty('--dy',fall.toFixed(1)+'px');
+ shell.style.setProperty('--arc',(-35-Math.random()*35).toFixed(1)+'px');shell.style.setProperty('--spin',spin.toFixed(1)+'deg');
+ shell.style.setProperty('--flight','.62s');layer.appendChild(shell);
+ shell.addEventListener('animationend',()=>shell.remove(),{once:true});
 }
-let menuShotLock=false;
-document.addEventListener('pointerdown',e=>{
- const btn=e.target.closest('button');if(!btn||!$('home')?.classList.contains('active'))return;
- if(menuShotLock)return;menuShotLock=true;playMenuWeaponShot();setTimeout(()=>menuShotLock=false,110);
-},{capture:true,passive:true});
-document.addEventListener('click',e=>{const btn=e.target.closest('button');if(!btn)return;if($('home')?.classList.contains('active')&&!menuShotLock)playMenuWeaponShot();if(!$('training')?.classList.contains('active'))startMenuMusic();if(!['fireBtn','reloadBtn'].includes(btn.id))playSfx('tap');},{capture:true});
+function playMenuWeaponShot(){
+ const weapon=$('promoWeapon');if(!weapon)return;
+ weapon.classList.remove('menu-shot');void weapon.offsetWidth;weapon.classList.add('menu-shot');
+ const flash=$('menuMuzzleFlash');if(flash){flash.classList.remove('active');void flash.offsetWidth;flash.classList.add('active');}
+ ejectMenuCasing();playSfx('shot');
+}
+let menuReplayClick=false,menuShotLock=false;
+document.addEventListener('click',e=>{
+ if(!$('home')?.classList.contains('active')||menuReplayClick)return;
+ const btn=e.target.closest('button');
+ e.preventDefault();e.stopImmediatePropagation();
+ if(menuShotLock)return;
+ menuShotLock=true;playMenuWeaponShot();
+ if(btn){
+  setTimeout(()=>{
+   menuReplayClick=true;
+   try{btn.click();}finally{menuReplayClick=false;menuShotLock=false;}
+  },210);
+ }else setTimeout(()=>{menuShotLock=false;},150);
+},{capture:true});
 
 const screens=[...document.querySelectorAll('.screen')];
 function shareGame(){const payload={title:'FPS AR ARENA',text:'🎯 A batalha está no seu ambiente! Entre na arena e teste o FPS AR ARENA direto pelo celular:',url:location.origin+'/'};if(navigator.share){navigator.share(payload).catch(()=>{});}else if(navigator.clipboard?.writeText){navigator.clipboard.writeText(payload.text+' '+payload.url).then(()=>toast('LINK COPIADO PARA COMPARTILHAR')).catch(()=>{});}else{prompt('Copie o link do FPS AR ARENA:',payload.url);}}
@@ -336,7 +352,7 @@ function openBombBriefing(){
 $('soloBombBtn')?.addEventListener('click',openBombBriefing);
 async function startBombMatch(){
  $('bombBriefing').hidden=true;$('bombBriefing').classList.remove('ready');document.body.classList.remove('bomb-briefing-active');bombMode=true;bombTargets={disarm:{done:false,progress:0},destroy:{done:false,hp:100}};
- bombDetections={disarm:null,destroy:null};bombTimeLeft=120;bombHoldActive=false;
+ bombDetections={disarm:null,destroy:null};$('bombMilestone').hidden=true;clearTimeout(window.bombMilestoneTimer);bombTimeLeft=120;bombHoldActive=false;
  targetActive=false;clearInterval(bombClock);clearTimeout(bombScanTimer);
  ammo=30;reserveMags=10;updateAmmo();$('bombResult').hidden=true;$('bombMissionHud').hidden=false;
  $('bombMissionName').textContent='DUAS BOMBAS · DOIS OBJETIVOS';
@@ -397,6 +413,12 @@ function finishBombMission(won,message){
  $('bombOutlineDisarm').hidden=true;$('bombOutlineDestroy').hidden=true;
  if(won){tone(880,.2,'sine',.12,350);toast('DUAS BOMBAS NEUTRALIZADAS!');}else toast('MISSÃO ENCERRADA');
 }
+function showBombMilestone(title,message,next){
+ const panel=$('bombMilestone');if(!panel)return;
+ $('bombMilestoneTitle').textContent=title;$('bombMilestoneText').textContent=message;$('bombMilestoneNext').textContent=next;
+ panel.hidden=false;clearTimeout(window.bombMilestoneTimer);
+ window.bombMilestoneTimer=setTimeout(()=>{panel.hidden=true;},4200);
+}
 function checkBombVictory(){
  if(bombTargets.disarm.done&&bombTargets.destroy.done)finishBombMission(true,'Você encontrou e neutralizou as duas bombas: uma foi desarmada e a outra destruída.');
 }
@@ -404,7 +426,7 @@ function bombShotHit(){
  if(!bombMode||!bombDetections.destroy||bombTargets.destroy.done)return;
  bombTargets.destroy.hp=Math.max(0,bombTargets.destroy.hp-12.5);updateBombProgress();
  $('bombDetectionStatus').textContent='BOMBA DESTRUIR · '+Math.ceil(bombTargets.destroy.hp)+'% RESTANTE';
- if(bombTargets.destroy.hp<=0){bombTargets.destroy.done=true;$('bombOutlineDestroy').hidden=true;checkBombVictory();if(bombMode)$('bombDetectionStatus').textContent='BOMBA DESTRUIDA · CONTINUE PROCURANDO';}
+ if(bombTargets.destroy.hp<=0){bombTargets.destroy.done=true;$('bombOutlineDestroy').hidden=true;showBombMilestone('BOMBA DESTRUIDA!', 'Parabéns! Você conseguiu destruir a bomba '+bombColors.destroy.name+'.', bombTargets.disarm.done?'Objetivos concluídos!':'Agora encontre a bomba '+bombColors.disarm.name+' e desarme-a.');checkBombVictory();if(bombMode)$('bombDetectionStatus').textContent='BOMBA DESTRUIDA · CONTINUE PROCURANDO';}
 }
 function startBombDisarmHold(e){
  if(!bombMode||bombHoldActive||bombTargets.disarm.done)return;e.preventDefault();
@@ -414,7 +436,7 @@ function startBombDisarmHold(e){
   if(!bombMode||!bombHoldActive||!bombDetections.disarm||bombTargets.disarm.done){stopBombDisarmHold();return;}
   bombTargets.disarm.progress=Math.min(100,bombTargets.disarm.progress+2.5);updateBombProgress();
   $('bombDetectionStatus').textContent='DESARMANDO BOMBA · '+Math.round(bombTargets.disarm.progress)+'%';
-  if(bombTargets.disarm.progress>=100){bombTargets.disarm.done=true;stopBombDisarmHold();$('bombOutlineDisarm').hidden=true;checkBombVictory();if(bombMode)$('bombDetectionStatus').textContent='BOMBA DESARMADA · CONTINUE PROCURANDO';}
+  if(bombTargets.disarm.progress>=100){bombTargets.disarm.done=true;stopBombDisarmHold();$('bombOutlineDisarm').hidden=true;showBombMilestone('BOMBA DESARMADA!', 'Parabéns! Você conseguiu desarmar a bomba '+bombColors.disarm.name+'.', bombTargets.destroy.done?'Objetivos concluídos!':'Agora encontre a bomba '+bombColors.destroy.name+' e destrua-a.');checkBombVictory();if(bombMode)$('bombDetectionStatus').textContent='BOMBA DESARMADA · CONTINUE PROCURANDO';}
  },100);
 }
 function stopBombDisarmHold(){bombHoldActive=false;clearInterval(bombHoldTimer);$('disarmBtn')?.classList.remove('holding');}
