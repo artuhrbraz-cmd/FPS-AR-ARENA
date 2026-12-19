@@ -101,8 +101,21 @@ function stopMenuMusic(){
  if(!musicStarted)return;if(musicTimer){clearInterval(musicTimer);musicTimer=null;}
  musicNodes.forEach(n=>{try{if(n.stop)n.stop();n.disconnect();}catch(e){}});musicNodes=[];musicStarted=false;
 }
-function playMenuWeaponShot(){const weapon=$('promoWeapon');if(!weapon)return;weapon.classList.remove('menu-shot');void weapon.offsetWidth;weapon.classList.add('menu-shot');const flash=$('menuMuzzleFlash');if(flash){flash.classList.remove('active');void flash.offsetWidth;flash.classList.add('active');}}
-document.addEventListener('click',e=>{const btn=e.target.closest('button');if(!btn)return;if($('home')?.classList.contains('active'))playMenuWeaponShot();if(!$('training')?.classList.contains('active'))startMenuMusic();if(!['fireBtn','reloadBtn'].includes(btn.id))playSfx('tap');},{capture:true});
+function playMenuWeaponShot(){
+ const weapon=$('promoWeapon'),gun=weapon?.querySelector('img');
+ if(!weapon)return;
+ weapon.classList.remove('menu-shot');void weapon.offsetWidth;weapon.classList.add('menu-shot');
+ if(gun&&gun.animate)gun.animate([{transform:'translate3d(0,0,0)'},{transform:'translate3d(-7px,11px,0) scale(1.015)',offset:.28},{transform:'translate3d(0,0,0)'}],{duration:190,easing:'cubic-bezier(.2,.8,.2,1)'});
+ const flash=$('menuMuzzleFlash');
+ if(flash){flash.classList.remove('active');void flash.offsetWidth;flash.classList.add('active');}
+ try{playSfx('shot');}catch(e){}
+}
+let menuShotLock=false;
+document.addEventListener('pointerdown',e=>{
+ const btn=e.target.closest('button');if(!btn||!$('home')?.classList.contains('active'))return;
+ if(menuShotLock)return;menuShotLock=true;playMenuWeaponShot();setTimeout(()=>menuShotLock=false,110);
+},{capture:true,passive:true});
+document.addEventListener('click',e=>{const btn=e.target.closest('button');if(!btn)return;if($('home')?.classList.contains('active')&&!menuShotLock)playMenuWeaponShot();if(!$('training')?.classList.contains('active'))startMenuMusic();if(!['fireBtn','reloadBtn'].includes(btn.id))playSfx('tap');},{capture:true});
 
 const screens=[...document.querySelectorAll('.screen')];
 function shareGame(){const payload={title:'FPS AR ARENA',text:'🎯 A batalha está no seu ambiente! Entre na arena e teste o FPS AR ARENA direto pelo celular:',url:location.origin+'/'};if(navigator.share){navigator.share(payload).catch(()=>{});}else if(navigator.clipboard?.writeText){navigator.clipboard.writeText(payload.text+' '+payload.url).then(()=>toast('LINK COPIADO PARA COMPARTILHAR')).catch(()=>{});}else{prompt('Copie o link do FPS AR ARENA:',payload.url);}}
@@ -167,7 +180,7 @@ async function enterTraining(){
 }
 $('trainingBtn').onclick=enterTraining;
 function stopTraining(){
- bombMode=false;clearInterval(bombClock);clearTimeout(bombScanTimer);stopBombDisarmHold();$('bombBriefing').hidden=true;$('bombMissionHud').hidden=true;$('bombResult').hidden=true;$('disarmBtn').hidden=true;$('bombOutlineDisarm').hidden=true;$('bombOutlineDestroy').hidden=true;
+ bombMode=false;clearInterval(bombClock);clearTimeout(bombScanTimer);stopBombDisarmHold();document.body.classList.remove('bomb-briefing-active');$('bombBriefing').hidden=true;$('bombMissionHud').hidden=true;$('bombResult').hidden=true;$('disarmBtn').hidden=true;$('bombOutlineDisarm').hidden=true;$('bombOutlineDestroy').hidden=true;
  stopAutoFire();stopPresenceDetection();setTacticalVision(false);
  clearTimeout(targetRespawnTimer);clearTimeout(reloadTimer);reloading=false;targetActive=false;
  if(cameraStream){cameraStream.getTracks().forEach(t=>t.stop());cameraStream=null;}
@@ -296,7 +309,7 @@ if(!isInstalledApp())installNoticeTimer=setTimeout(showInstallNotice,4200);
 
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{}));
 
-/* BUILD 0.6.74 — missão simultânea: localizar, desarmar e destruir duas bombas reais por cor */
+/* BUILD 0.6.75 — missão simultânea: localizar, desarmar e destruir duas bombas reais por cor */
 let bombMode=false,bombColors={disarm:null,destroy:null},bombScanTimer=null,bombScanBusy=false,bombDetections={disarm:null,destroy:null},bombHoldTimer=null,bombHoldActive=false,bombTargets={disarm:{done:false,progress:0},destroy:{done:false,hp:100}},bombTimeLeft=120,bombClock=null,bombCanvasContext=null;
 const BOMB_PALETTE=[
  {id:'red',name:'VERMELHO',hex:'#ef3434',test:(r,g,b)=>r>125&&r>g*1.42&&r>b*1.35},
@@ -311,13 +324,18 @@ function randomBombColors(){
  $('disarmColorName').textContent=bombColors.disarm.name;$('destroyColorName').textContent=bombColors.destroy.name;
 }
 function openBombBriefing(){
- randomBombColors();$('bombBriefing').hidden=false;$('bombMissionHud').hidden=true;$('disarmBtn').hidden=true;$('bombResult').hidden=true;
- show('training');$('trainingCamera').pause();$('trainingCamera').srcObject=null;
+ bombMode=false;clearInterval(bombClock);clearTimeout(bombScanTimer);stopBombDisarmHold();
  if(cameraStream){cameraStream.getTracks().forEach(t=>t.stop());cameraStream=null;}
+ $('trainingCamera').pause();$('trainingCamera').srcObject=null;
+ randomBombColors();$('bombBriefing').hidden=false;$('bombMissionHud').hidden=true;$('disarmBtn').hidden=true;$('bombResult').hidden=true;
+ $('bombOutlineDisarm').hidden=true;$('bombOutlineDestroy').hidden=true;
+ $('bombBriefing').classList.add('ready');
+ show('training');document.body.classList.add('bomb-briefing-active');
+ $('cameraStatus').textContent='MISSÃO PRONTA';$('presenceStatus').textContent='AGUARDANDO INÍCIO DA PARTIDA';
 }
 $('soloBombBtn')?.addEventListener('click',openBombBriefing);
 async function startBombMatch(){
- $('bombBriefing').hidden=true;bombMode=true;bombTargets={disarm:{done:false,progress:0},destroy:{done:false,hp:100}};
+ $('bombBriefing').hidden=true;$('bombBriefing').classList.remove('ready');document.body.classList.remove('bomb-briefing-active');bombMode=true;bombTargets={disarm:{done:false,progress:0},destroy:{done:false,hp:100}};
  bombDetections={disarm:null,destroy:null};bombTimeLeft=120;bombHoldActive=false;
  targetActive=false;clearInterval(bombClock);clearTimeout(bombScanTimer);
  ammo=30;reserveMags=10;updateAmmo();$('bombResult').hidden=true;$('bombMissionHud').hidden=false;
@@ -329,7 +347,7 @@ async function startBombMatch(){
  $('cameraStatus').textContent='INICIANDO CÂMERA';$('presenceStatus').textContent='BUSCANDO DUAS CORES';
  $('trainingHudLeft')?.classList.add('bomb-hud-hidden');
  await enterTraining();
- if(!cameraStream?.active){bombMode=false;$('bombMissionHud').hidden=true;$('disarmBtn').hidden=true;return;}
+ if(!cameraStream?.active){bombMode=false;$('bombMissionHud').hidden=true;$('disarmBtn').hidden=true;$('bombDetectionStatus').textContent='CÂMERA NÃO INICIOU · VERIFIQUE A PERMISSÃO';toast('Não foi possível iniciar a câmera. Permita o acesso e tente novamente.');$('bombBriefing').hidden=false;document.body.classList.add('bomb-briefing-active');return;}
  $('cameraStatus').textContent='CÂMERA ATIVA · MISSÃO SOLO';
  bombClock=setInterval(()=>{if(!bombMode)return;bombTimeLeft--;$('bombTimer').textContent='TEMPO: '+bombTimeLeft+'s';if(bombTimeLeft<=0)finishBombMission(false,'O TEMPO ACABOU. Nem as duas bombas foram neutralizadas.');},1000);
  scanBombColor();
