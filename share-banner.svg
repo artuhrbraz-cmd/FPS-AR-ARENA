@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="630" viewBox="0 0 1200 630">
 <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#07111a"/><stop offset="1" stop-color="#18242a"/></linearGradient><linearGradient id="shade"><stop stop-color="#03080d" stop-opacity=".98"/><stop offset=".7" stop-color="#03080d" stop-opacity=".52"/><stop offset="1" stop-color="#03080d" stop-opacity=".12"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="12"/></filter></defs>
-<rect width="1200" height="630" fill="url(#bg)"/><image xlink:href="/warzone-bg.webp" width="1200" height="630" preserveAspectRatio="xMidYMid slice" opacity=".52"/><rect width="1200" height="630" fill="url(#shade)"/>
+<rect width="1200" height="630" fill="url(#bg)"/><image xlink:href="https://www.winorm.com/pictures/blog/large/strategies-to-dominate-in-war-themed-video-games_1.webp" width="1200" height="630" preserveAspectRatio="xMidYMid slice" opacity=".52"/><rect width="1200" height="630" fill="url(#shade)"/>
 <path d="M0 0H18V630H0Z" fill="#d5f078"/><path d="M760 0L1200 0V630H960Z" fill="#d5f078" opacity=".05"/>
 <text x="72" y="100" fill="#d5f078" font-family="Arial" font-size="20" font-weight="700" letter-spacing="7">EXPERIÊNCIA FPS · REALIDADE AUMENTADA</text>
 <text x="68" y="230" fill="#f4f6f2" font-family="Arial" font-size="92" font-weight="900" letter-spacing="-4">FPS AR</text><text x="68" y="330" fill="#e94e43" font-family="Arial" font-size="108" font-weight="900" letter-spacing="-5">ARENA</text>
