@@ -194,7 +194,7 @@ function showShotFlash(){
 }
 function setTacticalVision(enabled){const screen=$('training');if(!screen)return;screen.classList.remove('night-vision');}
 
-let autoFireTimer=null,weaponRecoilAnimation=null;
+let autoFireTimer=null,weaponRecoilAnimation=null,shotCadenceTimer=null,shotsFired=0;
 
 function ejectCasing(){const layer=$('casingLayer');if(!layer)return;while(layer.childElementCount>=3)layer.firstElementChild.remove();const shell=document.createElement('span');shell.className='spent-casing';const fall=window.innerHeight*(.82+Math.random()*.68);const dx=125+Math.random()*205;const arc=-(105+Math.random()*65);const drift=(Math.random()*54-27);const spin=(520+Math.random()*650)*(Math.random()<.5?-1:1);const variation=Math.random();shell.style.setProperty('--sx',(53+Math.random()*7)+'%');shell.style.setProperty('--sy',(64+Math.random()*7)+'%');shell.style.setProperty('--dx',dx.toFixed(1)+'px');shell.style.setProperty('--dx10',(dx*.19+drift*.08).toFixed(1)+'px');shell.style.setProperty('--dx35',(dx*.48+drift*.32).toFixed(1)+'px');shell.style.setProperty('--dx68',(dx*.78+drift*.72).toFixed(1)+'px');shell.style.setProperty('--dy',fall.toFixed(1)+'px');shell.style.setProperty('--dy10',(-12-variation*10).toFixed(1)+'px');shell.style.setProperty('--dy35',arc.toFixed(1)+'px');shell.style.setProperty('--dy68',(fall*.43).toFixed(1)+'px');shell.style.setProperty('--spin',spin.toFixed(1)+'deg');shell.style.setProperty('--scale35',(1.05+variation*.08).toFixed(2));shell.style.setProperty('--scale68',(1.02+variation*.12).toFixed(2));shell.style.setProperty('--end-scale',(0.82+variation*.28).toFixed(2));shell.style.setProperty('--flight',(.95+Math.random()*.12)+'s');layer.appendChild(shell);shell.addEventListener('animationend',()=>shell.remove(),{once:true});}
 function fireOnce(){
@@ -203,7 +203,7 @@ function fireOnce(){
  ammo--;updateAmmo();
  const hitZone=targetActive?getVirtualHitZone():null;
  if(hitZone)window.registerTargetHit(hitZone.damage,hitZone.label);
- showShotFlash();playSfx('shot');ejectCasing();
+ showShotFlash();playSfx('shot');shotsFired++;if((shotsFired&1)===1)ejectCasing();
  $('ammoState').textContent=ammo===0?'PENTE VAZIO':'DISPARO';
  const weapon=$('trainingWeapon');
  if(weapon?.animate){
@@ -213,11 +213,29 @@ function fireOnce(){
    {duration:155,easing:'ease-out'}
   );
  }
- if(navigator.vibrate&&localStorage.getItem('fpsar_vibration')!=='0'&&!autoFireTimer)navigator.vibrate(12);
+ if(navigator.vibrate&&localStorage.getItem('fpsar_vibration')!=='0'&&shotsFired%4===1)navigator.vibrate(10);
  return true;
 }
-function stopAutoFire(){if(autoFireTimer){clearInterval(autoFireTimer);autoFireTimer=null;}$('fireBtn').classList.remove('firing');if(ammo>0&&!reloading)$('ammoState').textContent='PRONTO';}
-function startAutoFire(e){e.preventDefault();if(autoFireTimer||reloading)return;try{$('fireBtn').setPointerCapture(e.pointerId);}catch(_){}$('fireBtn').classList.add('firing');if(!fireOnce())return;autoFireTimer=setInterval(()=>{if(!fireOnce())stopAutoFire();},170);}
+function stopAutoFire(){
+ if(autoFireTimer){clearTimeout(autoFireTimer);autoFireTimer=null;}
+ $('fireBtn').classList.remove('firing');
+ if(ammo>0&&!reloading)$('ammoState').textContent='PRONTO';
+}
+function scheduleNextShot(){
+ if(!autoFireTimer)return;
+ autoFireTimer=setTimeout(()=>{
+  autoFireTimer=null;
+  if(!fireOnce()){stopAutoFire();return;}
+  scheduleNextShot();
+ },190);
+}
+function startAutoFire(e){
+ e.preventDefault();if(autoFireTimer||reloading)return;
+ try{$('fireBtn').setPointerCapture(e.pointerId);}catch(_){}
+ $('fireBtn').classList.add('firing');
+ if(!fireOnce())return;
+ scheduleNextShot();
+}
 $('fireBtn').addEventListener('pointerdown',startAutoFire);
 ['pointerup','pointercancel','lostpointercapture'].forEach(type=>$('fireBtn').addEventListener(type,stopAutoFire));
 window.addEventListener('pointerup',stopAutoFire);window.addEventListener('blur',stopAutoFire);
