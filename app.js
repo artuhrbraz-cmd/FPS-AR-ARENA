@@ -346,3 +346,187 @@ function stopPresenceDetection(){
  if(canvas)canvas.hidden=true;
  const status=$('presenceStatus');if(status){status.textContent='DETECÇÃO PAUSADA';status.classList.remove('detected');}
 }
+
+
+// BUILD 0.6.67 — salas 1v1 reais com Supabase Realtime
+const FPSAR_SUPA_URL='https://xlazpgwsxilrjtvohyij.supabase.co';
+const FPSAR_SUPA_KEY='sb_publishable_i5dism7cXa4dAj2G0vEhwQ_IhK8nnK3';
+const FPSAR_SERVER_PUBLIC_KEY='MCowBQYDK2VwAyEA0WE9T6CqzrEnTAGDAyXtzjB3lu/D33+eu3W73M1mGbs=';
+let onlineDb=null,onlineChannel=null,onlineRoomToken=null,onlinePlayerId=localStorage.getItem('fpsar_player_id')||('p-'+(crypto.randomUUID?crypto.randomUUID().slice(0,12):Math.random().toString(36).slice(2,14))),onlinePlayerName='OPERADOR',onlineHost=false,onlinePlayers=[],onlineMatch=false,onlineStarting=false,onlineOpponentScore=0;
+localStorage.setItem('fpsar_player_id',onlinePlayerId);
+function onlineClient(){
+ if(!window.supabase)throw new Error('O serviço multiplayer não carregou. Verifique sua internet.');
+ if(!onlineDb)onlineDb=window.supabase.createClient(FPSAR_SUPA_URL,FPSAR_SUPA_KEY,{realtime:{params:{eventsPerSecond:10}}});
+ return onlineDb;
+}
+async function onlineServerApi(action,extra={}){
+ const room=activeRoom;
+ const response=await fetch(FPSAR_SUPA_URL+'/functions/v1/laser-wars-authority',{
+  method:'POST',headers:{'Content-Type':'application/json','apikey':FPSAR_SUPA_KEY},
+  body:JSON.stringify({action,room,playerId:onlinePlayerId,name:onlinePlayerName,token:onlineRoomToken,...extra})
+ });
+ const data=await response.json().catch(()=>({ok:false,error:'Resposta inválida do servidor.'}));
+ if(!response.ok||!data.ok){const error=new Error(data.error||'Falha no serviço multiplayer.');error.code=data.error||'server_error';throw error;}
+ return data;
+}
+function onlineCanonical(value){
+ if(value===null||typeof value!=='object')return JSON.stringify(value);
+ if(Array.isArray(value))return '['+value.map(onlineCanonical).join(',')+']';
+ return '{'+Object.keys(value).sort().map(k=>JSON.stringify(k)+':'+onlineCanonical(value[k])).join(',')+'}';
+}
+let onlineVerifyKey=null;
+async function verifyOnlineEnvelope(envelope){
+ try{
+  if(!envelope?.payload||typeof envelope.signature!=='string')return null;
+  if(!onlineVerifyKey)onlineVerifyKey=await crypto.subtle.importKey('spki',Uint8Array.from(atob(FPSAR_SERVER_PUBLIC_KEY),c=>c.charCodeAt(0)),{name:'Ed25519'},false,['verify']);
+  const sig=Uint8Array.from(atob(envelope.signature),c=>c.charCodeAt(0));
+  return await crypto.subtle.verify({name:'Ed25519'},onlineVerifyKey,sig,new TextEncoder().encode(onlineCanonical(envelope.payload)))?envelope.payload:null;
+ }catch(e){return null;}
+}
+function updateOnlineLobby(){
+ if(!onlineChannel)return;
+ const state=onlineChannel.presenceState();
+ onlinePlayers=Object.values(state).flat().filter(p=>p&&p.id);
+ const self=onlinePlayers.find(p=>p.id===onlinePlayerId);
+ const other=onlinePlayers.find(p=>p.id!==onlinePlayerId);
+ $('slotSelfName').textContent=(self?.name||onlinePlayerName)+(onlineHost?' · ANFITRIÃO':' · VOCÊ');
+ $('slotSelfStatus').textContent=self?'CONECTADO':'CONECTANDO';
+ $('slotOtherName').textContent=other?.name||'JOGADOR 2';
+ $('slotOtherSub').textContent=other?'OPERADOR ONLINE':'AGUARDANDO CONEXÃO';
+ $('slotOtherStatus').textContent=other?'CONECTADO':'AGUARDANDO';
+ $('slotOtherStatus').className=other?'joined':'pending';
+ const start=$('startMatch');
+ start.disabled=!onlineHost||onlinePlayers.length!==2||onlineMatch;
+ start.innerHTML=onlineMatch?'PARTIDA EM ANDAMENTO <small>1V1 ONLINE</small>':onlinePlayers.length===2?'INICIAR PARTIDA <small>DOIS OPERADORES CONECTADOS</small>':'INICIAR PARTIDA <small>AGUARDANDO 2º JOGADOR</small>';
+ $('roomNote').textContent=onlinePlayers.length===2?'Dois jogadores conectados. O anfitrião pode iniciar a partida.':'Sala online ativa. Compartilhe o código para convidar um jogador.';
+}
+async function connectOnlineRoom(){
+ if(onlineChannel){try{await onlineChannel.unsubscribe()}catch(e){}onlineChannel=null;}
+ const channel=onlineClient().channel('lw-room-'+activeRoom.toLowerCase(),{config:{broadcast:{self:false},presence:{key:onlinePlayerId}}});
+ onlineChannel=channel;
+ channel.on('presence',{event:'sync'},updateOnlineLobby).on('presence',{event:'join'},updateOnlineLobby).on('presence',{event:'leave'},updateOnlineLobby);
+ channel.on('broadcast',{event:'server_start'},async({payload})=>{
+  const signed=await verifyOnlineEnvelope(payload);
+  if(signed?.room===activeRoom&&!onlineMatch)startOnlineMatch();
+ });
+ channel.on('broadcast',{event:'server_close'},async({payload})=>{
+  const signed=await verifyOnlineEnvelope(payload);
+  if(signed?.room===activeRoom){closeOnlineSession('O outro jogador encerrou a sala.');}
+ });
+ channel.on('broadcast',{event:'score_update'},({payload})=>{
+  if(!payload||payload.playerId===onlinePlayerId)return;
+  onlineOpponentScore=Math.max(0,Number(payload.score)||0);
+  if($('onlineOpponentScore'))$('onlineOpponentScore').textContent=String(onlineOpponentScore);
+ });
+ await new Promise((resolve,reject)=>{
+  let settled=false;
+  const timeout=setTimeout(()=>finish(new Error('Tempo esgotado ao conectar à sala.')),14000);
+  const finish=error=>{if(settled)return;settled=true;clearTimeout(timeout);error?reject(error):resolve();};
+  channel.subscribe(async status=>{
+   if(status==='SUBSCRIBED'){
+    try{
+     const others=Object.values(channel.presenceState()).flat().filter(p=>p?.id&&p.id!==onlinePlayerId);
+     if(others.length>=2)throw new Error('Esta sala já está cheia.');
+     const tracked=await channel.track({id:onlinePlayerId,name:onlinePlayerName,host:onlineHost,joined:Date.now()});
+     if(tracked!=='ok')throw new Error('O servidor não confirmou sua presença.');
+     updateOnlineLobby();finish();
+    }catch(error){finish(error);}
+   }else if(['CHANNEL_ERROR','TIMED_OUT','CLOSED'].includes(status))finish(new Error('Falha na conexão Realtime: '+status));
+  });
+ });
+}
+async function enterOnlineRoom(host,code=''){
+ if(onlineRoomToken)await leaveOnlineRoom();
+ onlinePlayerName=(host?$('playerName')?.value:$('joinName')?.value||'').trim().slice(0,16)||'OPERADOR';
+ localStorage.setItem('fpsar_player_name',onlinePlayerName);
+ if($('playerName'))$('playerName').value=onlinePlayerName;
+ if($('joinName'))$('joinName').value=onlinePlayerName;
+ onlineHost=host;
+ activeRoom=(code||('AR'+Math.random().toString(36).slice(2,7))).toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8);
+ $('roomCode').textContent=activeRoom;
+ $('create').querySelector('h2').innerHTML=host?'CRIAR <em>SALA</em>':'SALA <em>ONLINE</em>';
+ $('roomNote').textContent='Conectando ao servidor multiplayer...';
+ show('create');
+ try{
+  const session=await onlineServerApi(host?'create':'join');
+  onlineRoomToken=session.token;
+  await connectOnlineRoom();
+  history.replaceState({},'',location.pathname+'?room='+encodeURIComponent(activeRoom));
+  $('copyCode').textContent='COPIAR CÓDIGO';
+ }catch(error){
+  $('roomNote').textContent=error.message||'Não foi possível conectar.';
+  toast(error.message||'Falha ao entrar na sala.');
+  if(onlineChannel){try{await onlineChannel.unsubscribe()}catch(e){}onlineChannel=null;}
+  onlineRoomToken=null;onlinePlayers=[];
+ }
+}
+async function leaveOnlineRoom(){
+ if(!onlineRoomToken)return;
+ const token=onlineRoomToken;
+ try{await onlineServerApi('leave');}catch(e){}
+ onlineRoomToken=null;onlineMatch=false;onlineStarting=false;
+ if(onlineChannel){try{await onlineChannel.untrack();await onlineChannel.unsubscribe()}catch(e){}onlineChannel=null;}
+ onlinePlayers=[];onlineOpponentScore=0;
+ if(location.search.includes('room='))history.replaceState({},'',location.pathname);
+}
+function closeOnlineSession(message){
+ onlineRoomToken=null;onlineMatch=false;onlineStarting=false;
+ if(onlineChannel){try{onlineChannel.unsubscribe()}catch(e){}onlineChannel=null;}
+ if($('training')?.classList.contains('active'))stopTraining();
+ $('onlineScoreboard').hidden=true;show('home');
+ if(message)toast(message);
+}
+async function startOnlineMatch(){
+ if(onlineStarting||onlineMatch)return;
+ onlineStarting=true;
+ try{
+  if(!cameraStream?.active)await enterTraining();
+  if(!cameraStream?.active){toast('A câmera precisa estar ativa para iniciar.');return;}
+  onlineMatch=true;targetHp=100;targetScore=0;targetActive=true;onlineOpponentScore=0;
+  $('trainingTarget')?.classList.remove('defeated');
+  if($('trainingTargetHp'))$('trainingTargetHp').textContent='100 HP';
+  $('trainingTitle')?.querySelector('small');
+  const title=document.querySelector('.training-title small');if(title)title.textContent='PARTIDA ONLINE 1V1';
+  const hud=document.querySelector('.training-hud-left');if(hud){hud.querySelector('span').textContent='MULTIPLAYER 1V1';hud.querySelector('b').textContent='ALVO VIRTUAL';hud.querySelector('small').textContent='PONTUAÇÃO DE TREINO';}
+  $('cameraStatus').textContent='ONLINE · SALA '+activeRoom;
+  $('presenceStatus').textContent='2 OPERADORES CONECTADOS';
+  $('onlineSelfScore').textContent='0';$('onlineOpponentScore').textContent='0';$('onlineScoreboard').hidden=false;
+ }finally{onlineStarting=false;}
+}
+async function createOnlineRoom(){await enterOnlineRoom(true);}
+$('createRoom').onclick=createOnlineRoom;
+$('joinRoom').onclick=()=>show('join');
+$('joinSubmit').onclick=()=>{const code=$('joinCode').value.trim().toUpperCase();if(!code)return toast('Digite o código da sala.');enterOnlineRoom(false,code);};
+$('startMatch').onclick=async()=>{
+ if(!onlineHost||onlinePlayers.length!==2||!onlineRoomToken)return;
+ $('startMatch').disabled=true;
+ try{
+  await enterTraining();
+  if(!cameraStream?.active)throw new Error('Permita o acesso à câmera antes de iniciar a partida.');
+  await onlineServerApi('start');
+  await startOnlineMatch();
+ }catch(error){toast(error.message||'Não foi possível iniciar a partida.');updateOnlineLobby();}
+};
+$('trainingBack').onclick=async()=>{
+ if(onlineRoomToken)await leaveOnlineRoom();
+ onlineMatch=false;$('onlineScoreboard').hidden=true;stopTraining();
+};
+const savedOnlineName=localStorage.getItem('fpsar_player_name')||'';
+if($('playerName'))$('playerName').value=savedOnlineName;
+if($('joinName'))$('joinName').value=savedOnlineName;
+const oldRegisterVirtualHit=window.registerTargetHit;
+window.registerTargetHit=function(damage=25,zone='ALVO VIRTUAL'){
+ oldRegisterVirtualHit(damage,zone);
+ if(onlineMatch&&onlineChannel){
+  const payload={playerId:onlinePlayerId,score:targetScore,at:Date.now()};
+  onlineChannel.send({type:'broadcast',event:'score_update',payload}).catch(()=>{});
+  $('onlineSelfScore').textContent=String(targetScore);
+ }
+};
+document.querySelector('#create .back')?.addEventListener('click',()=>{if(onlineRoomToken)leaveOnlineRoom();});
+window.addEventListener('pagehide',()=>{
+ if(!onlineRoomToken)return;
+ try{
+  fetch(FPSAR_SUPA_URL+'/functions/v1/laser-wars-authority',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json','apikey':FPSAR_SUPA_KEY},body:JSON.stringify({action:'leave',room:activeRoom,playerId:onlinePlayerId,name:onlinePlayerName,token:onlineRoomToken})});
+ }catch(e){}
+});
