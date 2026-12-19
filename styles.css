@@ -587,3 +587,9 @@ body.training-active .spent-casing{
 @media(orientation:landscape){.orientation-notice{display:none}}
 @media(max-width:900px){.topbar{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}.training-top{padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}.training-back{padding:9px 11px;font-size:12px}.training-title{font-size:clamp(15px,2.5vw,23px)}.training-status{font-size:9px}}
 @media(max-height:430px) and (orientation:landscape){.training-top{height:46px}.training-back{padding:7px 9px}.training-ammo{transform:scale(.88);transform-origin:bottom right}.training-controls{bottom:max(8px,env(safe-area-inset-bottom))}.touch-control{min-height:56px}}
+
+
+/* BUILD 0.6.53 — Safari e navegador interno do Instagram no iPhone */
+html.ios-browser .orientation-notice,body.ios-browser .orientation-notice{display:none!important}
+html.ios-browser body,body.ios-browser{min-height:100%;-webkit-text-size-adjust:100%}
+@media(orientation:portrait){html.ios-browser .orientation-notice{display:none!important}html.ios-browser .main-menu{top:2%;bottom:2%;max-height:96%;overflow-y:auto;overscroll-behavior:contain}html.ios-browser .main-menu h1{font-size:clamp(34px,9vw,48px)}html.ios-browser .menu-buttons{gap:6px}html.ios-browser .menu-button{min-height:42px}html.ios-browser .promo-copy{left:4%;right:4%;top:2%;max-width:none}html.ios-browser .promo-weapon{width:min(62vw,330px)}}
