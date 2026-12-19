@@ -1578,3 +1578,29 @@ body.training-active .spent-casing{z-index:11!important}
 @media(prefers-reduced-motion:reduce){
  #home .promo-weapon,.backdrop{animation:none!important}
 }
+
+
+/* BUILD 0.6.102 — bloqueio definitivo de qualquer disparo residual no menu */
+#home .promo-weapon.menu-shot,
+#home .promo-weapon.menu-muzzle-blast{
+ animation:weaponIdleMenuV06101 6.8s ease-in-out infinite!important;
+}
+#home .promo-weapon::after,
+#home .promo-weapon::before{
+ content:none!important;
+ display:none!important;
+ animation:none!important;
+ opacity:0!important;
+}
+#home .menu-muzzle-flash,
+#home .menu-muzzle-flash-instance,
+#home .menu-muzzle-flash-overlay,
+#home .menu-game-shot-flash,
+#home .menu-casing-layer,
+#home .menu-spent-casing{
+ display:none!important;
+ visibility:hidden!important;
+ opacity:0!important;
+ animation:none!important;
+}
+#home .promo-weapon .menu-muzzle-smoke{display:block!important}
