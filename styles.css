@@ -265,7 +265,7 @@ html,body{min-height:100%;overscroll-behavior:none}
 @media(orientation:portrait){.training-weapon{bottom:0vh!important}}
 @media(max-height:440px) and (orientation:landscape){.training-weapon{bottom:-5vh!important}}
 .casing-layer{position:absolute;inset:0;z-index:7;overflow:hidden;pointer-events:none}
-.spent-casing{position:absolute;left:var(--sx);top:var(--sy);width:6px;height:15px;border-radius:3px 3px 2px 2px;background:linear-gradient(90deg,#49300d 0%,#bd9340 20%,#f7dc83 46%,#98702a 74%,#3b280c 100%);border:1px solid #e6c36a;box-shadow:0 2px 5px #000c,inset 0 0 2px #fff9;transform-origin:50% 50%;animation:casingFlight var(--flight) cubic-bezier(.18,.65,.28,1) forwards;will-change:transform,opacity}
+.spent-casing{position:absolute;left:var(--sx);top:var(--sy);width:8px;height:19px;border-radius:3px 3px 2px 2px;background:linear-gradient(90deg,#49300d 0%,#bd9340 20%,#f7dc83 46%,#98702a 74%,#3b280c 100%);border:1px solid #e6c36a;box-shadow:0 2px 5px #000c,inset 0 0 2px #fff9;transform-origin:50% 50%;animation:casingFlight var(--flight) cubic-bezier(.18,.65,.28,1) forwards;will-change:transform,opacity}
 .spent-casing:after{content:'';position:absolute;left:-2px;right:-2px;bottom:-2px;height:3px;border-radius:50%;background:#e6c36a;border:1px solid #624719}
 @keyframes casingFlight{0%{opacity:1;transform:translate3d(0,0,0) rotate(0) rotateX(0) scale(1)}13%{transform:translate3d(12px,-17px,0) rotate(105deg) rotateX(38deg) scale(1.08)}34%{transform:translate3d(calc(var(--dx)*.48),var(--arc),0) rotate(calc(var(--spin)*.42)) rotateX(115deg) scale(1.12)}57%{transform:translate3d(calc(var(--dx)*.82),calc(var(--dy)*.42),0) rotate(calc(var(--spin)*.76)) rotateX(205deg) scale(1.02)}73%{transform:translate3d(var(--dx),calc(var(--dy)*.78),0) rotate(var(--spin)) rotateX(280deg) scale(.96)}82%{transform:translate3d(calc(var(--dx)*1.02),calc(var(--dy)*.94),0) rotate(calc(var(--spin)*1.12)) rotateX(330deg) scale(.9)}89%{transform:translate3d(calc(var(--dx)*.98),calc(var(--dy)*.82),0) rotate(calc(var(--spin)*1.27)) rotateX(380deg) scale(.88)}94%{transform:translate3d(calc(var(--dx)*1.06),var(--dy),0) rotate(calc(var(--spin)*1.38)) rotateX(420deg) scale(.85)}100%{opacity:0;transform:translate3d(calc(var(--dx)*1.07),calc(var(--dy)*.96),0) rotate(calc(var(--spin)*1.52)) rotateX(455deg) scale(.82)}}
 
@@ -765,3 +765,19 @@ body.training-active .shot-flash.active{animation:shotFlashMuzzleV668 .14s ease-
 /* Menos objetos animados simultaneamente durante rajadas em celulares modestos. */
 body.training-active .casing-layer{contain:strict!important;overflow:hidden!important}
 body.training-active .spent-casing{will-change:transform,opacity;filter:none!important;box-shadow:none!important}
+
+
+/* BUILD 0.6.69 — clarão mais natural, cápsulas maiores e rajada contínua corrigida */
+body.training-active .shot-flash{
+ left:47.5%!important;right:auto!important;top:auto!important;bottom:44vh!important;
+ width:148px!important;height:148px!important;border-radius:50%!important;
+ background:radial-gradient(ellipse at 50% 50%,#fff 0 5%,#fffde0 9%,#ffe28b 15%,#ffb12e 25%,#ff6b16bb 39%,#e8320844 54%,transparent 72%)!important;
+ filter:drop-shadow(0 0 9px #fff4b8) drop-shadow(0 0 22px #ff7a1b)!important;
+ mix-blend-mode:screen!important;
+}
+body.training-active .shot-flash:before,body.training-active .shot-flash:after{content:"";position:absolute;inset:12%;border-radius:50%;pointer-events:none}
+body.training-active .shot-flash:before{background:radial-gradient(ellipse at 50% 50%,#fff 0 8%,#ffd66a 20%,#ff7a18aa 42%,transparent 70%);transform:scaleX(1.22) rotate(-12deg);filter:blur(2px)}
+body.training-active .shot-flash:after{inset:2% 28%;background:linear-gradient(180deg,transparent,#fff9cf 38%,#ff9c25 52%,transparent 78%);filter:blur(4px);transform:rotate(18deg)}
+body.training-active .shot-flash.active{animation:shotFlashMuzzleV069 .16s ease-out!important}
+@keyframes shotFlashMuzzleV069{0%{opacity:0;transform:translate(-50%,50%) scale(.14)}16%{opacity:1;transform:translate(-50%,50%) scale(1.12)}42%{opacity:.95;transform:translate(-50%,50%) scale(1.32)}100%{opacity:0;transform:translate(-50%,50%) scale(.62)}}
+body.training-active .spent-casing{width:8px!important;height:19px!important}
