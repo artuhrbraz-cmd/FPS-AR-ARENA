@@ -896,3 +896,19 @@ body.training-active .training-weapon{z-index:10!important;will-change:translate
 body.training-active .shot-flash{z-index:9!important}
 body.training-active .casing-layer{z-index:11!important;pointer-events:none}
 body.training-active .spent-casing{z-index:11!important}
+
+
+/* BUILD 0.6.78 — menu: arma menor e disparo acionado no toque */
+#home .promo-weapon{width:min(34vw,460px)!important;right:2%!important;bottom:0!important;z-index:10!important;animation:menuIdleWeaponV678 4.2s ease-in-out infinite!important;transform-origin:74% 82%;will-change:transform}
+#home .promo-weapon img{width:100%;height:auto;display:block}
+@keyframes menuIdleWeaponV678{0%,100%{transform:translate3d(0,0,0) rotate(0)}50%{transform:translate3d(0,-5px,0) rotate(.22deg)}}
+#home .promo-weapon.menu-shot{animation:menuWeaponShotV678 .23s cubic-bezier(.18,.72,.25,1)!important}
+@keyframes menuWeaponShotV678{0%{transform:translate3d(0,0,0) rotate(0)}28%{transform:translate3d(13px,1px,0) rotate(1deg)}100%{transform:translate3d(0,0,0) rotate(0)}}
+#home #menuMuzzleFlash{z-index:11!important;right:clamp(18%,calc(4% + 105px),29%)!important;bottom:clamp(14%,108px,23%)!important;width:68px!important;height:68px!important;opacity:0;background:radial-gradient(circle,#fff 0 7%,#fff9c4 12%,#ffd05b 23%,#ff8a24 39%,#f0441544 60%,transparent 75%)!important;filter:drop-shadow(0 0 9px #ffb13b) drop-shadow(0 0 18px #ff5a19)!important;mix-blend-mode:screen;pointer-events:none}
+#home #menuMuzzleFlash.active{animation:menuFlashV678 .18s ease-out forwards!important}
+@keyframes menuFlashV678{0%{opacity:0;transform:scale(.2)}20%{opacity:1;transform:scale(1.2)}48%{opacity:.95;transform:scale(1.05)}100%{opacity:0;transform:scale(.58)}}
+#home #menuCasingLayer{z-index:12!important;overflow:visible!important;pointer-events:none}
+#home .menu-spent-casing{z-index:12!important}
+@media(max-width:760px) and (orientation:landscape){#home .promo-weapon{width:32vw!important;right:1%!important}}
+@media(orientation:portrait){#home .promo-weapon{width:min(56vw,320px)!important;right:1%!important;bottom:0!important}#home #menuMuzzleFlash{right:clamp(17%,calc(3% + 70px),25%)!important;bottom:clamp(12%,90px,19%)!important;width:54px!important;height:54px!important}}
+@media(max-height:520px) and (orientation:landscape){#home .promo-weapon{width:30vw!important}#home #menuMuzzleFlash{bottom:17%!important}}
