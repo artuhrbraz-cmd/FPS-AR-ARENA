@@ -853,3 +853,16 @@ body.training-active .bomb-hud-hidden{display:none!important}
 .disarm-control.holding{background:#07536acc;border-color:#67e8ff}
 .bomb-mission-option{cursor:default}
 .bomb-scan-frame{display:none!important}
+
+
+/* BUILD 0.6.75 — briefing de missão isolado e visual azul antes de abrir a câmera */
+body.bomb-briefing-active #trainingCamera,body.bomb-briefing-active .training-vignette,body.bomb-briefing-active #trainingWeapon,body.bomb-briefing-active .casing-layer,body.bomb-briefing-active .impact-layer,body.bomb-briefing-active #shotFlash,body.bomb-briefing-active .training-top,body.bomb-briefing-active .training-reticle,body.bomb-briefing-active .training-hud-left,body.bomb-briefing-active .training-ammo,body.bomb-briefing-active .training-controls,body.bomb-briefing-active .training-toast,body.bomb-briefing-active #trainingTarget,body.bomb-briefing-active #bombMissionHud,body.bomb-briefing-active #bombOutlineDisarm,body.bomb-briefing-active #bombOutlineDestroy{display:none!important}
+body.bomb-briefing-active #training{background:radial-gradient(ellipse at 50% 12%,#174b72 0%,#0b2944 42%,#061522 100%)!important}
+body.bomb-briefing-active #bombBriefing{display:grid!important;position:absolute;inset:0;z-index:80;background:linear-gradient(145deg,#123d60f5,#071827fa)!important;padding:clamp(14px,3vw,30px)}
+body.bomb-briefing-active #bombBriefing[hidden]{display:none!important}
+body.bomb-briefing-active .bomb-briefing-card{border:1px solid #71dfff99;background:linear-gradient(145deg,#12334af5,#081725f8);border-radius:12px;box-shadow:0 20px 70px #0009}
+body.bomb-briefing-active .bomb-briefing-card .eyebrow{color:#7de6ff}
+body.bomb-briefing-active .bomb-briefing-card h2 em{color:#70e5ff}
+body.bomb-briefing-active .bomb-mission-option{background:#0b2639;border-color:#70c9ed66}
+body.bomb-briefing-active .bomb-briefing .start-match{min-height:52px;background:linear-gradient(90deg,#0879a8,#13a6c6);border:1px solid #8cecff;color:#fff;font-weight:900;letter-spacing:1.5px}
+body.bomb-briefing-active .bomb-cancel{border-color:#7dbbd066;color:#d9f4ff}
