@@ -113,7 +113,7 @@ function ejectMenuCasing(){
  shell.style.setProperty('--sx',sx.toFixed(1)+'px');shell.style.setProperty('--sy',sy.toFixed(1)+'px');
  shell.style.setProperty('--dx',dx.toFixed(1)+'px');shell.style.setProperty('--up',up.toFixed(1)+'px');
  shell.style.setProperty('--drop',drop.toFixed(1)+'px');shell.style.setProperty('--spin',spin.toFixed(1)+'deg');
- shell.style.setProperty('--flight','.92s');layer.appendChild(shell);
+ shell.style.setProperty('--flight','.98s');layer.appendChild(shell);
  shell.addEventListener('animationend',()=>shell.remove(),{once:true});
 }
 function playMenuWeaponShot(){
@@ -123,15 +123,19 @@ function playMenuWeaponShot(){
    if(!weapon.querySelector('.menu-muzzle-smoke')){const smoke=document.createElement('span');smoke.className='menu-muzzle-smoke';smoke.setAttribute('aria-hidden','true');weapon.appendChild(smoke);}
    // Dispara o recuo via Web Animations API no próprio evento de toque.
    // Isso evita esperar a próxima atualização de estilo para iniciar a animação.
+   const currentWeaponTransform=getComputedStyle(weapon).transform;
    weapon._menuRecoilAnimation?.cancel();
    if(typeof weapon.animate==='function'){
-    weapon._menuRecoilAnimation=weapon.animate([
-     {transform:'translate3d(0,0,0) rotate(0) scale(1)',offset:0},
-     {transform:'translate3d(88px,4px,0) rotate(6deg) scale(1.025)',offset:.07},
-     {transform:'translate3d(58px,3px,0) rotate(3.8deg) scale(1.012)',offset:.22},
-     {transform:'translate3d(17px,1px,0) rotate(1deg) scale(1)',offset:.48},
+    const recoil=weapon.animate([
+     {transform:currentWeaponTransform==='none'?'translate3d(0,0,0) rotate(0) scale(1)':currentWeaponTransform,offset:0},
+     {transform:'translate3d(72px,3px,0) rotate(4.8deg) scale(1.018)',offset:.09},
+     {transform:'translate3d(49px,2px,0) rotate(3deg) scale(1.01)',offset:.23},
+     {transform:'translate3d(15px,1px,0) rotate(.8deg) scale(1)',offset:.52},
+     {transform:'translate3d(-3px,0,0) rotate(-.18deg) scale(1)',offset:.79},
      {transform:'translate3d(0,0,0) rotate(0) scale(1)',offset:1}
-    ],{duration:340,easing:'cubic-bezier(.04,.96,.12,1)'});
+    ],{duration:440,easing:'cubic-bezier(.18,.72,.22,1)',fill:'none'});
+    weapon._menuRecoilAnimation=recoil;
+    recoil.finished.then(()=>{if(weapon._menuRecoilAnimation===recoil)weapon._menuRecoilAnimation=null;}).catch(()=>{});
    }else{
     weapon.classList.remove('menu-shot');void weapon.offsetWidth;weapon.classList.add('menu-shot');
     clearTimeout(weapon._menuShotReset);
