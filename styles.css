@@ -912,3 +912,8 @@ body.training-active .spent-casing{z-index:11!important}
 @media(max-width:760px) and (orientation:landscape){#home .promo-weapon{width:32vw!important;right:1%!important}}
 @media(orientation:portrait){#home .promo-weapon{width:min(56vw,320px)!important;right:1%!important;bottom:0!important}#home #menuMuzzleFlash{right:clamp(17%,calc(3% + 70px),25%)!important;bottom:clamp(12%,90px,19%)!important;width:54px!important;height:54px!important}}
 @media(max-height:520px) and (orientation:landscape){#home .promo-weapon{width:30vw!important}#home #menuMuzzleFlash{bottom:17%!important}}
+
+
+/* BUILD 0.6.79 — clarão no cano e cápsula ejetada pela lateral da arma */
+#home #menuMuzzleFlash{right:auto!important;bottom:auto!important;left:0;top:0;z-index:11!important}
+#home .menu-spent-casing{left:var(--sx)!important;top:var(--sy)!important;z-index:12!important}
