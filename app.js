@@ -134,22 +134,22 @@ function playMenuWeaponShot(){
     weapon._menuRecoilAnimation=recoil;
     recoil.finished.then(()=>{if(weapon._menuRecoilAnimation===recoil)weapon._menuRecoilAnimation=null;}).catch(()=>{});
    }
-   // O clarão é posicionado na camada do menu, fora da pilha da imagem da arma.
-   const wr=weapon.getBoundingClientRect(),hr=home.getBoundingClientRect();
+  }
+  // Efeito visual independente do recuo: um novo X é criado em cada pointerdown.
+  if(home){
+   const hr=home.getBoundingClientRect(),wr=weapon?.getBoundingClientRect();
    const flash=document.createElement('span');flash.className='menu-muzzle-flash-instance menu-muzzle-flash-overlay';
    flash.setAttribute('aria-hidden','true');
-   flash.style.left=(wr.left-hr.left+wr.width*.405)+'px';
-   flash.style.top=(wr.top-hr.top+wr.height*.165)+'px';
-   // X bem definido: dois braços largos, cruzados e criados em todo disparo.
+   flash.style.left=(wr?wr.left-hr.left+wr.width*.405:hr.width*.72)+'px';
+   flash.style.top=(wr?wr.top-hr.top+wr.height*.165:hr.height*.52)+'px';
    [45,-45].forEach((angle,index)=>{
     const arm=document.createElement('i');arm.className='menu-flame-cross-arm';
     arm.style.setProperty('--cross-angle',angle+'deg');
-    arm.style.setProperty('--cross-delay',(index*18)+'ms');
+    arm.style.setProperty('--cross-delay',(index*12)+'ms');
     flash.appendChild(arm);
    });
    home.appendChild(flash);
-   flash.addEventListener('animationend',event=>{if(event.target===flash)flash.remove();},{once:true});
-   setTimeout(()=>flash.remove(),430);
+   setTimeout(()=>flash.remove(),480);
   }
   ejectMenuCasing();playSfx('shot');
 }
