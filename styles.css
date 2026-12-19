@@ -1396,3 +1396,53 @@ body.training-active .spent-casing{z-index:11!important}
  #home .menu-muzzle-flash-overlay{width:158px!important;height:146px!important}
  #home .menu-muzzle-flash-overlay .menu-flame-cross-arm{width:136px!important;height:48px!important}
 }
+
+
+/* BUILD 0.6.97 — X de fogo mais nítido, largo e reconhecível em cada disparo */
+#home .menu-muzzle-flash-overlay{
+ width:190px!important;height:174px!important;background:none!important;
+ border-radius:0!important;filter:none!important;overflow:visible!important;
+ transform:translate(-50%,-50%) scale(.72);
+ animation:menuFireCrossBurstV697 390ms cubic-bezier(.12,.72,.2,1) both!important;
+}
+#home .menu-muzzle-flash-overlay .menu-flame-cross-arm{
+ position:absolute!important;left:50%!important;top:50%!important;
+ display:block!important;width:166px!important;height:48px!important;
+ margin:0!important;padding:0!important;border:0!important;
+ border-radius:0!important;overflow:visible!important;
+ transform:translate(-50%,-50%) rotate(var(--cross-angle)) scaleX(.04);
+ transform-origin:center!important;
+ clip-path:polygon(0 50%,8% 34%,18% 39%,29% 15%,42% 29%,50% 0,59% 27%,73% 12%,83% 38%,94% 30%,100% 50%,92% 66%,80% 62%,69% 88%,57% 72%,49% 100%,39% 73%,25% 87%,17% 61%,7% 68%)!important;
+ background:
+  radial-gradient(ellipse at 50% 50%,#fff 0 9%,#fffbdc 17%,#ffe08a 29%,transparent 48%),
+  linear-gradient(90deg,transparent 0%,#a94a22 5%,#f16a24 15%,#ffad42 30%,#fff0b5 46%,#fff 50%,#fff0b5 55%,#ffad42 70%,#f16a24 86%,#a94a22 96%,transparent 100%)!important;
+ box-shadow:0 0 5px 2px #ffb34e,0 0 13px 5px #ff762cbb!important;
+ filter:drop-shadow(0 0 3px #ffb85c)!important;
+ animation:menuFireCrossArmV697 330ms cubic-bezier(.12,.72,.2,1) var(--cross-delay) both!important;
+}
+#home .menu-muzzle-flash-overlay .menu-flame-cross-arm::before,
+#home .menu-muzzle-flash-overlay .menu-flame-cross-arm::after{
+ content:"";position:absolute;display:block;top:50%;height:100%;
+ width:48%;pointer-events:none;
+ clip-path:polygon(0 50%,14% 30%,29% 43%,46% 0,57% 35%,74% 18%,86% 43%,100% 50%,85% 61%,71% 88%,55% 64%,43% 100%,28% 61%,12% 72%)!important;
+ background:linear-gradient(90deg,transparent,#ff8a2c 18%,#ffd36a 48%,#fff5d6 68%,#ff9b31 88%,transparent)!important;
+ filter:drop-shadow(0 0 5px #ff8c32);
+}
+#home .menu-muzzle-flash-overlay .menu-flame-cross-arm::before{left:0;transform:translateY(-50%) rotate(-5deg)}
+#home .menu-muzzle-flash-overlay .menu-flame-cross-arm::after{right:0;transform:translateY(-50%) rotate(5deg)}
+#home .menu-muzzle-flash-overlay .menu-flame-cross-arm:nth-child(2){animation-delay:18ms!important}
+@keyframes menuFireCrossBurstV697{
+ 0%{opacity:0;transform:translate(-50%,-50%) scale(.66)}
+ 16%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}
+ 64%{opacity:1;transform:translate(-50%,-50%) scale(1)}
+ 100%{opacity:0;transform:translate(-50%,-50%) scale(.94)}
+}
+@keyframes menuFireCrossArmV697{
+ 0%{transform:translate(-50%,-50%) rotate(var(--cross-angle)) scaleX(.04);opacity:.15}
+ 28%{transform:translate(-50%,-50%) rotate(var(--cross-angle)) scaleX(1.06);opacity:1}
+ 100%{transform:translate(-50%,-50%) rotate(var(--cross-angle)) scaleX(.94);opacity:0}
+}
+@media(orientation:portrait){
+ #home .menu-muzzle-flash-overlay{width:172px!important;height:158px!important}
+ #home .menu-muzzle-flash-overlay .menu-flame-cross-arm{width:150px!important;height:44px!important}
+}
