@@ -1604,3 +1604,20 @@ body.training-active .spent-casing{z-index:11!important}
  animation:none!important;
 }
 #home .promo-weapon .menu-muzzle-smoke{display:block!important}
+
+
+/* BUILD 0.6.103 — movimento independente e discreto da imagem da arma no menu */
+#home .promo-weapon img{
+ animation:menuWeaponImageDriftV06103 9.4s ease-in-out infinite!important;
+ transform-origin:68% 78%!important;
+ will-change:transform;
+}
+@keyframes menuWeaponImageDriftV06103{
+ 0%,100%{transform:translate3d(0,0,0) rotate(0deg) scale(1)}
+ 24%{transform:translate3d(1px,-1px,0) rotate(.10deg) scale(1.002)}
+ 52%{transform:translate3d(-1px,1px,0) rotate(-.08deg) scale(1.004)}
+ 78%{transform:translate3d(1px,0,0) rotate(.06deg) scale(1.002)}
+}
+@media(prefers-reduced-motion:reduce){
+ #home .promo-weapon img{animation:none!important}
+}
