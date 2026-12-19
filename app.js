@@ -140,9 +140,9 @@ try{$('soundToggle').checked=localStorage.getItem('fpsar_sound')!=='0';$('vibrat
 if(location.search.includes('room=')){const code=new URLSearchParams(location.search).get('room');$('joinCode').value=(code||'').toUpperCase();show('join');}
 let cameraStream=null,ammo=30,reserveMags=10,reloading=false,toastTimer,deviceTilt={gamma:0,beta:0,yaw:0},tiltReady=false,baseAlpha=null;
 function toast(msg){const el=$('trainingToast');el.textContent=msg;el.classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('visible'),1500);}
-async function enterTraining(){immersive();show('training');$('cameraStatus').textContent='SOLICITANDO ACESSO À CÂMERA';try{if(!navigator.mediaDevices?.getUserMedia)throw new Error('Câmera indisponível. Abra o jogo em HTTPS no Chrome.');cameraStream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:640,max:640},height:{ideal:480,max:480},frameRate:{ideal:24,max:24}}});$('trainingCamera').srcObject=cameraStream;await $('trainingCamera').play();$('cameraStatus').textContent='CÂMERA ATIVA · AMBIENTE REAL';}catch(err){$('cameraStatus').textContent='CÂMERA NÃO DISPONÍVEL';toast(err.name==='NotAllowedError'?'Permita o acesso à câmera para jogar.':(err.message||'Não foi possível abrir a câmera.'));}}
+async function enterTraining(){immersive();show('training');$('cameraStatus').textContent='SOLICITANDO ACESSO À CÂMERA';try{if(!navigator.mediaDevices?.getUserMedia)throw new Error('Câmera indisponível. Abra o jogo em HTTPS no Chrome.');cameraStream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:640,max:640},height:{ideal:480,max:480},frameRate:{ideal:24,max:24}}});$('trainingCamera').srcObject=cameraStream;await $('trainingCamera').play();$('cameraStatus').textContent='CÂMERA ATIVA · AMBIENTE REAL';startPresenceDetection();}catch(err){$('cameraStatus').textContent='CÂMERA NÃO DISPONÍVEL';toast(err.name==='NotAllowedError'?'Permita o acesso à câmera para jogar.':(err.message||'Não foi possível abrir a câmera.'));}}
 $('trainingBtn').onclick=enterTraining;
-function stopTraining(){setTacticalVision(false);stopAutoFire();if(cameraStream){cameraStream.getTracks().forEach(t=>t.stop());cameraStream=null;}$('trainingCamera').srcObject=null;$('casingLayer').replaceChildren();show('home');}
+function stopTraining(){stopPresenceDetection();setTacticalVision(false);stopAutoFire();if(cameraStream){cameraStream.getTracks().forEach(t=>t.stop());cameraStream=null;}$('trainingCamera').srcObject=null;$('casingLayer').replaceChildren();show('home');}
 $('trainingBack').onclick=stopTraining;
 function updateAmmo(){$('ammoCount').innerHTML=ammo+' <i>/ '+reserveMags+' PENTES</i>';}
 function showBulletImpact(){const layer=$('impactLayer');if(!layer)return;while(layer.childElementCount>=8)layer.firstElementChild.remove();const mark=document.createElement('span');mark.className='bullet-impact';const x=Math.max(8,Math.min(92,50-((deviceTilt.yaw||deviceTilt.gamma||0)*.72)));const y=Math.max(8,Math.min(92,50+(deviceTilt.beta||0)*.42));mark.style.left=x+'%';mark.style.top=y+'%';layer.appendChild(mark);mark.addEventListener('animationend',()=>mark.remove(),{once:true});}
@@ -213,3 +213,68 @@ window.addEventListener('deviceorientation',event=>{if(typeof event.alpha==='num
 window.registerTargetHit=function(damage=25){const marker=$('hitMarker');if(!marker)return;const dealt=Math.max(0,Number(damage)||0);targetHp=Math.max(0,targetHp-dealt);$('hitScore').textContent=targetHp===0?'ALVO NEUTRALIZADO':'-'+dealt+' HP';const hp=$('trainingTargetHp');if(hp)hp.textContent=targetHp+' HP';marker.classList.remove('show');void marker.offsetWidth;marker.classList.add('show');tone(880,.09,'sine',.08,260);const layer=$('impactLayer');if(layer)layer.replaceChildren();if(targetHp===0){targetActive=false;$('trainingTarget')?.classList.add('defeated');toast('ALVO VIRTUAL NEUTRALIZADO');clearTimeout(targetRespawnTimer);targetRespawnTimer=setTimeout(()=>{targetHp=100;targetActive=true;const target=$('trainingTarget');target?.classList.remove('defeated');if(hp)hp.textContent='100 HP';},1800);}};
 window.registerSurfaceImpact=function(){/* Desativado: sem rastreamento espacial de superfície não desenhar impactos falsos na tela. */};
 
+
+
+/* BUILD 0.6.59 — detecção visual de presença, sem vínculo com disparos ou dano */
+let presenceModel=null,presenceLoopActive=false,presenceBusy=false,presenceLastRun=0,presenceScriptPromise=null;
+function loadPresenceScript(src){
+ return new Promise((resolve,reject)=>{
+  const script=document.createElement('script');script.src=src;script.async=true;
+  script.onload=resolve;script.onerror=()=>reject(new Error('Não foi possível carregar o detector.'));
+  document.head.appendChild(script);
+ });
+}
+async function ensurePresenceModel(){
+ if(presenceModel)return presenceModel;
+ if(!presenceScriptPromise)presenceScriptPromise=(async()=>{
+  if(!window.tf)await loadPresenceScript('https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js');
+  if(!window.cocoSsd)await loadPresenceScript('https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js');
+  try{await tf.setBackend('webgl');}catch(e){await tf.setBackend('cpu');}
+  await tf.ready();
+  presenceModel=await cocoSsd.load({base:'lite_mobilenet_v2'});
+  return presenceModel;
+ })();
+ return presenceScriptPromise;
+}
+function drawPresence(predictions){
+ const canvas=$('presenceCanvas'),video=$('trainingCamera'),ctx=canvas?.getContext('2d');
+ if(!canvas||!ctx||!video.videoWidth||!video.videoHeight)return;
+ const w=video.videoWidth,h=video.videoHeight;
+ if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
+ ctx.clearRect(0,0,w,h);
+ const people=predictions.filter(p=>p.class==='person'&&p.score>=.62);
+ ctx.lineWidth=Math.max(3,w*.004);ctx.strokeStyle='#72ffb0';ctx.fillStyle='#72ffb0';
+ ctx.font='bold '+Math.max(15,w*.022)+'px sans-serif';
+ for(const p of people){
+  const [x,y,bw,bh]=p.bbox;
+  ctx.strokeRect(x,y,bw,bh);
+  const label='PESSOA · '+Math.round(p.score*100)+'%';
+  const th=Math.max(25,w*.035),tw=ctx.measureText(label).width+18,ly=Math.max(0,y-th);
+  ctx.fillRect(x,ly,tw,th);ctx.fillStyle='#07150f';ctx.fillText(label,x+9,ly+th*.7);ctx.fillStyle='#72ffb0';
+ }
+ const status=$('presenceStatus');
+ if(status){status.textContent=people.length?people.length+' PESSOA(S) DETECTADA(S)':'NENHUMA PESSOA DETECTADA';status.classList.toggle('detected',people.length>0);}
+}
+async function runPresenceDetection(){
+ if(!presenceLoopActive)return;
+ const video=$('trainingCamera'),now=performance.now();
+ if(video?.readyState>=2&&!presenceBusy&&now-presenceLastRun>420){
+  presenceBusy=true;presenceLastRun=now;
+  try{const model=await ensurePresenceModel();if(presenceLoopActive){const results=await model.detect(video,8,.55);drawPresence(results);}}
+  catch(error){const status=$('presenceStatus');if(status)status.textContent='DETECÇÃO INDISPONÍVEL · CÂMERA CONTINUA ATIVA';}
+  finally{presenceBusy=false;}
+ }
+ if(presenceLoopActive)requestAnimationFrame(runPresenceDetection);
+}
+function startPresenceDetection(){
+ const status=$('presenceStatus');if(status)status.textContent='CARREGANDO DETECTOR…';
+ const canvas=$('presenceCanvas');if(canvas)canvas.hidden=false;
+ presenceLoopActive=true;presenceLastRun=0;requestAnimationFrame(runPresenceDetection);
+}
+function stopPresenceDetection(){
+ presenceLoopActive=false;
+ const canvas=$('presenceCanvas'),ctx=canvas?.getContext('2d');
+ if(ctx)ctx.clearRect(0,0,canvas.width,canvas.height);
+ if(canvas)canvas.hidden=true;
+ const status=$('presenceStatus');if(status){status.textContent='DETECÇÃO PAUSADA';status.classList.remove('detected');}
+}
