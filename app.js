@@ -106,27 +106,27 @@ function ejectMenuCasing(){
  while(layer.childElementCount>=4)layer.firstElementChild.remove();
  const hr=home.getBoundingClientRect(),wr=weapon.getBoundingClientRect();
  const shell=document.createElement('span');shell.className='spent-casing menu-spent-casing';
- // Cápsula sai do lado direito, ganha altura e percorre um arco para cima/direita.
- const sx=wr.left-hr.left+wr.width*.94,sy=wr.top-hr.top+wr.height*.49;
- const dx=160+Math.random()*35,fall=window.innerHeight*(.06+Math.random()*.035),spin=(620+Math.random()*680)*(Math.random()<.5?-1:1);
+ // A cápsula nasce mais para dentro da tela, perto da ejeção lateral da arma.
+ const sx=wr.left-hr.left+wr.width*.79,sy=wr.top-hr.top+wr.height*.50;
+ const dx=112+Math.random()*34,up=88+Math.random()*28,drop=64+Math.random()*34;
+ const spin=(540+Math.random()*520)*(Math.random()<.5?-1:1);
  shell.style.setProperty('--sx',sx.toFixed(1)+'px');shell.style.setProperty('--sy',sy.toFixed(1)+'px');
- shell.style.setProperty('--dx',dx.toFixed(1)+'px');shell.style.setProperty('--dy',fall.toFixed(1)+'px');
- shell.style.setProperty('--arc',(-105-Math.random()*15).toFixed(1)+'px');shell.style.setProperty('--spin',spin.toFixed(1)+'deg');
- shell.style.setProperty('--flight','.82s');layer.appendChild(shell);
+ shell.style.setProperty('--dx',dx.toFixed(1)+'px');shell.style.setProperty('--up',up.toFixed(1)+'px');
+ shell.style.setProperty('--drop',drop.toFixed(1)+'px');shell.style.setProperty('--spin',spin.toFixed(1)+'deg');
+ shell.style.setProperty('--flight','.92s');layer.appendChild(shell);
  shell.addEventListener('animationend',()=>shell.remove(),{once:true});
 }
 function playMenuWeaponShot(){
   const weapon=$('promoWeapon');
   if(weapon){
+   // A fumaça fica no ponto do cano durante todo o tempo em que o menu existe.
+   if(!weapon.querySelector('.menu-muzzle-smoke')){const smoke=document.createElement('span');smoke.className='menu-muzzle-smoke';smoke.setAttribute('aria-hidden','true');weapon.appendChild(smoke);}
    weapon.classList.remove('menu-shot');void weapon.offsetWidth;weapon.classList.add('menu-shot');
    clearTimeout(weapon._menuShotReset);
-   weapon._menuShotReset=setTimeout(()=>weapon.classList.remove('menu-shot'),300);
-   // Um elemento novo por disparo reinicia o clarão mesmo em toques rápidos.
+   weapon._menuShotReset=setTimeout(()=>weapon.classList.remove('menu-shot'),360);
    weapon.querySelectorAll('.menu-muzzle-flash-instance').forEach(node=>node.remove());
-   const flash=document.createElement('span');
-   flash.className='menu-muzzle-flash-instance';
-   weapon.appendChild(flash);
-   flash.addEventListener('animationend',()=>flash.remove(),{once:true});
+   const flash=document.createElement('span');flash.className='menu-muzzle-flash-instance';
+   weapon.appendChild(flash);flash.addEventListener('animationend',()=>flash.remove(),{once:true});
    setTimeout(()=>flash.remove(),380);
   }
   ejectMenuCasing();playSfx('shot');
