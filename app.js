@@ -129,7 +129,7 @@ function playMenuWeaponShot(){
    weapon.appendChild(flash);flash.addEventListener('animationend',()=>flash.remove(),{once:true});
    setTimeout(()=>flash.remove(),380);
   }
-  ejectMenuCasing();playSfx('shot');
+  ejectMenuCasing();setTimeout(()=>playSfx('shot'),45);
 }
 let menuShotAt=0;
 $('home')?.addEventListener('pointerdown',e=>{
@@ -142,7 +142,7 @@ $('home')?.addEventListener('pointerdown',e=>{
 
 const screens=[...document.querySelectorAll('.screen')];
 function shareGame(){const payload={title:'FPS AR ARENA',text:'🎯 A batalha está no seu ambiente! Entre na arena e teste o FPS AR ARENA direto pelo celular:',url:location.origin+'/'};if(navigator.share){navigator.share(payload).catch(()=>{});}else if(navigator.clipboard?.writeText){navigator.clipboard.writeText(payload.text+' '+payload.url).then(()=>toast('LINK COPIADO PARA COMPARTILHAR')).catch(()=>{});}else{prompt('Copie o link do FPS AR ARENA:',payload.url);}}
-$('promoPlay')?.addEventListener('click',()=>show('modes'));$('promoShare')?.addEventListener('click',shareGame);
+$('promoPlay')?.addEventListener('click',e=>{e.preventDefault();const b=e.currentTarget;if(b._opening)return;b._opening=true;b.disabled=true;setTimeout(()=>{b.disabled=false;b._opening=false;show('modes');},370);});$('promoShare')?.addEventListener('click',shareGame);
 function show(id){updateOrientationNotice();screens.forEach(s=>s.classList.toggle('active',s.id===id));document.body.classList.toggle('training-active',id==='training');if(id==='training')stopMenuMusic();else startMenuMusic();}
 async function immersive(){const root=document.documentElement;try{if(!document.fullscreenElement&&root.requestFullscreen){await root.requestFullscreen({navigationUI:'hide'});}}catch(e){}try{if(screen.orientation?.lock)await screen.orientation.lock('landscape');}catch(e){}updateOrientationNotice();}
 function updateOrientationNotice(){const notice=$('orientationNotice');if(!notice)return;const portrait=window.matchMedia?.('(orientation: portrait)').matches??(window.innerHeight>window.innerWidth);notice.setAttribute('aria-hidden',portrait?'false':'true');document.body.classList.toggle('portrait-device',portrait);}
@@ -150,7 +150,7 @@ window.addEventListener('resize',updateOrientationNotice,{passive:true});window.
 document.addEventListener('click',e=>{if(e.target.closest('button'))immersive();});
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.page)));
 document.querySelectorAll('.back').forEach(b=>b.addEventListener('click',()=>show(b.dataset.page)));
-$('playBtn').onclick=()=>show('modes');
+$('playBtn').onclick=e=>{e.preventDefault();const b=e.currentTarget;if(b._opening)return;b._opening=true;b.disabled=true;setTimeout(()=>{b.disabled=false;b._opening=false;show('modes');},370);};
 let activeRoom='';
 function createRoom(){activeRoom='AR'+Math.random().toString(36).slice(2,7).toUpperCase();$('roomCode').textContent=activeRoom;$('roomNote').textContent='Sala demonstrativa: o código é gerado nesta interface, mas ainda não conecta outro aparelho. O serviço multiplayer será ligado na próxima etapa.';show('create');}
 $('createRoom').onclick=createRoom;$('joinRoom').onclick=()=>show('join');
