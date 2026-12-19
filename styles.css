@@ -724,3 +724,9 @@ body.training-active .hit-feedback strong{color:#fff!important;text-shadow:0 0 1
 
 /* BUILD 0.6.66 — sala teste apenas para prévia de câmera e arma */
 body.training-active #trainingTarget,body.training-active #hitMarker{display:none!important;visibility:hidden!important;opacity:0!important}
+
+/* BUILD 0.6.67 — perfil leve para câmera e disparos em celulares de entrada */
+body.training-active .grain,body.training-active .battle-haze{display:none!important}
+body.training-active #trainingCamera{filter:none!important;will-change:auto}
+body.training-active .spent-casing{contain:layout paint;box-shadow:0 1px 3px #0009}
+body.training-active .training-weapon{will-change:transform}
