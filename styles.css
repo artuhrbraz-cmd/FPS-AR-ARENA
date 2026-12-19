@@ -803,3 +803,32 @@ body.training-active .spent-casing{width:9px!important;height:21px!important;ani
  76%{opacity:1;transform:translate3d(var(--dx68),calc(var(--dy)*.66),0) rotate(calc(var(--spin)*1.08)) scale(var(--scale68))}
  100%{opacity:1;transform:translate3d(var(--dx),var(--dy),0) rotate(var(--spin)) scale(var(--end-scale))}
 }
+
+
+/* BUILD 0.6.72 — interface da missão solo e reconhecimento de cores */
+.solo-mode-entry{width:100%;text-align:left;cursor:pointer}
+.bomb-briefing{position:absolute;inset:0;z-index:40;display:grid;place-items:center;padding:18px;background:#02070aee;overflow:auto}
+.bomb-briefing[hidden],.bomb-mission-hud[hidden],.disarm-control[hidden],.bomb-result[hidden]{display:none!important}
+.bomb-briefing-card{width:min(680px,94vw);padding:clamp(16px,3vw,28px);border:1px solid #65dfff66;background:linear-gradient(145deg,#0d1b25f5,#050b10f5);box-shadow:0 18px 60px #000b;text-align:center}
+.bomb-briefing-card h2,.bomb-result h2{margin:8px 0;font:900 clamp(24px,4vw,38px) 'Barlow Condensed';letter-spacing:2px}
+.bomb-briefing-card h2 em{color:#65e5ff;font-style:normal}
+.bomb-briefing-card p{color:#b9c9ce;font:600 13px Rajdhani;line-height:1.5}
+.bomb-mission-options{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.bomb-mission-option{min-height:145px;padding:14px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;color:#fff;background:#101c24;border:1px solid #ffffff35;border-radius:8px;font-family:'Barlow Condensed';cursor:pointer}
+.bomb-mission-option.selected{border:2px solid #65e5ff;background:#102b36;box-shadow:0 0 18px #42dfff33}
+.bomb-color-swatch{width:36px;height:36px;border:2px solid #fff;border-radius:6px;box-shadow:0 0 16px #ffffff44}
+.bomb-mission-option b{font-size:17px;letter-spacing:1px}.bomb-mission-option small{font:700 9px Rajdhani;color:#b7c8cc}
+.bomb-briefing .start-match,.bomb-result .start-match{width:100%;margin-top:8px}
+.bomb-cancel{margin-top:10px;padding:10px 18px;background:transparent;border:1px solid #ffffff55;color:#d5e0e3;font:800 11px 'Barlow Condensed';letter-spacing:1px}
+.bomb-mission-hud{position:absolute;z-index:20;top:clamp(84px,14vh,110px);left:50%;transform:translateX(-50%);min-width:min(300px,80vw);display:flex;flex-direction:column;gap:5px;padding:9px 14px;background:#06131de8;border:1px solid #63eaff88;color:#fff;text-align:center;font:800 10px Rajdhani;letter-spacing:1px;pointer-events:none}
+.bomb-mission-hud b{font:900 14px 'Barlow Condensed';color:#6cf2ff}
+.bomb-mission-hud span:last-of-type{color:#c7e2e8}
+.bomb-progress{height:5px;background:#ffffff26;overflow:hidden;border-radius:5px}.bomb-progress i{display:block;width:0;height:100%;background:#6cf2ff;transition:width .1s linear}
+.disarm-control{position:absolute;z-index:24;left:50%;bottom:clamp(18px,5vh,48px);transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:15px 22px;border:2px solid #67e8ff;border-radius:9px;background:#071923ed;color:#fff;box-shadow:0 0 20px #36dfff55;touch-action:none}
+.disarm-control span{font-size:24px}.disarm-control b{font:900 12px 'Barlow Condensed';letter-spacing:1px}
+.disarm-control.holding{background:#07536a;box-shadow:0 0 25px #36dfffaa}
+.bomb-result{position:absolute;z-index:45;inset:0;display:grid;place-items:center;padding:18px;background:#02070aeb;text-align:center}
+.bomb-result>div{width:min(480px,92vw);padding:26px;background:#0b1922;border:1px solid #65dfff88}
+.bomb-result p{color:#d2e1e5;font:600 14px Rajdhani}
+body.training-active .bomb-hud-hidden{display:none!important}
+@media(max-width:520px){.bomb-mission-options{gap:8px}.bomb-mission-option{min-height:125px;padding:9px 5px}.bomb-mission-option b{font-size:14px}.bomb-mission-option small{font-size:8px}.disarm-control{bottom:clamp(14px,3vh,28px)}}
