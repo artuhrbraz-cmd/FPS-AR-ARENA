@@ -984,3 +984,43 @@ body.training-active .spent-casing{z-index:11!important}
  100%{opacity:0;transform:translate(-50%,-50%) scale(.62)}
 }
 @media(orientation:portrait){#home .promo-weapon #menuMuzzleFlash{width:66px!important;height:66px!important}}
+
+
+/* BUILD 0.6.82 — cápsula maior em arco alto para cima/direita; recuo reforçado; clarão via pseudo-elemento */
+#home .promo-weapon.menu-shot{animation:menuWeaponRecoilV682 .34s cubic-bezier(.12,.78,.18,1)!important}
+@keyframes menuWeaponRecoilV682{
+ 0%{transform:translate3d(0,0,0) rotate(0) scale(1)}
+ 18%{transform:translate3d(32px,7px,0) rotate(3.2deg) scale(1.015)}
+ 42%{transform:translate3d(17px,3px,0) rotate(1.5deg) scale(1.006)}
+ 70%{transform:translate3d(-3px,-1px,0) rotate(-.25deg) scale(1)}
+ 100%{transform:translate3d(0,0,0) rotate(0) scale(1)}
+}
+#home .menu-spent-casing{
+ width:16px!important;height:36px!important;
+ animation:menuCasingFlightV682 .82s cubic-bezier(.16,.72,.25,1) forwards!important;
+}
+@keyframes menuCasingFlightV682{
+ 0%{opacity:1;transform:translate3d(0,0,0) rotate(0) scale(1)}
+ 18%{opacity:1;transform:translate3d(25px,-48px,0) rotate(130deg) scale(1.12)}
+ 42%{opacity:1;transform:translate3d(calc(var(--dx)*.52),var(--arc),0) rotate(290deg) scale(1.18)}
+ 68%{opacity:1;transform:translate3d(calc(var(--dx)*.82),calc(var(--arc)*.48),0) rotate(470deg) scale(1.12)}
+ 100%{opacity:0;transform:translate3d(var(--dx),calc(var(--arc)*.62),0) rotate(690deg) scale(1)}
+}
+/* O pseudo-elemento não depende do nó de clarão externo nem de sua ordem no HTML. */
+#home .promo-weapon{overflow:visible!important;isolation:isolate!important}
+#home .promo-weapon::after{
+ content:"";position:absolute;left:40.5%;top:7.5%;width:clamp(74px,10vw,104px);height:clamp(74px,10vw,104px);
+ z-index:40;pointer-events:none;opacity:0;display:block;
+ transform:translate(-50%,-50%) scale(.12);
+ border-radius:50%;
+ background:radial-gradient(ellipse at center,#fff 0 8%,#fffef0 13%,#fff06a 26%,#ffad32 43%,#ff501c 58%,rgba(255,65,15,.38) 68%,transparent 80%);
+ filter:drop-shadow(0 0 14px #fff2a0) drop-shadow(0 0 30px #ff6a19);
+}
+#home .promo-weapon.menu-muzzle-blast::after{animation:menuMuzzlePseudoV682 .28s ease-out forwards!important}
+@keyframes menuMuzzlePseudoV682{
+ 0%{opacity:0;transform:translate(-50%,-50%) scale(.12)}
+ 14%{opacity:1;transform:translate(-50%,-50%) scale(1.48)}
+ 52%{opacity:1;transform:translate(-50%,-50%) scale(1.18)}
+ 100%{opacity:0;transform:translate(-50%,-50%) scale(.58)}
+}
+@media(orientation:portrait){#home .promo-weapon::after{width:76px;height:76px}}
