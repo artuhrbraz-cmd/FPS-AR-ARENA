@@ -107,8 +107,8 @@ function ejectMenuCasing(){
  const hr=home.getBoundingClientRect(),wr=weapon.getBoundingClientRect();
  const shell=document.createElement('span');shell.className='spent-casing menu-spent-casing';
  // Cápsula sai do lado direito, ganha altura e percorre um arco para cima/direita.
- const sx=wr.left-hr.left+wr.width*.91,sy=wr.top-hr.top+wr.height*.49;
- const dx=125+Math.random()*55,fall=window.innerHeight*(.06+Math.random()*.035),spin=(620+Math.random()*680)*(Math.random()<.5?-1:1);
+ const sx=wr.left-hr.left+wr.width*.94,sy=wr.top-hr.top+wr.height*.49;
+ const dx=140+Math.random()*50,fall=window.innerHeight*(.06+Math.random()*.035),spin=(620+Math.random()*680)*(Math.random()<.5?-1:1);
  shell.style.setProperty('--sx',sx.toFixed(1)+'px');shell.style.setProperty('--sy',sy.toFixed(1)+'px');
  shell.style.setProperty('--dx',dx.toFixed(1)+'px');shell.style.setProperty('--dy',fall.toFixed(1)+'px');
  shell.style.setProperty('--arc',(-145-Math.random()*30).toFixed(1)+'px');shell.style.setProperty('--spin',spin.toFixed(1)+'deg');
