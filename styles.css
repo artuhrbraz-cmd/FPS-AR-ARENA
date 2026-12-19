@@ -832,3 +832,9 @@ body.training-active .spent-casing{width:9px!important;height:21px!important;ani
 .bomb-result p{color:#d2e1e5;font:600 14px Rajdhani}
 body.training-active .bomb-hud-hidden{display:none!important}
 @media(max-width:520px){.bomb-mission-options{gap:8px}.bomb-mission-option{min-height:125px;padding:9px 5px}.bomb-mission-option b{font-size:14px}.bomb-mission-option small{font-size:8px}.disarm-control{bottom:clamp(14px,3vh,28px)}}
+
+.bomb-scan-frame{position:absolute;z-index:7;left:50%;top:50%;width:clamp(82px,16vw,142px);height:clamp(82px,16vw,142px);transform:translate(-50%,-50%);border:2px solid #72eaffaa;border-radius:12px;box-shadow:0 0 0 9999px #00000008,0 0 18px #4de5ff55;pointer-events:none}
+.bomb-scan-frame:before,.bomb-scan-frame:after{content:"";position:absolute;background:#b8f7ff;opacity:.9}
+.bomb-scan-frame:before{width:2px;height:18px;left:50%;top:-9px}
+.bomb-scan-frame:after{height:2px;width:18px;top:50%;left:-9px}
+.bomb-scan-frame[hidden]{display:none!important}
