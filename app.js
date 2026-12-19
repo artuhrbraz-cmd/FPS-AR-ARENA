@@ -144,8 +144,17 @@ function playMenuWeaponShot(){
    weapon.querySelectorAll('.menu-muzzle-flash-instance').forEach(node=>node.remove());
    const flash=document.createElement('span');flash.className='menu-muzzle-flash-instance';
    flash.setAttribute('aria-hidden','true');
+   const rayAngles=[-160,-125,-90,-55,-25,0,25,55,90,125,160];
+   const rayLengths=[28,34,39,34,43,48,43,34,39,34,28];
+   rayAngles.forEach((angle,index)=>{
+    const ray=document.createElement('i');ray.className='menu-flame-ray';
+    ray.style.setProperty('--ray-angle',angle+'deg');
+    ray.style.setProperty('--ray-length',rayLengths[index]+'px');
+    ray.style.setProperty('--ray-width',(index%3===0?3:4)+'px');
+    ray.style.setProperty('--ray-delay',(index%4)*5+'ms');
+    flash.appendChild(ray);
+   });
    const core=document.createElement('i');core.className='menu-flame-core';flash.appendChild(core);
-   const tongue=document.createElement('i');tongue.className='menu-flame-tongue';flash.appendChild(tongue);
    for(let i=0;i<6;i++){
     const spark=document.createElement('i');spark.className='menu-flame-spark';
     const angle=(-48+Math.random()*96),distance=22+Math.random()*28;
