@@ -946,3 +946,41 @@ body.training-active .spent-casing{z-index:11!important}
  100%{opacity:0;transform:scale(.62)}
 }
 @media(orientation:portrait){#home #menuMuzzleFlash{width:58px!important;height:58px!important}}
+
+
+/* BUILD 0.6.81 — clarão preso ao cano e cápsulas maiores com arco alto */
+#home .promo-weapon{z-index:20!important;position:absolute!important;isolation:isolate}
+#home .promo-weapon img{position:relative;z-index:1;display:block}
+#home #menuCasingLayer{z-index:9!important;overflow:visible!important;pointer-events:none}
+#home .menu-spent-casing{
+ left:var(--sx)!important;top:var(--sy)!important;
+ width:12px!important;height:27px!important;
+ z-index:9!important;
+ animation:menuCasingFlightV681 .78s cubic-bezier(.18,.65,.28,1) forwards!important;
+}
+@keyframes menuCasingFlightV681{
+ 0%{opacity:1;transform:translate3d(0,0,0) rotate(0) scale(1)}
+ 18%{opacity:1;transform:translate3d(18px,-32px,0) rotate(115deg) scale(1.12)}
+ 42%{opacity:1;transform:translate3d(calc(var(--dx)*.48),var(--arc),0) rotate(250deg) scale(1.16)}
+ 68%{opacity:1;transform:translate3d(calc(var(--dx)*.82),calc(var(--dy)*.42),0) rotate(430deg) scale(1.08)}
+ 100%{opacity:0;transform:translate3d(var(--dx),var(--dy),0) rotate(650deg) scale(.94)}
+}
+#home .promo-weapon #menuMuzzleFlash{
+ position:absolute!important;left:40.5%!important;top:7.5%!important;
+ right:auto!important;bottom:auto!important;z-index:30!important;
+ width:clamp(64px,9vw,88px)!important;height:clamp(64px,9vw,88px)!important;
+ display:block!important;opacity:0;pointer-events:none;
+ transform:translate(-50%,-50%) scale(.2);
+ border-radius:50%;
+ background:radial-gradient(ellipse at center,#fff 0 9%,#fffde8 14%,#ffe36a 28%,#ff982d 45%,#ff4b18bb 62%,transparent 79%)!important;
+ filter:drop-shadow(0 0 12px #fff0a0) drop-shadow(0 0 26px #ff5a19)!important;
+ mix-blend-mode:screen!important
+}
+#home .promo-weapon #menuMuzzleFlash.active{animation:menuFlashAtMuzzleV681 .23s ease-out forwards!important}
+@keyframes menuFlashAtMuzzleV681{
+ 0%{opacity:0;transform:translate(-50%,-50%) scale(.18)}
+ 16%{opacity:1;transform:translate(-50%,-50%) scale(1.38)}
+ 52%{opacity:1;transform:translate(-50%,-50%) scale(1.12)}
+ 100%{opacity:0;transform:translate(-50%,-50%) scale(.62)}
+}
+@media(orientation:portrait){#home .promo-weapon #menuMuzzleFlash{width:66px!important;height:66px!important}}
