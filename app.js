@@ -139,7 +139,7 @@ function playMenuWeaponShot(){
    const flash=document.createElement('span');flash.className='menu-muzzle-flash-instance menu-muzzle-flash-overlay';
    flash.setAttribute('aria-hidden','true');
    flash.style.left=(wr.left-hr.left+wr.width*.405)+'px';
-   flash.style.top=(wr.top-hr.top+wr.height*.135)+'px';
+   flash.style.top=(wr.top-hr.top+wr.height*.165)+'px';
    // X bem definido: dois braços largos, cruzados e criados em todo disparo.
    [45,-45].forEach((angle,index)=>{
     const arm=document.createElement('i');arm.className='menu-flame-cross-arm';
@@ -149,7 +149,7 @@ function playMenuWeaponShot(){
    });
    home.appendChild(flash);
    flash.addEventListener('animationend',event=>{if(event.target===flash)flash.remove();},{once:true});
-   setTimeout(()=>flash.remove(),380);
+   setTimeout(()=>flash.remove(),430);
   }
   ejectMenuCasing();playSfx('shot');
 }
