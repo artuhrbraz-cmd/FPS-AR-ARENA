@@ -106,13 +106,13 @@ function ejectMenuCasing(){
  while(layer.childElementCount>=4)layer.firstElementChild.remove();
  const hr=home.getBoundingClientRect(),wr=weapon.getBoundingClientRect();
  const shell=document.createElement('span');shell.className='spent-casing menu-spent-casing';
- // A cápsula nasce na borda direita visível da arma e é lançada para fora.
- const sx=wr.left-hr.left+wr.width*.88,sy=wr.top-hr.top+wr.height*.57;
- const dx=75+Math.random()*55,fall=window.innerHeight*(.25+Math.random()*.09),spin=(540+Math.random()*700)*(Math.random()<.5?-1:1);
+ // Nasce na lateral direita da arma, sobe mais e depois cai.
+ const sx=wr.left-hr.left+wr.width*.90,sy=wr.top-hr.top+wr.height*.53;
+ const dx=90+Math.random()*45,fall=window.innerHeight*(.20+Math.random()*.07),spin=(540+Math.random()*700)*(Math.random()<.5?-1:1);
  shell.style.setProperty('--sx',sx.toFixed(1)+'px');shell.style.setProperty('--sy',sy.toFixed(1)+'px');
  shell.style.setProperty('--dx',dx.toFixed(1)+'px');shell.style.setProperty('--dy',fall.toFixed(1)+'px');
- shell.style.setProperty('--arc',(-25-Math.random()*25).toFixed(1)+'px');shell.style.setProperty('--spin',spin.toFixed(1)+'deg');
- shell.style.setProperty('--flight','.62s');layer.appendChild(shell);
+ shell.style.setProperty('--arc',(-75-Math.random()*30).toFixed(1)+'px');shell.style.setProperty('--spin',spin.toFixed(1)+'deg');
+ shell.style.setProperty('--flight','.78s');layer.appendChild(shell);
  shell.addEventListener('animationend',()=>shell.remove(),{once:true});
 }
 function playMenuWeaponShot(){
@@ -123,17 +123,12 @@ function playMenuWeaponShot(){
   weapon._menuShotReset=setTimeout(()=>weapon.classList.remove('menu-shot'),260);
  }
  const flash=$('menuMuzzleFlash');
- if(flash){
-  const home=$('home'),hr=home?.getBoundingClientRect(),wr=weapon?.getBoundingClientRect();
-  if(hr&&wr){
-   // A boca do cano fica no topo esquerdo da imagem em perspectiva.
-   const size=flash.offsetWidth||64;
-   flash.style.left=(wr.left-hr.left+wr.width*.405-size/2)+'px';
-   flash.style.top=(wr.top-hr.top+wr.height*.085-size/2)+'px';
-  }
+ if(flash&&weapon){
+  // O clarão passa a ser filho da própria arma: não depende de coordenadas da tela.
+  if(flash.parentElement!==weapon)weapon.appendChild(flash);
   flash.classList.remove('active');void flash.offsetWidth;flash.classList.add('active');
   clearTimeout(flash._menuFlashReset);
-  flash._menuFlashReset=setTimeout(()=>flash.classList.remove('active'),220);
+  flash._menuFlashReset=setTimeout(()=>flash.classList.remove('active'),260);
  }
  ejectMenuCasing();playSfx('shot');
 }
