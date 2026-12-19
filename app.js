@@ -101,59 +101,7 @@ function stopMenuMusic(){
  if(!musicStarted)return;if(musicTimer){clearInterval(musicTimer);musicTimer=null;}
  musicNodes.forEach(n=>{try{if(n.stop)n.stop();n.disconnect();}catch(e){}});musicNodes=[];musicStarted=false;
 }
-function ejectMenuCasing(){
- const layer=$('menuCasingLayer'),home=$('home'),weapon=$('promoWeapon');if(!layer||!home||!weapon)return;
- while(layer.childElementCount>=4)layer.firstElementChild.remove();
- const hr=home.getBoundingClientRect(),wr=weapon.getBoundingClientRect();
- const shell=document.createElement('span');shell.className='spent-casing menu-spent-casing';
- // A cápsula nasce mais para dentro da tela, perto da ejeção lateral da arma.
- const sx=wr.left-hr.left+wr.width*.79,sy=wr.top-hr.top+wr.height*.39;
- const dx=112+Math.random()*34,up=88+Math.random()*28,drop=64+Math.random()*34;
- const spin=(540+Math.random()*520)*(Math.random()<.5?-1:1);
- shell.style.setProperty('--sx',sx.toFixed(1)+'px');shell.style.setProperty('--sy',sy.toFixed(1)+'px');
- shell.style.setProperty('--dx',dx.toFixed(1)+'px');shell.style.setProperty('--up',up.toFixed(1)+'px');
- shell.style.setProperty('--drop',drop.toFixed(1)+'px');shell.style.setProperty('--spin',spin.toFixed(1)+'deg');
- shell.style.setProperty('--flight','.98s');layer.appendChild(shell);
- shell.addEventListener('animationend',()=>shell.remove(),{once:true});
-}
-function playMenuWeaponShot(){
-  const weapon=$('promoWeapon'),home=$('home');
-  if(weapon){
-   if(!weapon.querySelector('.menu-muzzle-smoke')){const smoke=document.createElement('span');smoke.className='menu-muzzle-smoke';smoke.setAttribute('aria-hidden','true');weapon.appendChild(smoke);}
-   const currentWeaponTransform=getComputedStyle(weapon).transform;
-   weapon._menuRecoilAnimation?.cancel();
-   if(typeof weapon.animate==='function'){
-    const recoil=weapon.animate([
-     {transform:currentWeaponTransform==='none'?'translate3d(0,0,0) rotate(0) scale(1)':currentWeaponTransform,offset:0},
-     {transform:'translate3d(72px,3px,0) rotate(4.8deg) scale(1.018)',offset:.09},
-     {transform:'translate3d(49px,2px,0) rotate(3deg) scale(1.01)',offset:.23},
-     {transform:'translate3d(15px,1px,0) rotate(.8deg) scale(1)',offset:.52},
-     {transform:'translate3d(-3px,0,0) rotate(-.18deg) scale(1)',offset:.79},
-     {transform:'translate3d(0,0,0) rotate(0) scale(1)',offset:1}
-    ],{duration:440,easing:'cubic-bezier(.18,.72,.22,1)',fill:'none'});
-    weapon._menuRecoilAnimation=recoil;
-    recoil.finished.then(()=>{if(weapon._menuRecoilAnimation===recoil)weapon._menuRecoilAnimation=null;}).catch(()=>{});
-   }
-  }
-  // Efeito visual independente do recuo: um novo X é criado em cada pointerdown.
-  if(home){
-   const hr=home.getBoundingClientRect(),wr=weapon?.getBoundingClientRect();
-   const flash=document.createElement('span');flash.className='menu-muzzle-flash-instance menu-muzzle-flash-overlay';
-   flash.setAttribute('aria-hidden','true');
-   flash.style.left=(wr?wr.left-hr.left+wr.width*.405:hr.width*.72)+'px';
-   flash.style.top=(wr?wr.top-hr.top+wr.height*.165:hr.height*.52)+'px';
-   // Reutiliza o mesmo clarão de disparo usado na tela de jogo.
-   flash.classList.add('menu-game-shot-flash');
-   home.appendChild(flash);
-   setTimeout(()=>flash.remove(),480);
-  }
-  ejectMenuCasing();playSfx('shot');
-}
-$('home')?.addEventListener('pointerdown',()=>{
- if(!$('home').classList.contains('active'))return;
- // Cada toque válido reinicia o recuo, sem bloqueio por intervalo entre disparos.
- playMenuWeaponShot();
-},{capture:true,passive:true});
+// Menu inicial: arma em movimento sutil e fumaça contínua, sem sistema de disparos.
 (()=>{const weapon=$('promoWeapon');if(weapon&&!weapon.querySelector('.menu-muzzle-smoke')){const smoke=document.createElement('span');smoke.className='menu-muzzle-smoke';smoke.setAttribute('aria-hidden','true');weapon.appendChild(smoke);}})();
 
 const screens=[...document.querySelectorAll('.screen')];
