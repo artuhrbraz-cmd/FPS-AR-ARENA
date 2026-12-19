@@ -370,6 +370,7 @@ function scanBombColor(){
 function updateBombProgress(){
  const total=(bombTargets.disarm.progress+(100-bombTargets.destroy.hp))/2;
  $('bombProgressFill').style.width=Math.max(0,Math.min(100,total))+'%';
+ $('bombMissionTarget').textContent=(bombTargets.disarm.done?'✓ ':'')+'DESARMAR '+bombColors.disarm.name+'  ·  '+(bombTargets.destroy.done?'✓ ':'')+'DESTRUIR '+bombColors.destroy.name;
 }
 function finishBombMission(won,message){
  if(!bombMode)return;bombMode=false;clearInterval(bombClock);clearTimeout(bombScanTimer);stopBombDisarmHold();stopAutoFire();
