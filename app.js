@@ -107,7 +107,7 @@ function ejectMenuCasing(){
  const hr=home.getBoundingClientRect(),wr=weapon.getBoundingClientRect();
  const shell=document.createElement('span');shell.className='spent-casing menu-spent-casing';
  // A cápsula nasce mais para dentro da tela, perto da ejeção lateral da arma.
- const sx=wr.left-hr.left+wr.width*.79,sy=wr.top-hr.top+wr.height*.50;
+ const sx=wr.left-hr.left+wr.width*.79,sy=wr.top-hr.top+wr.height*.39;
  const dx=112+Math.random()*34,up=88+Math.random()*28,drop=64+Math.random()*34;
  const spin=(540+Math.random()*520)*(Math.random()<.5?-1:1);
  shell.style.setProperty('--sx',sx.toFixed(1)+'px');shell.style.setProperty('--sy',sy.toFixed(1)+'px');
@@ -131,11 +131,9 @@ function playMenuWeaponShot(){
   }
   ejectMenuCasing();setTimeout(()=>playSfx('shot'),45);
 }
-let menuShotAt=0;
-$('home')?.addEventListener('pointerdown',e=>{
+$('home')?.addEventListener('pointerdown',()=>{
  if(!$('home').classList.contains('active'))return;
- // Dispara no início do toque/clique, sem bloquear o botão que o usuário tocou.
- const now=performance.now();if(now-menuShotAt<170)return;menuShotAt=now;
+ // Cada toque válido reinicia o recuo, sem bloqueio por intervalo entre disparos.
  playMenuWeaponShot();
 },{capture:true,passive:true});
 (()=>{const weapon=$('promoWeapon');if(weapon&&!weapon.querySelector('.menu-muzzle-smoke')){const smoke=document.createElement('span');smoke.className='menu-muzzle-smoke';smoke.setAttribute('aria-hidden','true');weapon.appendChild(smoke);}})();
