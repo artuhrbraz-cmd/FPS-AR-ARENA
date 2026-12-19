@@ -730,3 +730,6 @@ body.training-active .grain,body.training-active .battle-haze{display:none!impor
 body.training-active #trainingCamera{filter:none!important;will-change:auto}
 body.training-active .spent-casing{contain:layout paint;box-shadow:0 1px 3px #0009}
 body.training-active .training-weapon{will-change:transform}
+
+.online-scoreboard{position:absolute;z-index:12;top:clamp(56px,10vh,82px);left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:8px 13px;border:1px solid #63eaff88;border-radius:8px;background:#06131de8;color:#eafaff;font:700 9px Orbitron;letter-spacing:.7px;white-space:nowrap;pointer-events:none;box-shadow:0 4px 16px #0008}.online-scoreboard[hidden]{display:none!important}.online-scoreboard b{color:#6cf2ff;font-size:15px;margin-left:4px}.online-scoreboard i{font-style:normal;color:#8ba6b4}
+@media(max-height:500px){.online-scoreboard{top:50px;padding:5px 9px;font-size:8px}.online-scoreboard b{font-size:12px}}
