@@ -649,7 +649,7 @@ body.training-active .hit-feedback.show{animation:hitPop .58s ease-out forwards}
 /* BUILD 0.6.60 — o alvo exibido é holográfico e independente da detecção de pessoas */
 body.training-active .impact-layer{display:none!important}
 
-/* BUILD 0.6.60 — presença parcial neutra e alvo virtual com visual térmico */
+/* BUILD 0.6.61 — detector mais sensível e zonas de dano virtuais */
 .presence-canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;pointer-events:none}
 .presence-canvas[hidden]{display:none}
 .presence-status{position:absolute;top:clamp(54px,10vh,82px);left:50%;transform:translateX(-50%);z-index:18;padding:7px 12px;border:1px solid #ffffff45;background:#07130ddd;color:#c5d5cf;font:800 10px Rajdhani;letter-spacing:1.2px;white-space:nowrap;pointer-events:none}
@@ -663,3 +663,18 @@ body.training-active .impact-layer{display:none!important}
 .training-target small{color:#fff1a6;text-shadow:0 0 6px #f43b19,0 1px 4px #000}
 .training-screen.night-vision #trainingCamera{filter:grayscale(1) sepia(1) hue-rotate(58deg) saturate(2.5) brightness(1.16) contrast(1.16)}
 body.training-active .hit-feedback strong{color:#fff!important;text-shadow:0 0 12px #fff,0 2px 5px #000}
+
+/* BUILD 0.6.61 — alvos virtuais com regiões de pontuação */
+.training-screen.night-vision #trainingCamera{filter:none!important}
+.training-screen.night-vision:after{display:none!important}
+.training-target{opacity:1!important;display:block!important;visibility:visible!important}
+.training-target .target-head{top:1px!important;left:31px!important;width:20px!important;height:22px!important}
+.training-target .target-body{top:28px!important;left:13px!important;width:56px!important;height:70px!important}
+.training-target .target-limb{position:absolute;display:block;background:linear-gradient(180deg,#ffdf62,#f04a1b);border:2px solid #ffe68a;border-radius:8px;box-shadow:0 0 8px #ff6a25}
+.training-target .target-arm-left{left:1px;top:35px;width:12px;height:64px;transform:rotate(8deg)}
+.training-target .target-arm-right{right:1px;top:35px;width:12px;height:64px;transform:rotate(-8deg)}
+.training-target .target-leg-left{left:24px;top:94px;width:13px;height:42px}
+.training-target .target-leg-right{right:24px;top:94px;width:13px;height:42px}
+.training-target small{bottom:-22px!important}
+.hit-feedback strong{color:#fff!important;text-shadow:0 0 12px #fff,0 2px 5px #000}
+.hit-feedback.show{animation:hitPop .58s ease-out forwards}
