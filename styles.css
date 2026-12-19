@@ -1146,3 +1146,25 @@ body.training-active .spent-casing{z-index:11!important}
 #home .promo-weapon .menu-muzzle-flash-instance{z-index:2!important}
 #home .promo-weapon::after{z-index:2!important}
 #home .promo-weapon.menu-shot{animation:menuWeaponRecoilV684 .34s cubic-bezier(.04,.96,.12,1)!important}
+
+
+/* BUILD 0.6.89 — movimento mais orgânico e renderização leve no menu */
+#home .promo-weapon{transform-origin:74% 82%;backface-visibility:hidden}
+#home .promo-weapon .menu-muzzle-smoke,
+#home .promo-weapon .menu-muzzle-smoke::before,
+#home .promo-weapon .menu-muzzle-smoke::after{
+ filter:none!important;
+ mix-blend-mode:normal!important;
+ will-change:transform,opacity;
+}
+#home .promo-weapon .menu-muzzle-smoke{opacity:.82!important}
+#home .menu-spent-casing{
+ animation-duration:.98s!important;
+ animation-timing-function:cubic-bezier(.18,.72,.24,1)!important;
+ will-change:transform,opacity;
+ backface-visibility:hidden;
+}
+#home .promo-weapon .menu-muzzle-flash-instance{
+ will-change:transform,opacity;
+ backface-visibility:hidden;
+}
