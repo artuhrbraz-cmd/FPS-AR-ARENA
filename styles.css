@@ -1308,3 +1308,39 @@ body.training-active .spent-casing{z-index:11!important}
 #home .menu-muzzle-flash-overlay .menu-flame-ray{z-index:2!important}
 #home .menu-muzzle-flash-overlay .menu-flame-core{z-index:3!important}
 #home .menu-muzzle-flash-overlay .menu-flame-spark{z-index:4!important}
+
+
+/* BUILD 0.6.95 — efeito de disparo substituído por um X de fogo */
+#home .menu-muzzle-flash-overlay{
+ width:148px!important;height:132px!important;
+ border-radius:0!important;background:none!important;
+ filter:none!important;transform:translate(-50%,-50%) scale(.72);
+ animation:menuFireCrossBurstV695 380ms cubic-bezier(.12,.72,.2,1) both!important;
+}
+#home .menu-muzzle-flash-overlay .menu-flame-cross-arm{
+ position:absolute!important;left:50%!important;top:50%!important;
+ display:block!important;width:116px!important;height:18px!important;
+ margin:0!important;padding:0!important;border:0!important;
+ border-radius:50% 12% 50% 12%!important;
+ transform:translate(-50%,-50%) rotate(var(--cross-angle)) scaleX(.08);
+ transform-origin:center!important;
+ clip-path:polygon(0 50%,12% 22%,66% 0,100% 50%,66% 100%,12% 78%)!important;
+ background:linear-gradient(90deg,transparent 0%,#f34b13 9%,#ff8b22 28%,#ffd45a 58%,#fffbd0 76%,#fff 86%,#ffd45a 94%,transparent 100%)!important;
+ box-shadow:0 0 8px 3px #ff8b22,0 0 17px 6px #ff5b1c99!important;
+ filter:drop-shadow(0 0 5px #ffb13b)!important;
+ animation:menuFireCrossArmV695 300ms cubic-bezier(.12,.72,.2,1) both!important;
+}
+#home .menu-muzzle-flash-overlay .menu-flame-cross-arm:nth-child(2){
+ animation-delay:12ms!important;
+}
+@keyframes menuFireCrossBurstV695{
+ 0%{opacity:0;transform:translate(-50%,-50%) scale(.58)}
+ 18%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}
+ 62%{opacity:1;transform:translate(-50%,-50%) scale(1)}
+ 100%{opacity:0;transform:translate(-50%,-50%) scale(.84)}
+}
+@keyframes menuFireCrossArmV695{
+ 0%{transform:translate(-50%,-50%) rotate(var(--cross-angle)) scaleX(.06);opacity:.2}
+ 34%{transform:translate(-50%,-50%) rotate(var(--cross-angle)) scaleX(1.08);opacity:1}
+ 100%{transform:translate(-50%,-50%) rotate(var(--cross-angle)) scaleX(.78);opacity:0}
+}
