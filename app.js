@@ -102,13 +102,16 @@ function stopMenuMusic(){
  musicNodes.forEach(n=>{try{if(n.stop)n.stop();n.disconnect();}catch(e){}});musicNodes=[];musicStarted=false;
 }
 function ejectMenuCasing(){
- const layer=$('menuCasingLayer');if(!layer)return;
+ const layer=$('menuCasingLayer'),home=$('home'),weapon=$('promoWeapon');if(!layer||!home||!weapon)return;
  while(layer.childElementCount>=4)layer.firstElementChild.remove();
+ const hr=home.getBoundingClientRect(),wr=weapon.getBoundingClientRect();
  const shell=document.createElement('span');shell.className='spent-casing menu-spent-casing';
- const dx=100+Math.random()*95,fall=window.innerHeight*(.36+Math.random()*.12),spin=(540+Math.random()*700)*(Math.random()<.5?-1:1);
- shell.style.setProperty('--sx','77%');shell.style.setProperty('--sy','64%');
+ // Ejeção pela lateral direita do corpo/caixa da arma, calculada sobre a imagem real.
+ const sx=wr.left-hr.left+wr.width*.70,sy=wr.top-hr.top+wr.height*.43;
+ const dx=70+Math.random()*65,fall=window.innerHeight*(.28+Math.random()*.10),spin=(540+Math.random()*700)*(Math.random()<.5?-1:1);
+ shell.style.setProperty('--sx',sx.toFixed(1)+'px');shell.style.setProperty('--sy',sy.toFixed(1)+'px');
  shell.style.setProperty('--dx',dx.toFixed(1)+'px');shell.style.setProperty('--dy',fall.toFixed(1)+'px');
- shell.style.setProperty('--arc',(-35-Math.random()*35).toFixed(1)+'px');shell.style.setProperty('--spin',spin.toFixed(1)+'deg');
+ shell.style.setProperty('--arc',(-28-Math.random()*28).toFixed(1)+'px');shell.style.setProperty('--spin',spin.toFixed(1)+'deg');
  shell.style.setProperty('--flight','.62s');layer.appendChild(shell);
  shell.addEventListener('animationend',()=>shell.remove(),{once:true});
 }
@@ -121,6 +124,12 @@ function playMenuWeaponShot(){
  }
  const flash=$('menuMuzzleFlash');
  if(flash){
+  const home=$('home'),hr=home?.getBoundingClientRect(),wr=weapon?.getBoundingClientRect();
+  if(hr&&wr){
+   // Ponta do cano: coordenada relativa à própria imagem, acompanha o tamanho/orientação.
+   flash.style.left=(wr.left-hr.left+wr.width*.32-34)+'px';
+   flash.style.top=(wr.top-hr.top+wr.height*.08-34)+'px';
+  }
   flash.classList.remove('active');void flash.offsetWidth;flash.classList.add('active');
   clearTimeout(flash._menuFlashReset);
   flash._menuFlashReset=setTimeout(()=>flash.classList.remove('active'),220);
