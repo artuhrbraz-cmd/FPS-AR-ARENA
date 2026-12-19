@@ -1136,3 +1136,13 @@ body.training-active .spent-casing{z-index:11!important}
 #home .promo-weapon .menu-muzzle-smoke::after{width:175%;height:165%}
 #home .promo-weapon .menu-muzzle-flash-instance{animation-duration:.32s!important}
 #home .promo-weapon.menu-shot{will-change:transform}
+
+
+/* BUILD 0.6.87 — recuo em todo toque, arma acima dos efeitos e cápsula elevada */
+#home .menu-casing-layer{z-index:6!important}
+#home .promo-weapon{position:absolute!important;z-index:20!important;isolation:isolate!important;overflow:visible!important}
+#home .promo-weapon img{position:relative!important;z-index:100!important;display:block}
+#home .promo-weapon .menu-muzzle-smoke{z-index:1!important}
+#home .promo-weapon .menu-muzzle-flash-instance{z-index:2!important}
+#home .promo-weapon::after{z-index:2!important}
+#home .promo-weapon.menu-shot{animation:menuWeaponRecoilV684 .34s cubic-bezier(.04,.96,.12,1)!important}
