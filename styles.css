@@ -644,3 +644,9 @@ body.training-active .shot-flash.active{animation:shotFlashMuzzleV657 .12s ease-
 body.training-active .training-reticle{display:none!important}
 body.training-active .hit-feedback strong{color:#fff!important;text-shadow:0 0 10px #fff,0 2px 5px #000}
 body.training-active .hit-feedback.show{animation:hitPop .58s ease-out forwards}
+
+
+/* BUILD 0.6.58 — remove holograma automático e marcas 2D falsas no modo câmera */
+body.training-active .training-target,
+body.training-active .training-screen .training-target{display:none!important;opacity:0!important;visibility:hidden!important}
+body.training-active .impact-layer{display:none!important}
