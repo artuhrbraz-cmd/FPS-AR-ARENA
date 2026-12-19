@@ -140,25 +140,12 @@ function playMenuWeaponShot(){
    flash.setAttribute('aria-hidden','true');
    flash.style.left=(wr.left-hr.left+wr.width*.405)+'px';
    flash.style.top=(wr.top-hr.top+wr.height*.135)+'px';
-   const rayAngles=[-165,-135,-105,-75,-45,-15,15,45,75,105,135,165];
-   const rayLengths=[48,56,64,58,70,62,62,70,58,64,56,48];
-   rayAngles.forEach((angle,index)=>{
-    const ray=document.createElement('i');ray.className='menu-flame-ray';
-    ray.style.setProperty('--ray-angle',angle+'deg');
-    ray.style.setProperty('--ray-length',rayLengths[index]+'px');
-    ray.style.setProperty('--ray-width',(index%3===0?6:7)+'px');
-    ray.style.setProperty('--ray-delay',(index%3)*4+'ms');
-    flash.appendChild(ray);
+   // Duas labaredas cruzadas formam um X de fogo em cada disparo.
+   [45,-45].forEach(angle=>{
+    const arm=document.createElement('i');arm.className='menu-flame-cross-arm';
+    arm.style.setProperty('--cross-angle',angle+'deg');
+    flash.appendChild(arm);
    });
-   const core=document.createElement('i');core.className='menu-flame-core';flash.appendChild(core);
-   for(let i=0;i<6;i++){
-    const spark=document.createElement('i');spark.className='menu-flame-spark';
-    const angle=(-48+Math.random()*96),distance=22+Math.random()*28;
-    spark.style.setProperty('--spark-x',(Math.cos(angle*Math.PI/180)*distance).toFixed(1)+'px');
-    spark.style.setProperty('--spark-y',(Math.sin(angle*Math.PI/180)*distance).toFixed(1)+'px');
-    spark.style.setProperty('--spark-delay',(Math.random()*24).toFixed(0)+'ms');
-    flash.appendChild(spark);
-   }
    home.appendChild(flash);
    flash.addEventListener('animationend',event=>{if(event.target===flash)flash.remove();},{once:true});
    setTimeout(()=>flash.remove(),380);
