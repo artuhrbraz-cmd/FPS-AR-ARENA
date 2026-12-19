@@ -259,15 +259,6 @@ function drawPresence(predictions){
  if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
  ctx.clearRect(0,0,w,h);
  const people=predictions.filter(p=>p.class==='person'&&p.score>=.35);
- ctx.lineWidth=Math.max(3,w*.004);ctx.strokeStyle='#72ffb0';ctx.fillStyle='#72ffb0';
- ctx.font='bold '+Math.max(15,w*.022)+'px sans-serif';
- for(const p of people){
-  const [x,y,bw,bh]=p.bbox;
-  ctx.strokeRect(x,y,bw,bh);
-  const label='PESSOA · '+Math.round(p.score*100)+'%';
-  const th=Math.max(25,w*.035),tw=ctx.measureText(label).width+18,ly=Math.max(0,y-th);
-  ctx.fillRect(x,ly,tw,th);ctx.fillStyle='#07150f';ctx.fillText(label,x+9,ly+th*.7);ctx.fillStyle='#72ffb0';
- }
  const status=$('presenceStatus');
  if(status){status.textContent=people.length?people.length+' PESSOA(S) DETECTADA(S)':'NENHUMA PESSOA DETECTADA';status.classList.toggle('detected',people.length>0);}
 }
