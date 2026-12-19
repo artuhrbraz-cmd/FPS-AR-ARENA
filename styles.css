@@ -646,14 +646,20 @@ body.training-active .hit-feedback strong{color:#fff!important;text-shadow:0 0 1
 body.training-active .hit-feedback.show{animation:hitPop .58s ease-out forwards}
 
 
-/* BUILD 0.6.58 — remove holograma automático e marcas 2D falsas no modo câmera */
-body.training-active .training-target,
-body.training-active .training-screen .training-target{display:none!important;opacity:0!important;visibility:hidden!important}
+/* BUILD 0.6.60 — o alvo exibido é holográfico e independente da detecção de pessoas */
 body.training-active .impact-layer{display:none!important}
 
-/* BUILD 0.6.59 — contorno de presença neutro, separado do sistema de tiro */
+/* BUILD 0.6.60 — presença parcial neutra e alvo virtual com visual térmico */
 .presence-canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;pointer-events:none}
 .presence-canvas[hidden]{display:none}
 .presence-status{position:absolute;top:clamp(54px,10vh,82px);left:50%;transform:translateX(-50%);z-index:18;padding:7px 12px;border:1px solid #ffffff45;background:#07130ddd;color:#c5d5cf;font:800 10px Rajdhani;letter-spacing:1.2px;white-space:nowrap;pointer-events:none}
 .presence-status.detected{border-color:#72ffb0;color:#72ffb0;box-shadow:0 0 14px #72ffb033}
 @media(max-width:600px){.presence-status{font-size:9px;top:clamp(58px,11vh,88px)}}
+
+/* BUILD 0.6.60 — alvo de treino virtual com paleta térmica; não acompanha pessoas reais */
+.training-target{z-index:5;filter:drop-shadow(0 0 9px rgba(255,112,35,.9)) drop-shadow(0 0 20px rgba(255,35,0,.55))}
+.training-target .target-head{border-color:#fff1a6;background:radial-gradient(circle at 35% 30%,#fff9a8 0 18%,#ffb52e 42%,#f04416 78%);box-shadow:0 0 9px #ffda54,0 0 18px #f43b19}
+.training-target .target-body{border-color:#ffe36a;background:linear-gradient(180deg,rgba(255,246,91,.9) 0%,rgba(255,151,35,.82) 38%,rgba(242,48,18,.78) 75%,rgba(123,12,10,.72) 100%);box-shadow:inset 0 0 15px #fff16b,0 0 12px #ff5b1c}
+.training-target small{color:#fff1a6;text-shadow:0 0 6px #f43b19,0 1px 4px #000}
+.training-screen.night-vision #trainingCamera{filter:grayscale(1) sepia(1) hue-rotate(58deg) saturate(2.5) brightness(1.16) contrast(1.16)}
+body.training-active .hit-feedback strong{color:#fff!important;text-shadow:0 0 12px #fff,0 2px 5px #000}
