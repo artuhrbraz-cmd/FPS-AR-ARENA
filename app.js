@@ -117,12 +117,9 @@ function ejectMenuCasing(){
  shell.addEventListener('animationend',()=>shell.remove(),{once:true});
 }
 function playMenuWeaponShot(){
-  const weapon=$('promoWeapon');
+  const weapon=$('promoWeapon'),home=$('home');
   if(weapon){
-   // A fumaça fica no ponto do cano durante todo o tempo em que o menu existe.
    if(!weapon.querySelector('.menu-muzzle-smoke')){const smoke=document.createElement('span');smoke.className='menu-muzzle-smoke';smoke.setAttribute('aria-hidden','true');weapon.appendChild(smoke);}
-   // Dispara o recuo via Web Animations API no próprio evento de toque.
-   // Isso evita esperar a próxima atualização de estilo para iniciar a animação.
    const currentWeaponTransform=getComputedStyle(weapon).transform;
    weapon._menuRecoilAnimation?.cancel();
    if(typeof weapon.animate==='function'){
@@ -136,14 +133,13 @@ function playMenuWeaponShot(){
     ],{duration:440,easing:'cubic-bezier(.18,.72,.22,1)',fill:'none'});
     weapon._menuRecoilAnimation=recoil;
     recoil.finished.then(()=>{if(weapon._menuRecoilAnimation===recoil)weapon._menuRecoilAnimation=null;}).catch(()=>{});
-   }else{
-    weapon.classList.remove('menu-shot');void weapon.offsetWidth;weapon.classList.add('menu-shot');
-    clearTimeout(weapon._menuShotReset);
-    weapon._menuShotReset=setTimeout(()=>weapon.classList.remove('menu-shot'),360);
    }
-   weapon.querySelectorAll('.menu-muzzle-flash-instance').forEach(node=>node.remove());
-   const flash=document.createElement('span');flash.className='menu-muzzle-flash-instance';
+   // O clarão é posicionado na camada do menu, fora da pilha da imagem da arma.
+   const wr=weapon.getBoundingClientRect(),hr=home.getBoundingClientRect();
+   const flash=document.createElement('span');flash.className='menu-muzzle-flash-instance menu-muzzle-flash-overlay';
    flash.setAttribute('aria-hidden','true');
+   flash.style.left=(wr.left-hr.left+wr.width*.405)+'px';
+   flash.style.top=(wr.top-hr.top+wr.height*.135)+'px';
    const rayAngles=[-165,-135,-105,-75,-45,-15,15,45,75,105,135,165];
    const rayLengths=[48,56,64,58,70,62,62,70,58,64,56,48];
    rayAngles.forEach((angle,index)=>{
@@ -163,9 +159,9 @@ function playMenuWeaponShot(){
     spark.style.setProperty('--spark-delay',(Math.random()*24).toFixed(0)+'ms');
     flash.appendChild(spark);
    }
-   weapon.appendChild(flash);
+   home.appendChild(flash);
    flash.addEventListener('animationend',event=>{if(event.target===flash)flash.remove();},{once:true});
-   setTimeout(()=>flash.remove(),360);
+   setTimeout(()=>flash.remove(),380);
   }
   ejectMenuCasing();playSfx('shot');
 }
