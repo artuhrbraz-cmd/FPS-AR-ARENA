@@ -408,3 +408,8 @@ html,body{min-height:100%;overscroll-behavior:none}
 .promo-weapon{bottom:0!important}
 @media(max-width:760px){.promo-weapon{bottom:0!important}}
 @media(orientation:portrait){.promo-weapon{bottom:0!important}}
+
+/* BUILD 0.6.45 — fundo de guerra com fontes alternativas */
+.backdrop{background-image:url('https://www.winorm.com/pictures/blog/large/strategies-to-dominate-in-war-themed-video-games_1.webp'),url('https://images.squarespace-cdn.com/content/v1/62fbfbed423b4f1bb8caed31/0cbfa318-9a3e-46e3-9d0f-70557c310eee/3.jpg'),url('/warzone-bg.webp')!important;background-position:center center!important;background-size:cover!important;background-repeat:no-repeat!important;background-color:#081018!important;animation:none!important;transform:none!important;filter:none!important}
+.main-menu{background:linear-gradient(135deg,rgba(3,9,14,.84),rgba(4,10,15,.72))!important;backdrop-filter:blur(7px)!important;-webkit-backdrop-filter:blur(7px)!important}
+@media(orientation:portrait){.backdrop{background-position:58% center!important}.main-menu{background:linear-gradient(135deg,rgba(3,9,14,.82),rgba(4,10,15,.72))!important}}
