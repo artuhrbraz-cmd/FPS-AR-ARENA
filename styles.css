@@ -866,3 +866,20 @@ body.bomb-briefing-active .bomb-briefing-card h2 em{color:#70e5ff}
 body.bomb-briefing-active .bomb-mission-option{background:#0b2639;border-color:#70c9ed66}
 body.bomb-briefing-active .bomb-briefing .start-match{min-height:52px;background:linear-gradient(90deg,#0879a8,#13a6c6);border:1px solid #8cecff;color:#fff;font-weight:900;letter-spacing:1.5px}
 body.bomb-briefing-active .bomb-cancel{border-color:#7dbbd066;color:#d9f4ff}
+
+
+/* BUILD 0.6.76 — sequência de tiro completa no menu e reconhecimento por etapa */
+.promo-weapon{animation:menuIdleWeapon 3.8s ease-in-out infinite;transform-origin:74% 82%;z-index:8}
+@keyframes menuIdleWeapon{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -5px;rotate:.28deg}}
+.promo-weapon.menu-shot{animation:menuWeaponShot .19s ease-out!important}
+.menu-muzzle-flash{z-index:6!important;right:clamp(16%,calc(3% + 120px),31%);bottom:clamp(13%,110px,24%);pointer-events:none}
+.menu-casing-layer{position:absolute;inset:0;z-index:7;overflow:hidden;pointer-events:none}
+.menu-spent-casing{z-index:7;left:77%;top:64%;width:7px;height:16px;animation:casingFlight var(--flight) cubic-bezier(.18,.65,.28,1) forwards!important}
+.promo-weapon{z-index:9!important}
+.bomb-milestone{position:absolute;z-index:35;top:clamp(68px,13vh,112px);left:50%;transform:translateX(-50%);width:min(88vw,440px);padding:14px 18px;border:1px solid #8de8ffb0;border-radius:12px;background:linear-gradient(135deg,#082d43f5,#061521f5);box-shadow:0 12px 38px #000a,0 0 22px #36cfff35;color:#f2fbff;text-align:center;pointer-events:none;animation:milestoneIn .28s ease-out}
+.bomb-milestone[hidden]{display:none!important}
+.bomb-milestone .eyebrow{display:block;color:#78e5ff;font-size:10px;letter-spacing:2px;font-weight:900}
+.bomb-milestone>b{display:block;margin:5px 0;color:#fff;font-size:clamp(17px,3vw,22px);font-weight:1000}
+.bomb-milestone p{margin:4px 0 7px;font-size:13px;line-height:1.4}
+.bomb-milestone small{display:block;color:#8eeaff;font-size:11px;font-weight:800;line-height:1.35}
+@keyframes milestoneIn{from{opacity:0;translate:0 -9px}to{opacity:1;translate:0 0}}
