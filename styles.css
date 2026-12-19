@@ -1243,3 +1243,51 @@ body.training-active .spent-casing{z-index:11!important}
  22%{opacity:1;transform:rotate(var(--ray-angle)) scaleX(1)}
  100%{opacity:0;transform:rotate(var(--ray-angle)) scaleX(.58)}
 }
+
+
+/* BUILD 0.6.93 — clarão ampliado e animação com prioridade explícita */
+#home .promo-weapon .menu-muzzle-flash-instance{
+ position:absolute!important;left:40.5%!important;top:13.5%!important;
+ width:148px!important;height:132px!important;z-index:999!important;
+ display:block!important;visibility:visible!important;overflow:visible!important;
+ opacity:0;pointer-events:none!important;transform:translate(-50%,-50%) scale(.18);
+ background:radial-gradient(circle at center,#fff 0 8%,#fffde0 15%,#ffe36a 27%,#ff9a2d 44%,#f34b13 61%,#f34b1355 73%,transparent 86%)!important;
+ filter:drop-shadow(0 0 12px #fff3a0) drop-shadow(0 0 26px #ff9b28)!important;
+ animation:menuFireBallBurstV693 330ms ease-out both!important;
+}
+#home .promo-weapon .menu-flame-core{
+ width:42px!important;height:42px!important;
+ background:radial-gradient(circle,#fff 0 20%,#fffbd0 34%,#ffd45a 53%,#ff8b22 73%,#f34b13 86%,transparent 100%)!important;
+ box-shadow:0 0 10px 5px #fff0a0,0 0 24px 10px #ff8b22,0 0 38px 14px #f34b1388!important;
+}
+#home .promo-weapon .menu-flame-ray{
+ width:var(--ray-length)!important;height:var(--ray-width)!important;
+ filter:drop-shadow(0 0 4px #ffb13b)!important;
+ animation:menuFlameRayV693 300ms cubic-bezier(.12,.72,.2,1) var(--ray-delay) both!important;
+}
+#home .promo-weapon .menu-flame-spark{
+ width:6px!important;height:5px!important;
+ box-shadow:0 0 7px 3px #ff9b36!important;
+ animation:menuSparkFlyV693 310ms ease-out var(--spark-delay) both!important;
+}
+@keyframes menuFireBallBurstV693{
+ 0%{opacity:0;transform:translate(-50%,-50%) scale(.28)}
+ 12%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}
+ 45%{opacity:1;transform:translate(-50%,-50%) scale(1)}
+ 100%{opacity:0;transform:translate(-50%,-50%) scale(.78)}
+}
+@keyframes menuFlameRayV693{
+ 0%{opacity:0;transform:rotate(var(--ray-angle)) scaleX(.05)}
+ 18%{opacity:1;transform:rotate(var(--ray-angle)) scaleX(1)}
+ 72%{opacity:.95;transform:rotate(var(--ray-angle)) scaleX(.88)}
+ 100%{opacity:0;transform:rotate(var(--ray-angle)) scaleX(.52)}
+}
+@keyframes menuSparkFlyV693{
+ 0%{opacity:0;transform:translate(0,-50%) scale(.35)}
+ 20%{opacity:1}
+ 100%{opacity:0;transform:translate(var(--spark-x),calc(-50% + var(--spark-y))) scale(.12)}
+}
+@media(orientation:portrait){
+ #home .promo-weapon .menu-muzzle-flash-instance{width:126px!important;height:116px!important}
+ #home .promo-weapon .menu-flame-core{width:38px!important;height:38px!important}
+}
