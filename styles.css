@@ -575,3 +575,15 @@ body.training-active .spent-casing{
  68%{opacity:1;transform:translate3d(112px,18vh,0) rotate(265deg) scale(1.02)}
  100%{opacity:1;transform:translate3d(155px,55vh,0) rotate(360deg) scale(.86)}
 }
+
+
+/* BUILD 0.6.52 — adaptação universal e orientação horizontal */
+.orientation-notice{display:none;position:fixed;inset:0;z-index:9999;background:radial-gradient(ellipse at center,#14232d 0%,#05090d 72%);color:#f1f4f1;align-items:center;justify-content:center;flex-direction:column;text-align:center;gap:12px;padding:28px;font-family:Rajdhani,Arial,sans-serif}
+.orientation-symbol{font:700 58px Arial;color:#d5f078;line-height:1;transform:rotate(-90deg);animation:orientationTurnV652 1.8s ease-in-out infinite}
+.orientation-notice strong{font:900 30px 'Barlow Condensed';letter-spacing:2px;color:#d5f078}
+.orientation-notice span{max-width:290px;color:#c1ccce;font-size:16px;line-height:1.35}
+@keyframes orientationTurnV652{0%,100%{transform:rotate(-90deg)}50%{transform:rotate(0deg)}}
+@media(orientation:portrait){.orientation-notice{display:flex}}
+@media(orientation:landscape){.orientation-notice{display:none}}
+@media(max-width:900px){.topbar{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}.training-top{padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}.training-back{padding:9px 11px;font-size:12px}.training-title{font-size:clamp(15px,2.5vw,23px)}.training-status{font-size:9px}}
+@media(max-height:430px) and (orientation:landscape){.training-top{height:46px}.training-back{padding:7px 9px}.training-ammo{transform:scale(.88);transform-origin:bottom right}.training-controls{bottom:max(8px,env(safe-area-inset-bottom))}.touch-control{min-height:56px}}
