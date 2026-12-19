@@ -1024,3 +1024,38 @@ body.training-active .spent-casing{z-index:11!important}
  100%{opacity:0;transform:translate(-50%,-50%) scale(.58)}
 }
 @media(orientation:portrait){#home .promo-weapon::after{width:76px;height:76px}}
+
+
+/* BUILD 0.6.83 — recuo seco à direita, cápsula mais alta e clarão reiniciado em cada tiro */
+#home .promo-weapon.menu-shot{animation:menuWeaponRecoilV683 .30s cubic-bezier(.06,.92,.16,1)!important}
+@keyframes menuWeaponRecoilV683{
+  0%{transform:translate3d(0,0,0) rotate(0) scale(1)}
+  9%{transform:translate3d(54px,5px,0) rotate(4.8deg) scale(1.02)}
+  24%{transform:translate3d(34px,3px,0) rotate(2.8deg) scale(1.01)}
+  52%{transform:translate3d(8px,0,0) rotate(.6deg) scale(1)}
+  100%{transform:translate3d(0,0,0) rotate(0) scale(1)}
+}
+#home .menu-spent-casing{animation:menuCasingFlightV683 .82s cubic-bezier(.16,.72,.25,1) forwards!important}
+@keyframes menuCasingFlightV683{
+  0%{opacity:1;transform:translate3d(0,0,0) rotate(0) scale(1)}
+  18%{opacity:1;transform:translate3d(30px,-62px,0) rotate(130deg) scale(1.12)}
+  42%{opacity:1;transform:translate3d(calc(var(--dx)*.52),var(--arc),0) rotate(290deg) scale(1.18)}
+  68%{opacity:1;transform:translate3d(calc(var(--dx)*.82),calc(var(--arc)*.48),0) rotate(470deg) scale(1.12)}
+  100%{opacity:0;transform:translate3d(var(--dx),calc(var(--arc)*.62),0) rotate(690deg) scale(1)}
+}
+#home .promo-weapon .menu-muzzle-flash-instance{
+  position:absolute!important;left:40.5%!important;top:7.5%!important;
+  width:clamp(82px,11vw,112px)!important;height:clamp(82px,11vw,112px)!important;
+  z-index:60!important;display:block!important;pointer-events:none!important;
+  border-radius:50%!important;opacity:0;transform:translate(-50%,-50%) scale(.12);
+  background:radial-gradient(ellipse at center,#fff 0 8%,#fffef0 13%,#fff06a 26%,#ffad32 43%,#ff501c 58%,rgba(255,65,15,.38) 68%,transparent 80%);
+  filter:drop-shadow(0 0 16px #fff2a0) drop-shadow(0 0 34px #ff6a19);
+  animation:menuMuzzleFlashV683 .30s ease-out forwards!important;
+}
+@keyframes menuMuzzleFlashV683{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.12)}
+  12%{opacity:1;transform:translate(-50%,-50%) scale(1.52)}
+  48%{opacity:1;transform:translate(-50%,-50%) scale(1.22)}
+  100%{opacity:0;transform:translate(-50%,-50%) scale(.58)}
+}
+@media(orientation:portrait){#home .promo-weapon .menu-muzzle-flash-instance{width:84px!important;height:84px!important}}
