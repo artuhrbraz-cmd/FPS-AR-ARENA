@@ -650,3 +650,10 @@ body.training-active .hit-feedback.show{animation:hitPop .58s ease-out forwards}
 body.training-active .training-target,
 body.training-active .training-screen .training-target{display:none!important;opacity:0!important;visibility:hidden!important}
 body.training-active .impact-layer{display:none!important}
+
+/* BUILD 0.6.59 — contorno de presença neutro, separado do sistema de tiro */
+.presence-canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;pointer-events:none}
+.presence-canvas[hidden]{display:none}
+.presence-status{position:absolute;top:clamp(54px,10vh,82px);left:50%;transform:translateX(-50%);z-index:18;padding:7px 12px;border:1px solid #ffffff45;background:#07130ddd;color:#c5d5cf;font:800 10px Rajdhani;letter-spacing:1.2px;white-space:nowrap;pointer-events:none}
+.presence-status.detected{border-color:#72ffb0;color:#72ffb0;box-shadow:0 0 14px #72ffb033}
+@media(max-width:600px){.presence-status{font-size:9px;top:clamp(58px,11vh,88px)}}
