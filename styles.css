@@ -604,3 +604,13 @@ html.ios-browser body,body.ios-browser{min-height:100%;-webkit-text-size-adjust:
 .training-screen.night-vision .training-vignette{opacity:.35}
 .training-screen.night-vision .training-top,.training-screen.night-vision .training-hud-left,.training-screen.night-vision .training-ammo,.training-screen.night-vision .training-controls,.training-screen.night-vision .training-toast,.training-screen.night-vision .training-weapon,.training-screen.night-vision .training-reticle,.training-screen.night-vision .hit-feedback,.training-screen.night-vision .casing-layer{z-index:3}
 @media(max-width:760px){.vision-toggle{min-height:34px;padding:4px 7px;font-size:10px}.vision-toggle small{font-size:7px}}
+
+
+/* BUILD 0.6.55 — impactos visuais de treino */
+.impact-layer{position:absolute;inset:0;z-index:6;pointer-events:none;overflow:hidden}
+.bullet-impact{position:absolute;width:17px;height:17px;border:2px solid #171b1c;border-radius:50%;background:radial-gradient(circle,#080a0b 0 22%,#343b3d 25% 42%,#a9aaa0 45% 53%,#171a1b 58%);box-shadow:0 0 2px 1px #000,0 0 5px #ffffff55;transform:translate(-50%,-50%) scale(.4);animation:bulletImpactLife 3.4s ease-out forwards}
+.bullet-impact:after{content:'';position:absolute;inset:-4px;border:1px solid #d4d8d2;border-radius:50%;opacity:.5}
+@keyframes bulletImpactLife{0%{opacity:0;transform:translate(-50%,-50%) scale(.25)}12%{opacity:1;transform:translate(-50%,-50%) scale(1)}78%{opacity:.9}100%{opacity:0;transform:translate(-50%,-50%) scale(.88)}}
+.shot-flash{position:absolute;z-index:8;left:50%;bottom:23%;width:72px;height:72px;transform:translate(-50%,50%) scale(.3);border-radius:50%;pointer-events:none;opacity:0;background:radial-gradient(circle,#fff 0 5%,#ffe7a0 10%,#ff9c28 22%,#ff6a1244 48%,transparent 70%);mix-blend-mode:screen}
+.shot-flash.active{animation:shotFlash .12s ease-out}
+@keyframes shotFlash{0%{opacity:0;transform:translate(-50%,50%) scale(.25)}25%{opacity:1;transform:translate(-50%,50%) scale(1.2)}100%{opacity:0;transform:translate(-50%,50%) scale(.65)}}
