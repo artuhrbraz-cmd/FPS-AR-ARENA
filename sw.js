@@ -1,5 +1,5 @@
-const CACHE='fps-ar-arena-v0682';
-const CORE=['./','./index.html','./styles.css?v=0682','./app.js?v=0682','./manifest.webmanifest','./icon.svg','./Arma_principal.png?v=0671','./warzone-bg.webp','./weapon-fps-ar.webp','./share-banner.svg'];
+const CACHE='fps-ar-arena-v0683';
+const CORE=['./','./index.html','./styles.css?v=0683','./app.js?v=0683','./manifest.webmanifest','./icon.svg','./Arma_principal.png?v=0671','./warzone-bg.webp','./weapon-fps-ar.webp','./share-banner.svg'];
 self.addEventListener('install',event=>event.waitUntil((async()=>{const cache=await caches.open(CACHE);await cache.addAll(CORE);await self.skipWaiting();})()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{const keys=await caches.keys();await Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)));await self.clients.claim();})()));
 self.addEventListener('fetch',event=>{const request=event.request;const url=new URL(request.url);if(request.method!=='GET'||url.origin!==location.origin)return;event.respondWith((async()=>{const cached=await caches.match(request);if(cached)return cached;try{const response=await fetch(request);if(response.ok){const cache=await caches.open(CACHE);cache.put(request,response.clone()).catch(()=>{});}return response;}catch(error){return (await caches.match(new URL('./index.html',self.registration.scope)))||Response.error();}})());});
