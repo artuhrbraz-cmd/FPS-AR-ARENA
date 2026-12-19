@@ -391,7 +391,7 @@ html,body{min-height:100%;overscroll-behavior:none}
 @media(max-height:520px) and (orientation:landscape){.promo-copy{left:39%;bottom:12%;padding:12px;max-width:48vw}.promo-copy h2{font-size:38px;margin:8px 0}.promo-copy p{margin:5px 0}.promo-actions{margin-top:8px}.promo-foot{margin-top:6px;font-size:7px}.promo-weapon{width:35vw;bottom:0}}
 
 /* v0.6.43 — menu com atmosfera cinematográfica e arma em idle */
-.backdrop{background:#081018 url('/warzone-bg.webp?v=0644') center center/cover no-repeat;background-color:#081018;animation:arenaDrift 34s ease-in-out infinite alternate;will-change:transform}
+.backdrop{background:#081018 url('./warzone-bg.webp?v=0644') center center/cover no-repeat;background-color:#081018;animation:arenaDrift 34s ease-in-out infinite alternate;will-change:transform}
 .battle-haze{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden;opacity:.45;background:radial-gradient(ellipse at 72% 76%,#a6b2a51c 0,transparent 42%),linear-gradient(115deg,transparent 35%,#c2c9c90a 50%,transparent 67%);animation:hazeShift 18s ease-in-out infinite alternate}
 .battle-haze:before,.battle-haze:after{content:"";position:absolute;inset:-25%;background:radial-gradient(ellipse at 50% 55%,#bfc8c817 0,transparent 35%);filter:blur(24px);animation:smokeDrift 23s ease-in-out infinite alternate}
 .battle-haze:after{background:radial-gradient(ellipse at 70% 45%,#d0d6d40e 0,transparent 30%);animation-duration:31s;animation-direction:alternate-reverse}
@@ -404,13 +404,13 @@ html,body{min-height:100%;overscroll-behavior:none}
 @media(prefers-reduced-motion:reduce){.backdrop,.battle-haze,.battle-haze:before,.battle-haze:after,.promo-weapon{animation:none!important}}
 
 /* v0.6.44 — fundo local confiável e arma apoiada na borda inferior */
-.backdrop{background-image:url('/warzone-bg.webp?v=0644')!important;background-position:center center!important;background-size:cover!important}
+.backdrop{background-image:url('./warzone-bg.webp?v=0644')!important;background-position:center center!important;background-size:cover!important}
 .promo-weapon{bottom:0!important}
 @media(max-width:760px){.promo-weapon{bottom:0!important}}
 @media(orientation:portrait){.promo-weapon{bottom:0!important}}
 
 /* BUILD 0.6.45 — fundo de guerra com fontes alternativas */
-.backdrop{background-image:url('https://www.winorm.com/pictures/blog/large/strategies-to-dominate-in-war-themed-video-games_1.webp'),url('https://images.squarespace-cdn.com/content/v1/62fbfbed423b4f1bb8caed31/0cbfa318-9a3e-46e3-9d0f-70557c310eee/3.jpg'),url('/warzone-bg.webp')!important;background-position:center center!important;background-size:cover!important;background-repeat:no-repeat!important;background-color:#081018!important;animation:none!important;transform:none!important;filter:none!important}
+.backdrop{background-image:url('https://www.winorm.com/pictures/blog/large/strategies-to-dominate-in-war-themed-video-games_1.webp'),url('https://images.squarespace-cdn.com/content/v1/62fbfbed423b4f1bb8caed31/0cbfa318-9a3e-46e3-9d0f-70557c310eee/3.jpg'),url('./warzone-bg.webp')!important;background-position:center center!important;background-size:cover!important;background-repeat:no-repeat!important;background-color:#081018!important;animation:none!important;transform:none!important;filter:none!important}
 .main-menu{background:linear-gradient(135deg,rgba(3,9,14,.84),rgba(4,10,15,.72))!important;backdrop-filter:blur(7px)!important;-webkit-backdrop-filter:blur(7px)!important}
 @media(orientation:portrait){.backdrop{background-position:58% center!important}.main-menu{background:linear-gradient(135deg,rgba(3,9,14,.82),rgba(4,10,15,.72))!important}}
 
