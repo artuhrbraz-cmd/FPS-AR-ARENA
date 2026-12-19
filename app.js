@@ -121,15 +121,37 @@ function playMenuWeaponShot(){
   if(weapon){
    // A fumaça fica no ponto do cano durante todo o tempo em que o menu existe.
    if(!weapon.querySelector('.menu-muzzle-smoke')){const smoke=document.createElement('span');smoke.className='menu-muzzle-smoke';smoke.setAttribute('aria-hidden','true');weapon.appendChild(smoke);}
-   weapon.classList.remove('menu-shot');void weapon.offsetWidth;weapon.classList.add('menu-shot');
-   clearTimeout(weapon._menuShotReset);
-   weapon._menuShotReset=setTimeout(()=>weapon.classList.remove('menu-shot'),360);
+   // Dispara o recuo via Web Animations API no próprio evento de toque.
+   // Isso evita esperar a próxima atualização de estilo para iniciar a animação.
+   weapon._menuRecoilAnimation?.cancel();
+   if(typeof weapon.animate==='function'){
+    weapon._menuRecoilAnimation=weapon.animate([
+     {transform:'translate3d(0,0,0) rotate(0) scale(1)',offset:0},
+     {transform:'translate3d(88px,4px,0) rotate(6deg) scale(1.025)',offset:.07},
+     {transform:'translate3d(58px,3px,0) rotate(3.8deg) scale(1.012)',offset:.22},
+     {transform:'translate3d(17px,1px,0) rotate(1deg) scale(1)',offset:.48},
+     {transform:'translate3d(0,0,0) rotate(0) scale(1)',offset:1}
+    ],{duration:340,easing:'cubic-bezier(.04,.96,.12,1)'});
+   }else{
+    weapon.classList.remove('menu-shot');void weapon.offsetWidth;weapon.classList.add('menu-shot');
+    clearTimeout(weapon._menuShotReset);
+    weapon._menuShotReset=setTimeout(()=>weapon.classList.remove('menu-shot'),360);
+   }
    weapon.querySelectorAll('.menu-muzzle-flash-instance').forEach(node=>node.remove());
    const flash=document.createElement('span');flash.className='menu-muzzle-flash-instance';
-   weapon.appendChild(flash);flash.addEventListener('animationend',()=>flash.remove(),{once:true});
-   setTimeout(()=>flash.remove(),380);
+   weapon.appendChild(flash);
+   if(typeof flash.animate==='function'){
+    flash.animate([
+     {opacity:0,transform:'translate(-50%,-50%) scale(.12)',offset:0},
+     {opacity:1,transform:'translate(-50%,-50%) scale(1.52)',offset:.12},
+     {opacity:1,transform:'translate(-50%,-50%) scale(1.22)',offset:.48},
+     {opacity:0,transform:'translate(-50%,-50%) scale(.58)',offset:1}
+    ],{duration:300,easing:'ease-out'}).finished.catch(()=>{});
+   }
+   flash.addEventListener('animationend',()=>flash.remove(),{once:true});
+   setTimeout(()=>flash.remove(),330);
   }
-  ejectMenuCasing();setTimeout(()=>playSfx('shot'),45);
+  ejectMenuCasing();playSfx('shot');
 }
 $('home')?.addEventListener('pointerdown',()=>{
  if(!$('home').classList.contains('active'))return;
