@@ -144,14 +144,14 @@ function playMenuWeaponShot(){
    weapon.querySelectorAll('.menu-muzzle-flash-instance').forEach(node=>node.remove());
    const flash=document.createElement('span');flash.className='menu-muzzle-flash-instance';
    flash.setAttribute('aria-hidden','true');
-   const rayAngles=[-160,-125,-90,-55,-25,0,25,55,90,125,160];
-   const rayLengths=[28,34,39,34,43,48,43,34,39,34,28];
+   const rayAngles=[-165,-135,-105,-75,-45,-15,15,45,75,105,135,165];
+   const rayLengths=[20,25,29,26,31,27,27,31,26,29,25,20];
    rayAngles.forEach((angle,index)=>{
     const ray=document.createElement('i');ray.className='menu-flame-ray';
     ray.style.setProperty('--ray-angle',angle+'deg');
     ray.style.setProperty('--ray-length',rayLengths[index]+'px');
     ray.style.setProperty('--ray-width',(index%3===0?3:4)+'px');
-    ray.style.setProperty('--ray-delay',(index%4)*5+'ms');
+    ray.style.setProperty('--ray-delay',(index%3)*4+'ms');
     flash.appendChild(ray);
    });
    const core=document.createElement('i');core.className='menu-flame-core';flash.appendChild(core);
@@ -164,7 +164,7 @@ function playMenuWeaponShot(){
     flash.appendChild(spark);
    }
    weapon.appendChild(flash);
-   flash.addEventListener('animationend',()=>flash.remove(),{once:true});
+   flash.addEventListener('animationend',event=>{if(event.target===flash)flash.remove();},{once:true});
    setTimeout(()=>flash.remove(),260);
   }
   ejectMenuCasing();playSfx('shot');
