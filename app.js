@@ -113,43 +113,27 @@ function ejectMenuCasing(){
  shell.addEventListener('animationend',()=>shell.remove(),{once:true});
 }
 function playMenuWeaponShot(){
- const weapon=$('promoWeapon');if(!weapon)return;
- // O recuo é temporário e não interrompe o movimento suave de espera.
- if(weapon.animate){
-  weapon.getAnimations().filter(a=>a.id==='menu-shot-recoil').forEach(a=>a.cancel());
-  const recoil=weapon.animate(
-   [{translate:'0 0',rotate:'0deg'},{translate:'13px 2px',rotate:'1.15deg',offset:.28},{translate:'0 0',rotate:'0deg'}],
-   {duration:230,easing:'cubic-bezier(.18,.72,.25,1)'}
-  );
-  recoil.id='menu-shot-recoil';recoil.onfinish=()=>recoil.cancel();
- }else{
+ const weapon=$('promoWeapon');
+ if(weapon){
   weapon.classList.remove('menu-shot');void weapon.offsetWidth;weapon.classList.add('menu-shot');
-  setTimeout(()=>weapon.classList.remove('menu-shot'),240);
+  clearTimeout(weapon._menuShotReset);
+  weapon._menuShotReset=setTimeout(()=>weapon.classList.remove('menu-shot'),260);
  }
  const flash=$('menuMuzzleFlash');
  if(flash){
-  if(flash.animate){
-   flash.getAnimations().forEach(a=>a.cancel());
-   const flare=flash.animate([{opacity:0,scale:.22},{opacity:1,scale:1.28,offset:.24},{opacity:0,scale:.68}],{duration:175,easing:'ease-out'});
-   flare.onfinish=()=>{flash.style.opacity='';flash.style.scale='';flare.cancel();};
-  }else{flash.classList.remove('active');void flash.offsetWidth;flash.classList.add('active');}
+  flash.classList.remove('active');void flash.offsetWidth;flash.classList.add('active');
+  clearTimeout(flash._menuFlashReset);
+  flash._menuFlashReset=setTimeout(()=>flash.classList.remove('active'),220);
  }
  ejectMenuCasing();playSfx('shot');
 }
-let menuReplayClick=false,menuShotLock=false;
-document.addEventListener('click',e=>{
- if(!$('home')?.classList.contains('active')||menuReplayClick)return;
- const btn=e.target.closest('button');
- e.preventDefault();e.stopImmediatePropagation();
- if(menuShotLock)return;
- menuShotLock=true;playMenuWeaponShot();
- if(btn){
-  setTimeout(()=>{
-   menuReplayClick=true;
-   try{btn.click();}finally{menuReplayClick=false;menuShotLock=false;}
-  },210);
- }else setTimeout(()=>{menuShotLock=false;},150);
-},{capture:true});
+let menuShotAt=0;
+$('home')?.addEventListener('pointerdown',e=>{
+ if(!$('home').classList.contains('active'))return;
+ // Dispara no início do toque/clique, sem bloquear o botão que o usuário tocou.
+ const now=performance.now();if(now-menuShotAt<170)return;menuShotAt=now;
+ playMenuWeaponShot();
+},{capture:true,passive:true});
 
 const screens=[...document.querySelectorAll('.screen')];
 function shareGame(){const payload={title:'FPS AR ARENA',text:'🎯 A batalha está no seu ambiente! Entre na arena e teste o FPS AR ARENA direto pelo celular:',url:location.origin+'/'};if(navigator.share){navigator.share(payload).catch(()=>{});}else if(navigator.clipboard?.writeText){navigator.clipboard.writeText(payload.text+' '+payload.url).then(()=>toast('LINK COPIADO PARA COMPARTILHAR')).catch(()=>{});}else{prompt('Copie o link do FPS AR ARENA:',payload.url);}}
