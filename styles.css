@@ -785,14 +785,14 @@ body.training-active .spent-casing{width:8px!important;height:19px!important}
 
 /* BUILD 0.6.70 — clarão com raios de chama e ejeção balística contínua */
 body.training-active .shot-flash{
- left:45.5%!important;right:auto!important;top:auto!important;bottom:40vh!important;
- width:162px!important;height:162px!important;
+ left:47.5%!important;right:auto!important;top:auto!important;bottom:37vh!important;
+ width:178px!important;height:178px!important;
  background:radial-gradient(ellipse at 50% 50%,#fff 0 4%,#fffde8 8%,#ffe38a 14%,#ffb12e 24%,#ff641bdc 39%,#e8320870 55%,transparent 73%)!important;
  filter:drop-shadow(0 0 11px #fff4b8) drop-shadow(0 0 27px #ff7417)!important;
 }
 body.training-active .shot-flash:before{inset:4%!important;background:radial-gradient(ellipse at 50% 50%,#fff 0 7%,#fff2ae 15%,#ffc04d 24%,#ff731dcc 43%,transparent 72%)!important;transform:scaleX(1.28) rotate(-10deg)!important;filter:blur(1.5px)!important}
-body.training-active .shot-flash:after{inset:-13% -13%!important;border-radius:0!important;background:conic-gradient(from 7deg at 50% 50%,transparent 0deg 8deg,#ffb52c 9deg 11deg,transparent 13deg 35deg,#fff0a4 36deg 38deg,transparent 40deg 79deg,#ff8a1c 80deg 83deg,transparent 85deg 123deg,#ffe9a0 124deg 127deg,transparent 129deg 169deg,#ff9b22 170deg 173deg,transparent 175deg 215deg,#fff0a4 216deg 219deg,transparent 221deg 259deg,#ff8a1c 260deg 263deg,transparent 265deg 305deg,#ffe9a0 306deg 309deg,transparent 311deg 359deg)!important;clip-path:polygon(50% 0,56% 34%,78% 5%,68% 39%,100% 28%,73% 51%,98% 75%,63% 65%,70% 100%,49% 70%,28% 100%,37% 65%,0 76%,27% 50%,0 27%,37% 38%,23% 4%,47% 33%)!important;filter:blur(1px) drop-shadow(0 0 7px #ffad35)!important;transform:scale(1.05) rotate(8deg)!important}
-body.training-active .shot-flash.active{animation:shotFlashMuzzleV070 .17s ease-out!important}
+body.training-active .shot-flash:after{inset:-20% -20%!important;border-radius:0!important;background:conic-gradient(from 7deg at 50% 50%,transparent 0deg 8deg,#ffb52c 9deg 11deg,transparent 13deg 35deg,#fff0a4 36deg 38deg,transparent 40deg 79deg,#ff8a1c 80deg 83deg,transparent 85deg 123deg,#ffe9a0 124deg 127deg,transparent 129deg 169deg,#ff9b22 170deg 173deg,transparent 175deg 215deg,#fff0a4 216deg 219deg,transparent 221deg 259deg,#ff8a1c 260deg 263deg,transparent 265deg 305deg,#ffe9a0 306deg 309deg,transparent 311deg 359deg)!important;clip-path:polygon(50% 0,56% 34%,78% 5%,68% 39%,100% 28%,73% 51%,98% 75%,63% 65%,70% 100%,49% 70%,28% 100%,37% 65%,0 76%,27% 50%,0 27%,37% 38%,23% 4%,47% 33%)!important;filter:blur(1px) drop-shadow(0 0 7px #ffad35)!important;transform:scale(1.18) rotate(8deg)!important}
+body.training-active .shot-flash.active{animation:shotFlashMuzzleV071 .17s ease-out!important}
 @keyframes shotFlashMuzzleV070{0%{opacity:0;transform:translate(-50%,50%) scale(.12)}12%{opacity:1;transform:translate(-50%,50%) scale(1.08)}35%{opacity:1;transform:translate(-50%,50%) scale(1.26)}100%{opacity:0;transform:translate(-50%,50%) scale(.58)}}
 body.training-active .spent-casing{width:9px!important;height:21px!important;animation-name:casingArcExitV070!important;animation-duration:var(--flight)!important;animation-timing-function:linear!important;animation-fill-mode:forwards!important;will-change:transform!important}
 @keyframes casingArcExitV070{
