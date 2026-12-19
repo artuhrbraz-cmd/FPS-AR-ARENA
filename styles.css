@@ -1205,39 +1205,41 @@ body.training-active .spent-casing{z-index:11!important}
  100%{opacity:0;transform:translate(var(--spark-x),calc(-50% + var(--spark-y))) scale(.12)}
 }
  
-/* BUILD 0.6.91 — clarão radial em estrela, com raios de labareda finos */
+
+/* BUILD 0.6.92 — pequena esfera incandescente com raios curtos de fogo */
 #home .promo-weapon .menu-muzzle-flash-instance{
  position:absolute!important;left:40.5%!important;top:13.5%!important;
- width:96px;height:82px;z-index:4!important;pointer-events:none;
+ width:72px;height:64px;z-index:4!important;pointer-events:none;
  transform:translate(-50%,-50%);transform-origin:0 50%;
- animation:menuFireBurstV691 205ms ease-out both;
+ animation:menuFireBallBurstV692 205ms ease-out both;
 }
 #home .promo-weapon .menu-flame-ray{
  position:absolute;left:0;top:50%;width:var(--ray-length);height:var(--ray-width);
  transform-origin:0 50%;border-radius:55% 10% 55% 10%;
  transform:rotate(var(--ray-angle)) scaleX(.08);
- clip-path:polygon(0 35%,22% 8%,57% 28%,100% 50%,60% 72%,24% 94%,7% 63%);
- background:linear-gradient(90deg,#fff 0%,#fff5bd 19%,#ffd15a 43%,#ff8b27 72%,#f34b13 91%,transparent 100%);
- animation:menuFlameRayV691 180ms cubic-bezier(.12,.72,.2,1) var(--ray-delay) both;
+ clip-path:polygon(0 35%,24% 8%,55% 27%,100% 50%,61% 72%,25% 94%,7% 63%);
+ background:linear-gradient(90deg,#fff 0%,#fff5bd 18%,#ffd15a 43%,#ff8b27 73%,#f34b13 92%,transparent 100%);
+ animation:menuFlameRayV692 175ms cubic-bezier(.12,.72,.2,1) var(--ray-delay) both;
 }
 #home .promo-weapon .menu-flame-core{
- position:absolute;left:0;top:50%;width:17px;height:17px;border-radius:50%;
+ position:absolute;left:0;top:50%;width:23px;height:23px;border-radius:50%;
  transform:translate(-50%,-50%);
- background:radial-gradient(circle,#fff 0 18%,#fffbd0 36%,#ffd45a 57%,#ff8b22 76%,transparent 100%);
+ background:radial-gradient(circle at 48% 48%,#fff 0 18%,#fffbd0 32%,#ffd45a 51%,#ff8b22 70%,#f34b13 82%,transparent 100%);
+ box-shadow:0 0 5px 2px #ffd45a,0 0 11px 4px #ff7b22a8;
 }
 #home .promo-weapon .menu-flame-spark{
  position:absolute;left:2px;top:50%;width:4px;height:3px;border-radius:50%;
  background:#fff3a8;box-shadow:0 0 4px 1px #ff9b36a8;
  animation:menuSparkFlyV690 190ms cubic-bezier(.12,.72,.2,1) var(--spark-delay) both;
 }
-@keyframes menuFireBurstV691{
- 0%{opacity:0;transform:translate(-50%,-50%) scale(.18)}
- 14%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}
+@keyframes menuFireBallBurstV692{
+ 0%{opacity:0;transform:translate(-50%,-50%) scale(.22)}
+ 13%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}
  38%{opacity:1;transform:translate(-50%,-50%) scale(1)}
- 100%{opacity:0;transform:translate(-50%,-50%) scale(.72)}
+ 100%{opacity:0;transform:translate(-50%,-50%) scale(.78)}
 }
-@keyframes menuFlameRayV691{
+@keyframes menuFlameRayV692{
  0%{opacity:0;transform:rotate(var(--ray-angle)) scaleX(.08)}
- 24%{opacity:1;transform:rotate(var(--ray-angle)) scaleX(1.08)}
- 100%{opacity:0;transform:rotate(var(--ray-angle)) scaleX(.62)}
+ 22%{opacity:1;transform:rotate(var(--ray-angle)) scaleX(1)}
+ 100%{opacity:0;transform:rotate(var(--ray-angle)) scaleX(.58)}
 }
