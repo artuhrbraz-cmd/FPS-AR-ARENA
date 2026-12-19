@@ -142,12 +142,8 @@ function playMenuWeaponShot(){
    flash.setAttribute('aria-hidden','true');
    flash.style.left=(wr?wr.left-hr.left+wr.width*.405:hr.width*.72)+'px';
    flash.style.top=(wr?wr.top-hr.top+wr.height*.165:hr.height*.52)+'px';
-   [45,-45].forEach((angle,index)=>{
-    const arm=document.createElement('i');arm.className='menu-flame-cross-arm';
-    arm.style.setProperty('--cross-angle',angle+'deg');
-    arm.style.setProperty('--cross-delay',(index*12)+'ms');
-    flash.appendChild(arm);
-   });
+   // Reutiliza o mesmo clarão de disparo usado na tela de jogo.
+   flash.classList.add('menu-game-shot-flash');
    home.appendChild(flash);
    setTimeout(()=>flash.remove(),480);
   }
