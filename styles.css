@@ -1168,3 +1168,39 @@ body.training-active .spent-casing{z-index:11!important}
  will-change:transform,opacity;
  backface-visibility:hidden;
 }
+
+
+/* BUILD 0.6.90 — clarão de disparo em camadas: núcleo quente, chama direcional e faíscas */
+#home .promo-weapon .menu-muzzle-flash-instance{
+ position:absolute!important;left:40.5%!important;top:13.5%!important;
+ width:74px;height:58px;z-index:4!important;pointer-events:none;
+ transform:translate(-50%,-50%);transform-origin:0 50%;
+ animation:menuFireBurstV690 230ms ease-out both;
+}
+#home .promo-weapon .menu-flame-core{
+ position:absolute;left:0;top:50%;width:36px;height:30px;border-radius:50%;
+ transform:translate(-50%,-50%);
+ background:radial-gradient(ellipse,#fff 0 13%,#fffbd0 24%,#ffd45a 43%,#ff8b22 62%,#f34b12aa 76%,transparent 100%);
+}
+#home .promo-weapon .menu-flame-tongue{
+ position:absolute;left:3px;top:50%;width:65px;height:25px;
+ transform:translateY(-50%) skewX(-17deg);
+ clip-path:polygon(0 18%,36% 0,100% 47%,39% 100%,0 78%);
+ background:linear-gradient(90deg,#fffbdc 0%,#ffd15b 22%,#ff8b25 53%,#f34b13 76%,transparent 100%);
+}
+#home .promo-weapon .menu-flame-spark{
+ position:absolute;left:3px;top:50%;width:5px;height:3px;border-radius:50%;
+ background:#fff3a8;box-shadow:0 0 5px 2px #ff9b36a8;
+ animation:menuSparkFlyV690 190ms cubic-bezier(.12,.72,.2,1) var(--spark-delay) both;
+}
+@keyframes menuFireBurstV690{
+ 0%{opacity:0;transform:translate(-50%,-50%) scale(.12)}
+ 13%{opacity:1;transform:translate(-50%,-50%) scale(1.12)}
+ 36%{opacity:1;transform:translate(-50%,-50%) scale(1)}
+ 100%{opacity:0;transform:translate(-50%,-50%) scale(.68)}
+}
+@keyframes menuSparkFlyV690{
+ 0%{opacity:0;transform:translate(0,-50%) scale(.45)}
+ 18%{opacity:1}
+ 100%{opacity:0;transform:translate(var(--spark-x),calc(-50% + var(--spark-y))) scale(.12)}
+}
