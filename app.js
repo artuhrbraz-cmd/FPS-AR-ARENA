@@ -143,17 +143,20 @@ function playMenuWeaponShot(){
    }
    weapon.querySelectorAll('.menu-muzzle-flash-instance').forEach(node=>node.remove());
    const flash=document.createElement('span');flash.className='menu-muzzle-flash-instance';
-   weapon.appendChild(flash);
-   if(typeof flash.animate==='function'){
-    flash.animate([
-     {opacity:0,transform:'translate(-50%,-50%) scale(.12)',offset:0},
-     {opacity:1,transform:'translate(-50%,-50%) scale(1.52)',offset:.12},
-     {opacity:1,transform:'translate(-50%,-50%) scale(1.22)',offset:.48},
-     {opacity:0,transform:'translate(-50%,-50%) scale(.58)',offset:1}
-    ],{duration:300,easing:'ease-out'}).finished.catch(()=>{});
+   flash.setAttribute('aria-hidden','true');
+   const core=document.createElement('i');core.className='menu-flame-core';flash.appendChild(core);
+   const tongue=document.createElement('i');tongue.className='menu-flame-tongue';flash.appendChild(tongue);
+   for(let i=0;i<6;i++){
+    const spark=document.createElement('i');spark.className='menu-flame-spark';
+    const angle=(-48+Math.random()*96),distance=22+Math.random()*28;
+    spark.style.setProperty('--spark-x',(Math.cos(angle*Math.PI/180)*distance).toFixed(1)+'px');
+    spark.style.setProperty('--spark-y',(Math.sin(angle*Math.PI/180)*distance).toFixed(1)+'px');
+    spark.style.setProperty('--spark-delay',(Math.random()*24).toFixed(0)+'ms');
+    flash.appendChild(spark);
    }
+   weapon.appendChild(flash);
    flash.addEventListener('animationend',()=>flash.remove(),{once:true});
-   setTimeout(()=>flash.remove(),330);
+   setTimeout(()=>flash.remove(),260);
   }
   ejectMenuCasing();playSfx('shot');
 }
