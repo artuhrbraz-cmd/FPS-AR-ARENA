@@ -1621,3 +1621,20 @@ body.training-active .spent-casing{z-index:11!important}
 @media(prefers-reduced-motion:reduce){
  #home .promo-weapon img{animation:none!important}
 }
+
+
+/* BUILD 0.6.104 — movimento perceptível e independente da imagem de fundo */
+.backdrop{
+ animation:menuBackgroundDriftV06104 34s ease-in-out infinite alternate!important;
+ transform-origin:50% 50%!important;
+ will-change:transform;
+}
+@keyframes menuBackgroundDriftV06104{
+ 0%{transform:scale(1.035) translate3d(-.45%,.25%,0)}
+ 50%{transform:scale(1.075) translate3d(.35%,-.2%,0)}
+ 100%{transform:scale(1.11) translate3d(-.25%,-.35%,0)}
+}
+/* O fundo mantém seu movimento mesmo quando o sistema reduz outras animações */
+@media(prefers-reduced-motion:reduce){
+ .backdrop{animation:menuBackgroundDriftV06104 34s ease-in-out infinite alternate!important}
+}
