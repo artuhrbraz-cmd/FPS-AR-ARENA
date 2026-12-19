@@ -293,7 +293,7 @@ $('installHelpOk')?.addEventListener('click',()=>$('installHelp').hidden=true);
 updateInstallMenu();
 if(!isInstalledApp())installNoticeTimer=setTimeout(showInstallNotice,4200);
 
-if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{}));
 
 /* BUILD 0.6.72 — missão solo com reconhecimento leve de cores em objetos reais */
 let bombMode=false,bombMission=null,bombColors={disarm:null,destroy:null},bombScanTimer=null,bombScanBusy=false,bombDetected=false,bombHoldTimer=null,bombHoldActive=false,bombHp=100,bombDisarmProgress=0,bombTimeLeft=90,bombClock=null,bombCanvasContext=null;
