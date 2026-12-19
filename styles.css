@@ -838,3 +838,18 @@ body.training-active .bomb-hud-hidden{display:none!important}
 .bomb-scan-frame:before{width:2px;height:18px;left:50%;top:-9px}
 .bomb-scan-frame:after{height:2px;width:18px;top:50%;left:-9px}
 .bomb-scan-frame[hidden]{display:none!important}
+
+/* BUILD 0.6.74 — disparo da arma no menu e contorno dinâmico das bombas */
+.promo-weapon{transform-origin:72% 82%}
+.promo-weapon.menu-shot{animation:menuWeaponShot .19s ease-out!important}
+@keyframes menuWeaponShot{0%{translate:0 0;rotate:0}28%{translate:-7px 12px;rotate:-1.25deg}100%{translate:0 0;rotate:0}}
+.menu-muzzle-flash{position:absolute;z-index:4;right:clamp(16%,calc(3% + 120px),31%);bottom:clamp(13%,110px,24%);width:38px;height:38px;border-radius:50%;opacity:0;pointer-events:none;background:radial-gradient(circle,#fff 0 8%,#fff8a6 12%,#ff9a36bb 30%,#ff5b1c44 52%,transparent 72%);filter:blur(1px)}
+.menu-muzzle-flash.active{animation:menuMuzzle .16s ease-out}
+@keyframes menuMuzzle{0%{opacity:0;scale:.25}25%{opacity:1;scale:1.25}100%{opacity:0;scale:.65}}
+.bomb-object-outline{position:absolute;z-index:9;border:2px dashed var(--bomb-outline-color,#fff);border-radius:8px;box-shadow:0 0 12px color-mix(in srgb,var(--bomb-outline-color,#fff) 55%,transparent),inset 0 0 10px color-mix(in srgb,var(--bomb-outline-color,#fff) 12%,transparent);pointer-events:none;min-width:22px;min-height:22px;animation:bombOutlinePulse 1.3s ease-in-out infinite}
+.bomb-object-outline span{position:absolute;left:-2px;top:-23px;padding:3px 7px;background:#02080ddd;border:1px dashed var(--bomb-outline-color);color:#fff;font:900 10px 'Barlow Condensed';letter-spacing:1px;white-space:nowrap;text-shadow:0 1px 3px #000}
+@keyframes bombOutlinePulse{0%,100%{opacity:.78}50%{opacity:1}}
+.disarm-control{padding:9px 15px;border:1px solid #ffffff70;border-radius:6px;background:#061019aa;color:#fff;box-shadow:0 2px 8px #0006;backdrop-filter:blur(4px);font:800 11px 'Barlow Condensed';letter-spacing:1px}
+.disarm-control.holding{background:#07536acc;border-color:#67e8ff}
+.bomb-mission-option{cursor:default}
+.bomb-scan-frame{display:none!important}
