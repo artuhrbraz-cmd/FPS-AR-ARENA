@@ -138,6 +138,7 @@ $('home')?.addEventListener('pointerdown',e=>{
  const now=performance.now();if(now-menuShotAt<170)return;menuShotAt=now;
  playMenuWeaponShot();
 },{capture:true,passive:true});
+(()=>{const weapon=$('promoWeapon');if(weapon&&!weapon.querySelector('.menu-muzzle-smoke')){const smoke=document.createElement('span');smoke.className='menu-muzzle-smoke';smoke.setAttribute('aria-hidden','true');weapon.appendChild(smoke);}})();
 
 const screens=[...document.querySelectorAll('.screen')];
 function shareGame(){const payload={title:'FPS AR ARENA',text:'🎯 A batalha está no seu ambiente! Entre na arena e teste o FPS AR ARENA direto pelo celular:',url:location.origin+'/'};if(navigator.share){navigator.share(payload).catch(()=>{});}else if(navigator.clipboard?.writeText){navigator.clipboard.writeText(payload.text+' '+payload.url).then(()=>toast('LINK COPIADO PARA COMPARTILHAR')).catch(()=>{});}else{prompt('Copie o link do FPS AR ARENA:',payload.url);}}
