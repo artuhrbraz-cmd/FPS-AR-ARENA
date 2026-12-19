@@ -145,12 +145,12 @@ function playMenuWeaponShot(){
    const flash=document.createElement('span');flash.className='menu-muzzle-flash-instance';
    flash.setAttribute('aria-hidden','true');
    const rayAngles=[-165,-135,-105,-75,-45,-15,15,45,75,105,135,165];
-   const rayLengths=[20,25,29,26,31,27,27,31,26,29,25,20];
+   const rayLengths=[48,56,64,58,70,62,62,70,58,64,56,48];
    rayAngles.forEach((angle,index)=>{
     const ray=document.createElement('i');ray.className='menu-flame-ray';
     ray.style.setProperty('--ray-angle',angle+'deg');
     ray.style.setProperty('--ray-length',rayLengths[index]+'px');
-    ray.style.setProperty('--ray-width',(index%3===0?3:4)+'px');
+    ray.style.setProperty('--ray-width',(index%3===0?6:7)+'px');
     ray.style.setProperty('--ray-delay',(index%3)*4+'ms');
     flash.appendChild(ray);
    });
@@ -165,7 +165,7 @@ function playMenuWeaponShot(){
    }
    weapon.appendChild(flash);
    flash.addEventListener('animationend',event=>{if(event.target===flash)flash.remove();},{once:true});
-   setTimeout(()=>flash.remove(),260);
+   setTimeout(()=>flash.remove(),360);
   }
   ejectMenuCasing();playSfx('shot');
 }
