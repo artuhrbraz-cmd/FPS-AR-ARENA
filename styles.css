@@ -479,3 +479,44 @@ html,body{min-height:100%;overscroll-behavior:none}
 @keyframes arenaSmokeV647{0%{transform:translate3d(-3%,1.5%,0) scale(.92)}50%{transform:translate3d(0,-1%,0) scale(1.02)}100%{transform:translate3d(3%,-2%,0) scale(1.1)}}
 @keyframes arenaParticlesV647{0%{transform:translate3d(-1%,1%,0);background-position:0 0,40px 30px,20px 70px}100%{transform:translate3d(2%,-2%,0);background-position:75px -95px,-55px 105px,90px -65px}}
 @media(prefers-reduced-motion:reduce){.battle-haze,.battle-haze:before,.battle-haze:after{animation:none!important}}
+
+
+/* BUILD 0.6.48 — atmosfera leve: uma camada animada, sem filtros pesados */
+.backdrop{animation:none!important;transform:none!important;will-change:auto!important}
+.battle-haze{
+ position:fixed!important;inset:0!important;z-index:2.5!important;
+ pointer-events:none!important;overflow:hidden!important;opacity:1!important;
+ mix-blend-mode:normal!important;filter:none!important;
+ background:
+  radial-gradient(ellipse 30% 12% at 72% 76%,rgba(181,193,183,.13),transparent 75%),
+  radial-gradient(ellipse 24% 10% at 22% 82%,rgba(180,190,184,.10),transparent 76%)!important;
+ animation:none!important;transform:none!important
+}
+.battle-haze:before{
+ content:"";position:absolute;inset:-8%;display:block;pointer-events:none;
+ background:
+  radial-gradient(ellipse 25% 9% at 25% 67%,rgba(202,210,203,.19),transparent 74%),
+  radial-gradient(ellipse 28% 11% at 70% 52%,rgba(183,194,187,.17),transparent 76%),
+  radial-gradient(ellipse 19% 8% at 86% 78%,rgba(207,213,205,.13),transparent 74%);
+ opacity:.75;filter:none!important;
+ animation:lightSmokeV648 30s ease-in-out infinite alternate;
+ will-change:transform
+}
+.battle-haze:after{
+ content:"";position:absolute;inset:0;display:block;pointer-events:none;
+ background:
+  radial-gradient(circle,rgba(232,218,181,.48) 0 1px,transparent 1.8px) 12% 35%/170px 145px,
+  radial-gradient(circle,rgba(201,211,199,.38) 0 1px,transparent 1.8px) 72% 68%/210px 180px;
+ opacity:.28;filter:none!important;animation:none!important;transform:none!important
+}
+@keyframes lightSmokeV648{
+ 0%{transform:translate3d(-1.2%,.4%,0);opacity:.48}
+ 100%{transform:translate3d(1.2%,-.6%,0);opacity:.82}
+}
+@media(max-width:760px){
+ .battle-haze:before{animation-duration:38s;opacity:.58}
+ .battle-haze:after{opacity:.2}
+}
+@media(prefers-reduced-motion:reduce){
+ .battle-haze:before{animation:none!important;transform:none!important}
+}
