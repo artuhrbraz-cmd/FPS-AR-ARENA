@@ -230,7 +230,7 @@ function scheduleNextShot(){
   if(!autoFireActive)return;
   if(!fireOnce()){stopAutoFire();return;}
   scheduleNextShot();
- },190);
+ },110);
 }
 function startAutoFire(e){
  e.preventDefault();if(autoFireActive||reloading)return;
