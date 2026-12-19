@@ -712,3 +712,12 @@ body.training-active .hit-feedback strong{color:#fff!important;text-shadow:0 0 1
 .hit-feedback strong{color:#fff!important;font:900 42px/38px Arial!important;text-shadow:0 0 12px #fff,0 2px 5px #000!important}
 .hit-feedback span{color:#fff!important;font-weight:900!important}
 .hit-feedback.show{animation:hitPop .58s ease-out forwards!important}
+
+
+/* BUILD 0.6.65 — rajada contínua e marcador de pontuação compacto */
+#fireBtn{touch-action:none!important;-webkit-user-select:none!important;user-select:none!important}
+#hitMarker,.hit-feedback{gap:2px!important}
+#hitMarker strong,.hit-feedback strong{font:900 27px/24px Arial!important;color:#fff!important;text-shadow:0 0 8px #fff,0 1px 4px #000!important}
+#hitMarker span,.hit-feedback span{font:900 11px/13px 'Barlow Condensed',Arial!important;letter-spacing:.7px!important;color:#fff!important;text-shadow:0 1px 4px #000!important}
+#hitMarker.show,.hit-feedback.show{animation:hitPopFast .30s ease-out forwards!important}
+@keyframes hitPopFast{0%{opacity:0;transform:translate(-50%,-50%) scale(.65)}20%{opacity:1;transform:translate(-50%,-50%) scale(1.05)}72%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(.96)}}
