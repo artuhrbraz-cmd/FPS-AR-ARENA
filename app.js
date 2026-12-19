@@ -111,24 +111,25 @@ function ejectMenuCasing(){
  const dx=125+Math.random()*55,fall=window.innerHeight*(.06+Math.random()*.035),spin=(620+Math.random()*680)*(Math.random()<.5?-1:1);
  shell.style.setProperty('--sx',sx.toFixed(1)+'px');shell.style.setProperty('--sy',sy.toFixed(1)+'px');
  shell.style.setProperty('--dx',dx.toFixed(1)+'px');shell.style.setProperty('--dy',fall.toFixed(1)+'px');
- shell.style.setProperty('--arc',(-125-Math.random()*35).toFixed(1)+'px');shell.style.setProperty('--spin',spin.toFixed(1)+'deg');
+ shell.style.setProperty('--arc',(-145-Math.random()*30).toFixed(1)+'px');shell.style.setProperty('--spin',spin.toFixed(1)+'deg');
  shell.style.setProperty('--flight','.82s');layer.appendChild(shell);
  shell.addEventListener('animationend',()=>shell.remove(),{once:true});
 }
 function playMenuWeaponShot(){
- const weapon=$('promoWeapon');
- if(weapon){
-  weapon.classList.remove('menu-shot');void weapon.offsetWidth;weapon.classList.add('menu-shot');
-  clearTimeout(weapon._menuShotReset);
-  weapon._menuShotReset=setTimeout(()=>weapon.classList.remove('menu-shot'),260);
- }
- if(weapon){
-  // Clarão renderizado por pseudo-elemento na própria arma, acima da imagem.
-  weapon.classList.remove('menu-muzzle-blast');void weapon.offsetWidth;weapon.classList.add('menu-muzzle-blast');
-  clearTimeout(weapon._menuFlashReset);
-  weapon._menuFlashReset=setTimeout(()=>weapon.classList.remove('menu-muzzle-blast'),300);
- }
- ejectMenuCasing();playSfx('shot');
+  const weapon=$('promoWeapon');
+  if(weapon){
+   weapon.classList.remove('menu-shot');void weapon.offsetWidth;weapon.classList.add('menu-shot');
+   clearTimeout(weapon._menuShotReset);
+   weapon._menuShotReset=setTimeout(()=>weapon.classList.remove('menu-shot'),300);
+   // Um elemento novo por disparo reinicia o clarão mesmo em toques rápidos.
+   weapon.querySelectorAll('.menu-muzzle-flash-instance').forEach(node=>node.remove());
+   const flash=document.createElement('span');
+   flash.className='menu-muzzle-flash-instance';
+   weapon.appendChild(flash);
+   flash.addEventListener('animationend',()=>flash.remove(),{once:true});
+   setTimeout(()=>flash.remove(),380);
+  }
+  ejectMenuCasing();playSfx('shot');
 }
 let menuShotAt=0;
 $('home')?.addEventListener('pointerdown',e=>{
