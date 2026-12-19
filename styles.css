@@ -1446,3 +1446,27 @@ body.training-active .spent-casing{z-index:11!important}
  #home .menu-muzzle-flash-overlay{width:172px!important;height:158px!important}
  #home .menu-muzzle-flash-overlay .menu-flame-cross-arm{width:150px!important;height:44px!important}
 }
+
+
+/* BUILD 0.6.98 — X de fogo mais opaco e intenso, ligeiramente mais baixo */
+#home .menu-muzzle-flash-overlay{
+ animation:menuFireCrossBurstV698 390ms cubic-bezier(.12,.72,.2,1) both!important;
+}
+#home .menu-muzzle-flash-overlay .menu-flame-cross-arm{
+ background:
+  radial-gradient(ellipse at 50% 50%,#fff 0 16%,#fffef0 29%,#ffe49b 43%,transparent 58%),
+  linear-gradient(90deg,#a93b16 0%,#f15a1b 9%,#ff8b24 23%,#ffc45b 36%,#fff0bd 46%,#fff 50%,#fff0bd 54%,#ffc45b 64%,#ff8b24 77%,#f15a1b 91%,#a93b16 100%)!important;
+ box-shadow:0 0 8px 3px #ffcf70,0 0 20px 9px #ff762ce0,0 0 30px 12px #e95b2866!important;
+ filter:drop-shadow(0 0 5px #fff0b8) drop-shadow(0 0 9px #ff8b32)!important;
+}
+#home .menu-muzzle-flash-overlay .menu-flame-cross-arm::before,
+#home .menu-muzzle-flash-overlay .menu-flame-cross-arm::after{
+ background:linear-gradient(90deg,#e85b1d 0%,#ff9b32 22%,#ffd77a 48%,#fff8df 66%,#ffb34b 84%,#e85b1d 100%)!important;
+ filter:drop-shadow(0 0 7px #ff9d3d) drop-shadow(0 0 4px #fff0b8)!important;
+}
+@keyframes menuFireCrossBurstV698{
+ 0%{opacity:0;transform:translate(-50%,-50%) scale(.7)}
+ 14%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}
+ 68%{opacity:1;transform:translate(-50%,-50%) scale(1.02)}
+ 100%{opacity:0;transform:translate(-50%,-50%) scale(.96)}
+}
