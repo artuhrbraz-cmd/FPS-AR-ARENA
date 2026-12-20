@@ -1664,7 +1664,7 @@ body.training-active .spent-casing{z-index:11!important}
 .menu-background-motion{
  position:fixed!important;inset:-8%!important;z-index:0!important;pointer-events:none!important;
  background-color:#081018!important;
- background-image:url('https://warrock2.com.tr/assets/images/thumb3.jpg')!important;
+ background-image:url('https://warrock2.com.tr/assets/images/thumb3.jpg');
  background-position:center center!important;background-size:cover!important;background-repeat:no-repeat!important;
  transform-origin:50% 50%!important;
  will-change:transform;
@@ -1789,3 +1789,8 @@ body.training-active .spent-casing{
  50%{transform:translate3d(.75%,-.4%,0) scale(1.10)}
  100%{transform:translate3d(-.65%,-.75%,0) scale(1.12)}
 }
+
+
+/* BUILD 0.6.118 — as imagens do slideshow são controladas pelo JavaScript. */
+.menu-background-stage .menu-background-motion,
+.menu-background-stage .menu-background-motion-next{background-image:none!important;}
