@@ -1733,3 +1733,36 @@ body.training-active .spent-casing{
 .menu-background-motion,.menu-background-motion-next{
  animation:menuBackgroundLayerV06110 10s ease-in-out infinite alternate!important;
 }
+
+
+/* BUILD 0.6.111 — movimento pertence ao palco, não à imagem carregada. */
+.menu-background-stage{
+ position:fixed!important;inset:-8%!important;z-index:0!important;
+ overflow:hidden!important;pointer-events:none!important;
+ transform-origin:50% 50%!important;will-change:transform!important;
+ animation:menuBackgroundStageV06111 10s ease-in-out infinite alternate!important;
+}
+.menu-background-stage .menu-background-motion,
+.menu-background-stage .menu-background-motion-next{
+ position:absolute!important;inset:0!important;
+ width:100%!important;height:100%!important;
+ background-color:#081018!important;background-position:center center!important;
+ background-size:cover!important;background-repeat:no-repeat!important;
+ transform:none!important;animation:none!important;
+ transition:opacity 1800ms ease-in-out!important;
+ will-change:opacity!important;
+}
+.menu-background-stage .menu-background-motion{opacity:1}
+.menu-background-stage .menu-background-motion-next{opacity:0}
+@keyframes menuBackgroundStageV06111{
+ 0%{transform:translate3d(-2.8%,1.4%,0) scale(1.10)}
+ 50%{transform:translate3d(2.4%,-1.5%,0) scale(1.17)}
+ 100%{transform:translate3d(-1.8%,-2.1%,0) scale(1.12)}
+}
+@media(orientation:portrait){
+ .menu-background-stage .menu-background-motion,
+ .menu-background-stage .menu-background-motion-next{background-position:58% center!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .menu-background-stage{animation:menuBackgroundStageV06111 10s ease-in-out infinite alternate!important}
+}
