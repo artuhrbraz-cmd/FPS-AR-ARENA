@@ -1666,7 +1666,6 @@ body.training-active .spent-casing{z-index:11!important}
  background-color:#081018!important;
  background-image:url('https://warrock2.com.tr/assets/images/thumb3.jpg')!important;
  background-position:center center!important;background-size:cover!important;background-repeat:no-repeat!important;
- transform:translate3d(-2.2%,1.2%,0) scale(1.10)!important;
  transform-origin:50% 50%!important;
  will-change:transform;
  animation:menuBackgroundLayerV06110 10s ease-in-out infinite alternate!important;
