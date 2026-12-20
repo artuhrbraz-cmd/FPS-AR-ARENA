@@ -322,7 +322,7 @@ async function startBombMatch(){
  ammo=30;reserveMags=10;updateAmmo();$('bombResult').hidden=true;$('bombMissionHud').hidden=false;
  $('bombMissionName').textContent='OPERAÇÃO CAÇA-BOMBAS';
  $('bombTimer').textContent='03:00';$('bombDetectionStatus').textContent='LOCALIZE AS BOMBAS NO AMBIENTE';
- $('bombProgressFill').style.width='0%';$('disarmBtn').hidden=true;
+ $('bombProgressFill').style.width='0%';$('disarmBtn').hidden=false;$('disarmBtn').disabled=true;
  $('trainingTarget').classList.add('defeated');$('trainingTargetHp').textContent='MISSÃO SOLO';
  $('cameraStatus').textContent='INICIANDO CÂMERA';$('presenceStatus').textContent='BUSCANDO BOMBAS VERMELHAS E AMARELAS';
  $('trainingHudLeft')?.classList.add('bomb-hud-hidden');
@@ -392,7 +392,7 @@ function scanBombColor(){
    }
    const disarmSeen=!!bombDetections.disarm&&!bombHoldActive&&bombTargets.disarm.done<BOMB_REQUIRED;
    const destroySeen=!!bombDetections.destroy&&bombTargets.destroy.done<BOMB_REQUIRED;
-   $('disarmBtn').hidden=!disarmSeen;
+   $('disarmBtn').hidden=false;$('disarmBtn').disabled=!disarmSeen;
    if(bombHoldActive&&!bombDetections.disarm)stopBombDisarmHold();
    $('bombDetectionStatus').textContent=disarmSeen&&destroySeen?'DUAS BOMBAS IDENTIFICADAS':disarmSeen?'BOMBA VERMELHA IDENTIFICADA':destroySeen?'BOMBA AMARELA IDENTIFICADA':'APONTE A CÂMERA PARA AS BOMBAS';
    $('presenceStatus').textContent=disarmSeen||destroySeen?'BOMBA IDENTIFICADA · CONTORNO ATIVO':'PROCURANDO BOMBAS';
