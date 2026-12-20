@@ -1841,7 +1841,7 @@ body.training-active .spent-casing{
 #training .disarm-control{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:none;overscroll-behavior:contain}
 
 
-/* BUILD 0.6.127 — controles claros e arma fora da área de toque */
+/* BUILD 0.6.128 — controles claros e arma fora da área de toque */
 #training .training-weapon{left:auto!important;right:17vw!important;bottom:-5vh!important;height:64vh!important;width:auto!important;max-width:38vw!important;max-height:none!important;transform:none!important;z-index:2!important;pointer-events:none}
 #training .training-controls{z-index:65!important}
 #training .disarm-control{z-index:70!important;left:clamp(14px,3vw,42px)!important;right:auto!important;bottom:clamp(108px,17vh,148px)!important;transform:none!important;width:min(210px,36vw)!important;min-width:150px!important;min-height:62px!important;padding:12px 16px!important;border-radius:12px!important;background:linear-gradient(145deg,#063c4cfa,#04151ff5)!important;border:2px solid #8ff2ff!important;box-shadow:0 0 22px #36dfff66!important}
