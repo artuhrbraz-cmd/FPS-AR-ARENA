@@ -185,9 +185,21 @@ document.addEventListener('visibilitychange',()=>{
 });
 function updateAmmo(){$('ammoCount').innerHTML=ammo+' <i>/ '+reserveMags+' PENTES</i>';}
 function showBulletImpact(){const layer=$('impactLayer');if(!layer)return;while(layer.childElementCount>=8)layer.firstElementChild.remove();const mark=document.createElement('span');mark.className='bullet-impact';const x=Math.max(8,Math.min(92,50-((deviceTilt.yaw||deviceTilt.gamma||0)*.72)));const y=Math.max(8,Math.min(92,50+(deviceTilt.beta||0)*.42));mark.style.left=x+'%';mark.style.top=y+'%';layer.appendChild(mark);mark.addEventListener('animationend',()=>mark.remove(),{once:true});}
-let flashAnimation=null;
+let flashAnimation=null,lastShotRayShape=-1;
+const shotRayShapes=[
+ 'polygon(50% 0,57% 31%,88% 2%,70% 39%,100% 23%,76% 51%,98% 88%,62% 66%,69% 100%,49% 73%,21% 100%,37% 64%,0 80%,28% 49%,0 18%,39% 37%,16% 0,47% 33%)',
+ 'polygon(48% 0,63% 36%,76% 0,72% 42%,100% 34%,70% 54%,94% 100%,57% 68%,51% 100%,43% 69%,8% 94%,31% 54%,0 42%,35% 42%,22% 4%,46% 34%)',
+ 'polygon(50% 0,54% 39%,96% 8%,69% 46%,100% 56%,68% 59%,86% 100%,53% 70%,34% 100%,39% 66%,0 91%,31% 53%,3% 24%,40% 40%,28% 0,49% 32%)',
+ 'polygon(52% 0,66% 29%,91% 0,72% 43%,100% 18%,74% 55%,100% 91%,61% 65%,76% 100%,48% 72%,16% 100%,35% 61%,0 70%,29% 47%,0 12%,42% 35%,31% 0,49% 31%)',
+ 'polygon(50% 0,59% 38%,100% 0,70% 47%,96% 40%,72% 57%,100% 100%,57% 68%,46% 100%,42% 68%,0 100%,29% 54%,0 35%,37% 42%,18% 0,48% 33%)'
+];
 function showShotFlash(){
  const flash=$('shotFlash');if(!flash)return;
+ let nextShape=Math.floor(Math.random()*shotRayShapes.length);
+ if(shotRayShapes.length>1&&nextShape===lastShotRayShape)nextShape=(nextShape+1+Math.floor(Math.random()*(shotRayShapes.length-1)))%shotRayShapes.length;
+ lastShotRayShape=nextShape;
+ flash.style.setProperty('--shot-ray-shape',shotRayShapes[nextShape]);
+ flash.style.setProperty('--shot-ray-rotation',(Math.round(Math.random()*36)-18)+'deg');
  if(flashAnimation)flashAnimation.cancel();
  if(flash.animate)flashAnimation=flash.animate(
   [{opacity:0,transform:'translate(-50%,-50%) scale(.25)'},{opacity:1,transform:'translate(-50%,-50%) scale(1.12)',offset:.22},{opacity:0,transform:'translate(-50%,-50%) scale(.68)'}],
