@@ -1774,3 +1774,18 @@ body.training-active .spent-casing{
  background-image:url('./warzone-bg.webp');
  background-color:#081018;
 }
+
+
+/* BUILD 0.6.114 — deslocamento lento e discreto do palco de fundo. */
+.menu-background-stage{
+ animation:menuBackgroundStageSmoothV06114 24s ease-in-out infinite alternate!important;
+}
+.menu-background-stage .menu-background-motion,
+.menu-background-stage .menu-background-motion-next{
+ transition:opacity 2500ms ease-in-out!important;
+}
+@keyframes menuBackgroundStageSmoothV06114{
+ 0%{transform:translate3d(-1.1%,.45%,0) scale(1.08)}
+ 50%{transform:translate3d(.75%,-.4%,0) scale(1.10)}
+ 100%{transform:translate3d(-.65%,-.75%,0) scale(1.12)}
+}
