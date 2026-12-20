@@ -1858,4 +1858,7 @@ body:not(.bomb-mode-active) #training .training-weapon{left:auto!important;right
 
 
 /* BUILD 0.6.130 — arma da Sala de Teste ancorada novamente no canto inferior direito */
-@media(orientation:landscape){body:not(.bomb-mode-active) #training .training-weapon{right:-10vw!important;bottom:-4vh!important}}
+@media(orientation:landscape){body:not(.bomb-mode-active) #training .training-weapon{right:2vw!important;bottom:-4vh!important}}
+
+/* BUILD 0.6.131 — desloca a arma mais para a esquerda na Sala de Teste */
+@media(orientation:landscape){body:not(.bomb-mode-active) #training .training-weapon{right:2vw!important}}
