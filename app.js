@@ -678,7 +678,7 @@ window.addEventListener('pagehide',()=>{
 });
 
 
-/* BUILD 0.6.116 — cinco imagens de guerra verificadas e alternância sequencial. */
+/* BUILD 0.6.117 — sequência fixa: percorre as cinco imagens sem voltar à primeira antes da hora. */
 (()=>{
  const first=document.querySelector('.menu-background-motion');
  const second=document.querySelector('.menu-background-motion-next');
@@ -690,31 +690,18 @@ window.addEventListener('pagehide',()=>{
   'https://upload.wikimedia.org/wikipedia/commons/d/db/The_British_Army_in_the_Normandy_Campaign_1944_B5375.jpg',
   'https://upload.wikimedia.org/wikipedia/commons/0/01/The_British_Army_in_the_Normandy_Campaign_1944_B7521.jpg'
  ];
- let front=first,back=second,index=0,transitioning=false;
- const loaded=new Array(images.length).fill(false);
+ let front=first,back=second,index=0,transitioning=false,loading=false;
  first.style.backgroundImage='url("'+images[0]+'")';
  first.style.opacity='1';second.style.opacity='0';
- images.forEach((src,i)=>{
+ function advance(){
+  if(transitioning||loading)return;
+  const nextIndex=(index+1)%images.length;
+  loading=true;
   const probe=new Image();probe.decoding='async';
-  probe.onload=()=>{loaded[i]=probe.naturalWidth>0;};
-  probe.onerror=()=>{loaded[i]=false;};
-  probe.src=src;
- });
- function findNext(){
-  for(let step=1;step<=images.length;step++){
-   const candidate=(index+step)%images.length;
-   if(loaded[candidate])return candidate;
-  }
-  return -1;
- }
- window.setInterval(()=>{
-  if(transitioning)return;
-  const nextIndex=findNext();
-  if(nextIndex<0)return;
-  const verify=new Image();verify.decoding='async';
-  verify.onload=()=>{
-   if(!verify.naturalWidth||transitioning)return;
-   loaded[nextIndex]=true;transitioning=true;
+  probe.onload=()=>{
+   loading=false;
+   if(!probe.naturalWidth||transitioning)return;
+   transitioning=true;
    back.style.backgroundImage='url("'+images[nextIndex]+'")';
    back.style.opacity='1';front.style.opacity='0';
    const previous=front;front=back;back=previous;index=nextIndex;
@@ -723,7 +710,8 @@ window.addEventListener('pagehide',()=>{
     transitioning=false;
    },2500);
   };
-  verify.onerror=()=>{loaded[nextIndex]=false;};
-  verify.src=images[nextIndex];
- },18000);
+  probe.onerror=()=>{loading=false;};
+  probe.src=images[nextIndex];
+ }
+ window.setInterval(advance,18000);
 })();
