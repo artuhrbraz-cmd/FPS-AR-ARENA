@@ -1905,3 +1905,6 @@ body.training-active #training .casing-layer{position:absolute!important;inset:0
 body.training-active #training .spent-casing{left:var(--sx)!important;top:var(--sy)!important;width:9px!important;height:21px!important;z-index:102!important;animation-name:casingArcExitV070!important;animation-duration:var(--flight)!important;animation-timing-function:linear!important;animation-fill-mode:forwards!important}
 @media(orientation:portrait){body.training-active #training #trainingWeapon{height:52vh!important;max-width:78vw!important;bottom:0!important}}
 @media(max-height:440px) and (orientation:landscape){body.training-active #training #trainingWeapon{height:86vh!important;max-width:60vw!important;bottom:-4vh!important}}
+
+/* BUILD 0.6.146 — clarão ligeiramente mais baixo somente no Modo Bomba */
+body.bomb-mode-active.training-active #training .shot-flash{bottom:30vh!important}
