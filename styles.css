@@ -1834,3 +1834,8 @@ body.training-active .spent-casing{
 .disarm-control{z-index:80;left:clamp(105px,24vw,300px);right:auto;bottom:clamp(28px,8vh,76px);transform:none;min-width:176px}
 .disarm-control[hidden]{display:none!important}
 .training-weapon{z-index:2}
+
+
+/* BUILD 0.6.126 — câmera apenas visual; toque pertence aos controles */
+#trainingCamera{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;pointer-events:none;touch-action:none}
+#training .disarm-control{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:none;overscroll-behavior:contain}
