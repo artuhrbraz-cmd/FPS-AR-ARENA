@@ -1862,3 +1862,7 @@ body:not(.bomb-mode-active) #training .training-weapon{left:auto!important;right
 
 /* BUILD 0.6.131 — desloca a arma mais para a esquerda na Sala de Teste */
 @media(orientation:landscape){body:not(.bomb-mode-active) #training .training-weapon{right:2vw!important}}
+
+
+/* BUILD 0.6.132 — centraliza horizontalmente a arma somente na Sala de Teste */
+body:not(.bomb-mode-active) #training .training-weapon{left:50%!important;right:auto!important;transform:translateX(-50%)!important;}
