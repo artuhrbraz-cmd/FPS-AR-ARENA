@@ -1824,3 +1824,7 @@ body.training-active .spent-casing{
 .disarm-control{z-index:60;left:50%;bottom:max(24px,env(safe-area-inset-bottom));min-width:190px;min-height:58px;justify-content:center;border:2px solid #8ff2ff;background:#052331f5;box-shadow:0 0 24px #36dfff88;touch-action:none;user-select:none}
 .disarm-control[hidden]{display:none!important}
 .disarm-control b{font-size:15px;letter-spacing:1.4px}
+
+/* BUILD 0.6.124 — botão de desarme permanece visível, bloqueado até detectar a bomba */
+.disarm-control:disabled{opacity:.48;filter:grayscale(.65);box-shadow:none;cursor:not-allowed}
+.disarm-control:not(:disabled){opacity:1;filter:none}
