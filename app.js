@@ -678,54 +678,52 @@ window.addEventListener('pagehide',()=>{
 });
 
 
-/* BUILD 0.6.115 — sete imagens de guerra, com alternância suave e sem telas vazias. */
+/* BUILD 0.6.116 — cinco imagens de guerra verificadas e alternância sequencial. */
 (()=>{
  const first=document.querySelector('.menu-background-motion');
  const second=document.querySelector('.menu-background-motion-next');
  if(!first||!second)return;
  const images=[
-  'https://upload.wikimedia.org/wikipedia/commons/c/cd/Battlefield_View_1.jpeg',
-  'https://upload.wikimedia.org/wikipedia/commons/5/5b/Meuse-Argonne_Offensive2.jpg',
-  'https://upload.wikimedia.org/wikipedia/commons/2/2d/T-72%2C_Operation_Desert_Storm.jpg',
-  'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/IrakDesertStorm1991.jpg/1280px-IrakDesertStorm1991.jpg',
-  'https://upload.wikimedia.org/wikipedia/commons/d/d5/Wounded_and_abandoned_Iraqi_tank%2C_1991.jpg',
-  'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/1st_Tank_Bn._blasts_through_Exercise_Desert_Scimitar_2014_140515-M-PC317-376.jpg/3840px-1st_Tank_Bn._blasts_through_Exercise_Desert_Scimitar_2014_140515-M-PC317-376.jpg',
-  'https://upload.wikimedia.org/wikipedia/commons/d/de/Tanks_and_Infantrymen_on_the_way.jpg'
+  'https://upload.wikimedia.org/wikipedia/commons/1/1c/Battle_of_Guben%2C_1945.jpg',
+  'https://upload.wikimedia.org/wikipedia/commons/0/0c/Task_Force_Hogan_Sherman_tanks_Ardennes%2C_Belgium.jpg',
+  'https://upload.wikimedia.org/wikipedia/commons/a/a1/Ww2_120.jpg',
+  'https://upload.wikimedia.org/wikipedia/commons/d/db/The_British_Army_in_the_Normandy_Campaign_1944_B5375.jpg',
+  'https://upload.wikimedia.org/wikipedia/commons/0/01/The_British_Army_in_the_Normandy_Campaign_1944_B7521.jpg'
  ];
  let front=first,back=second,index=0,transitioning=false;
- const ready=images.map(()=>false);
+ const loaded=new Array(images.length).fill(false);
  first.style.backgroundImage='url("'+images[0]+'")';
  first.style.opacity='1';second.style.opacity='0';
- const probes=images.map((src,i)=>{
+ images.forEach((src,i)=>{
   const probe=new Image();probe.decoding='async';
-  probe.onload=()=>{ready[i]=probe.naturalWidth>0;};
-  probe.onerror=()=>{ready[i]=false;};
-  probe.src=src;return probe;
+  probe.onload=()=>{loaded[i]=probe.naturalWidth>0;};
+  probe.onerror=()=>{loaded[i]=false;};
+  probe.src=src;
  });
- function nextReadyIndex(){
-  for(let step=1;step<images.length;step++){
+ function findNext(){
+  for(let step=1;step<=images.length;step++){
    const candidate=(index+step)%images.length;
-   if(ready[candidate])return candidate;
+   if(loaded[candidate])return candidate;
   }
   return -1;
  }
  window.setInterval(()=>{
   if(transitioning)return;
-  const nextIndex=nextReadyIndex();
+  const nextIndex=findNext();
   if(nextIndex<0)return;
-  const nextSrc=images[nextIndex],check=new Image();check.decoding='async';
-  check.onload=()=>{
-   if(!check.naturalWidth||transitioning)return;
-   ready[nextIndex]=true;transitioning=true;
-   back.style.backgroundImage='url("'+nextSrc+'")';
+  const verify=new Image();verify.decoding='async';
+  verify.onload=()=>{
+   if(!verify.naturalWidth||transitioning)return;
+   loaded[nextIndex]=true;transitioning=true;
+   back.style.backgroundImage='url("'+images[nextIndex]+'")';
    back.style.opacity='1';front.style.opacity='0';
-   const oldFront=front;front=back;back=oldFront;index=nextIndex;
+   const previous=front;front=back;back=previous;index=nextIndex;
    window.setTimeout(()=>{
-    back.style.backgroundImage='url("'+images[nextIndex]+'")';
+    back.style.backgroundImage='url("'+images[index]+'")';
     transitioning=false;
    },2500);
   };
-  check.onerror=()=>{ready[nextIndex]=false;};
-  check.src=nextSrc;
+  verify.onerror=()=>{loaded[nextIndex]=false;};
+  verify.src=images[nextIndex];
  },18000);
 })();
