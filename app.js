@@ -297,7 +297,7 @@ if(!isInstalledApp())installNoticeTimer=setTimeout(showInstallNotice,4200);
 
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{}));
 
-/* BUILD 0.6.127 — jogabilidade revisada, detecção tolerante e progresso estável */
+/* BUILD 0.6.128 — jogabilidade revisada, detecção tolerante e progresso estável */
 let bombMode=false,bombColors={disarm:{id:'red',name:'VERMELHO',hex:'#ef3434',test:(r,g,b)=>r>125&&r>g*1.42&&r>b*1.35},destroy:{id:'yellow',name:'AMARELO',hex:'#ffd43b',test:(r,g,b)=>r>145&&g>125&&b<105&&Math.abs(r-g)<100}},bombScanTimer=null,bombScanBusy=false,bombDetections={disarm:null,destroy:null},bombHoldTimer=null,bombHoldActive=false,bombTargets={disarm:{done:0,progress:0,completed:[],current:null},destroy:{done:0,hp:100,completed:[],current:null}},bombTimeLeft=180,bombClock=null,bombCanvasContext=null;
 const BOMB_REQUIRED=3;
 function randomBombColors(){
