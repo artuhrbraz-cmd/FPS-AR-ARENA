@@ -1817,3 +1817,10 @@ body.training-active .spent-casing{
 @media(max-width:760px){
  #home.active .operator-ai-panel{right:10px!important;bottom:10px!important;width:min(300px,calc(100% - 20px))!important;max-height:38vh;padding:11px!important}
 }
+
+/* BUILD 0.6.124 — HUD e botão de desarme legíveis em telas móveis */
+.bomb-mission-hud{z-index:30;top:clamp(62px,10vh,88px);min-width:min(340px,90vw);padding:10px 12px;background:#06131df2;border:1px solid #63eaffaa;box-shadow:0 5px 20px #0008}
+.bomb-mission-hud #bombTimer{font:900 clamp(21px,4vw,30px) 'Barlow Condensed';letter-spacing:2px;color:#fff;text-shadow:0 0 12px #58dfff;font-variant-numeric:tabular-nums}
+.disarm-control{z-index:60;left:50%;bottom:max(24px,env(safe-area-inset-bottom));min-width:190px;min-height:58px;justify-content:center;border:2px solid #8ff2ff;background:#052331f5;box-shadow:0 0 24px #36dfff88;touch-action:none;user-select:none}
+.disarm-control[hidden]{display:none!important}
+.disarm-control b{font-size:15px;letter-spacing:1.4px}
