@@ -297,7 +297,7 @@ if(!isInstalledApp())installNoticeTimer=setTimeout(showInstallNotice,4200);
 
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{}));
 
-/* BUILD 0.6.125 — múltiplos alvos, bloqueio de alvos concluídos e botão contextual */
+/* BUILD 0.6.126 — bloqueio do menu nativo de vídeo no toque longo */
 let bombMode=false,bombColors={disarm:{id:'red',name:'VERMELHO',hex:'#ef3434',test:(r,g,b)=>r>125&&r>g*1.42&&r>b*1.35},destroy:{id:'yellow',name:'AMARELO',hex:'#ffd43b',test:(r,g,b)=>r>145&&g>125&&b<105&&Math.abs(r-g)<100}},bombScanTimer=null,bombScanBusy=false,bombDetections={disarm:null,destroy:null},bombHoldTimer=null,bombHoldActive=false,bombTargets={disarm:{done:0,progress:0,completed:[],current:null},destroy:{done:0,hp:100,completed:[],current:null}},bombTimeLeft=180,bombClock=null,bombCanvasContext=null;
 const BOMB_REQUIRED=3;
 function randomBombColors(){
@@ -446,7 +446,14 @@ function startBombDisarmHold(e){
  },100);
 }
 function stopBombDisarmHold(){bombHoldActive=false;clearInterval(bombHoldTimer);$('disarmBtn')?.classList.remove('holding');}
-$('disarmBtn').addEventListener('pointerdown',startBombDisarmHold);['pointerup','pointercancel','lostpointercapture'].forEach(t=>$('disarmBtn').addEventListener(t,stopBombDisarmHold));window.addEventListener('pointerup',stopBombDisarmHold);
+// Evita o menu nativo de contexto do vídeo durante o toque longo no controle.
+$('trainingCamera')?.addEventListener('contextmenu',e=>e.preventDefault());
+$('disarmBtn')?.addEventListener('contextmenu',e=>e.preventDefault());
+$('disarmBtn')?.addEventListener('pointerdown',e=>{
+ e.preventDefault();
+ try{$('disarmBtn').setPointerCapture(e.pointerId);}catch(_){}
+ startBombDisarmHold(e);
+});['pointerup','pointercancel','lostpointercapture'].forEach(t=>$('disarmBtn').addEventListener(t,stopBombDisarmHold));window.addEventListener('pointerup',stopBombDisarmHold);
 $('bombRetry').onclick=()=>{bombMode=false;$('bombResult').hidden=true;openBombBriefing();};
 $('bombExit').onclick=()=>{bombMode=false;$('bombResult').hidden=true;stopTraining();};
 /* Alvo holográfico de treino: exclusivamente virtual; nunca identifica pessoas reais. */
