@@ -1882,3 +1882,9 @@ body.training-active:not(.bomb-mode-active) .shot-flash{left:48.5%!important;bot
 
 /* BUILD 0.6.141 — raios maiores que a bola de fogo, com silhuetas variáveis por disparo */
 body.training-active .shot-flash:after{transition:none!important;}
+
+
+/* BUILD 0.6.143 — arma padronizada em todos os modos usando a Sala de Teste como referência */
+#training #trainingWeapon{position:absolute!important;left:50%!important;right:auto!important;bottom:-4vh!important;height:min(82vh,740px)!important;width:auto!important;max-width:62vw!important;max-height:none!important;object-fit:contain!important;object-position:center bottom!important;transform:translateX(-50%)!important;transform-origin:70% 92%!important;z-index:100!important;pointer-events:none!important}
+@media(orientation:portrait){#training #trainingWeapon{height:52vh!important;max-width:78vw!important;bottom:0!important}}
+@media(max-height:440px) and (orientation:landscape){#training #trainingWeapon{height:86vh!important;max-width:60vw!important;bottom:-4vh!important}}
