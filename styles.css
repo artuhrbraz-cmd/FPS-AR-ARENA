@@ -1638,3 +1638,21 @@ body.training-active .spent-casing{z-index:11!important}
 @media(prefers-reduced-motion:reduce){
  .backdrop{animation:menuBackgroundDriftV06104 34s ease-in-out infinite alternate!important}
 }
+
+
+/* BUILD 0.6.105 — deslocamento real por background-position.
+   Não usa transform, pois uma regra histórica aplica transform:none!important. */
+.backdrop{
+ background-size:116% 116%!important;
+ background-position:42% 48%!important;
+ animation:menuBackgroundPositionV06105 18s ease-in-out infinite alternate!important;
+ will-change:background-position;
+}
+@keyframes menuBackgroundPositionV06105{
+ 0%{background-position:42% 48%}
+ 50%{background-position:58% 54%}
+ 100%{background-position:46% 44%}
+}
+@media(prefers-reduced-motion:reduce){
+ .backdrop{animation:menuBackgroundPositionV06105 18s ease-in-out infinite alternate!important}
+}
