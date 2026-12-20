@@ -791,7 +791,7 @@ body.training-active .shot-flash{
  filter:drop-shadow(0 0 11px #fff4b8) drop-shadow(0 0 27px #ff7417)!important;
 }
 body.training-active .shot-flash:before{inset:4%!important;background:radial-gradient(ellipse at 50% 50%,#fff 0 7%,#fff2ae 15%,#ffc04d 24%,#ff731dcc 43%,transparent 72%)!important;transform:scaleX(1.28) rotate(-10deg)!important;filter:blur(1.5px)!important}
-body.training-active .shot-flash:after{inset:-20% -20%!important;border-radius:0!important;background:conic-gradient(from 7deg at 50% 50%,transparent 0deg 8deg,#ffb52c 9deg 11deg,transparent 13deg 35deg,#fff0a4 36deg 38deg,transparent 40deg 79deg,#ff8a1c 80deg 83deg,transparent 85deg 123deg,#ffe9a0 124deg 127deg,transparent 129deg 169deg,#ff9b22 170deg 173deg,transparent 175deg 215deg,#fff0a4 216deg 219deg,transparent 221deg 259deg,#ff8a1c 260deg 263deg,transparent 265deg 305deg,#ffe9a0 306deg 309deg,transparent 311deg 359deg)!important;clip-path:polygon(50% 0,56% 34%,78% 5%,68% 39%,100% 28%,73% 51%,98% 75%,63% 65%,70% 100%,49% 70%,28% 100%,37% 65%,0 76%,27% 50%,0 27%,37% 38%,23% 4%,47% 33%)!important;filter:blur(1px) drop-shadow(0 0 7px #ffad35)!important;transform:scale(1.18) rotate(8deg)!important}
+body.training-active .shot-flash:after{inset:-42% -42%!important;border-radius:0!important;background:conic-gradient(from 7deg at 50% 50%,transparent 0deg 7deg,#ffb52c 8deg 12deg,transparent 14deg 31deg,#fff0a4 32deg 36deg,transparent 38deg 67deg,#ff8a1c 68deg 73deg,transparent 75deg 105deg,#ffe9a0 106deg 110deg,transparent 112deg 143deg,#ff9b22 144deg 149deg,transparent 151deg 183deg,#fff0a4 184deg 188deg,transparent 190deg 221deg,#ff8a1c 222deg 227deg,transparent 229deg 261deg,#ffe9a0 262deg 267deg,transparent 269deg 301deg,#ff9b22 302deg 307deg,transparent 309deg 359deg)!important;clip-path:var(--shot-ray-shape,polygon(50% 0,58% 34%,84% 4%,70% 40%,100% 24%,75% 52%,98% 82%,63% 66%,72% 100%,49% 72%,24% 100%,37% 65%,0 78%,27% 50%,0 22%,38% 38%,18% 2%,47% 34%))!important;filter:blur(1px) drop-shadow(0 0 10px #ffad35)!important;transform:scale(1.5) rotate(var(--shot-ray-rotation,8deg))!important}
 body.training-active .shot-flash.active{animation:shotFlashMuzzleV071 .17s ease-out!important}
 @keyframes shotFlashMuzzleV070{0%{opacity:0;transform:translate(-50%,50%) scale(.12)}12%{opacity:1;transform:translate(-50%,50%) scale(1.08)}35%{opacity:1;transform:translate(-50%,50%) scale(1.26)}100%{opacity:0;transform:translate(-50%,50%) scale(.58)}}
 body.training-active .spent-casing{width:9px!important;height:21px!important;animation-name:casingArcExitV070!important;animation-duration:var(--flight)!important;animation-timing-function:linear!important;animation-fill-mode:forwards!important;will-change:transform!important}
@@ -1878,3 +1878,7 @@ body.training-active:not(.bomb-mode-active) .shot-flash{left:51%!important;botto
 
 /* BUILD 0.6.140 — aumenta mais o clarão mantendo sua posição na Sala de Teste */
 body.training-active:not(.bomb-mode-active) .shot-flash{left:48.5%!important;bottom:32vh!important;width:216px!important;height:216px!important;}
+
+
+/* BUILD 0.6.141 — raios maiores que a bola de fogo, com silhuetas variáveis por disparo */
+body.training-active .shot-flash:after{transition:none!important;}
