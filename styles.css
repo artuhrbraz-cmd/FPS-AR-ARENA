@@ -1874,3 +1874,7 @@ body.training-active:not(.bomb-mode-active) .shot-flash{left:49.5%!important;bot
 
 /* BUILD 0.6.134 — pequeno ajuste do clarão: mais à direita e mais abaixo na Sala de Teste */
 body.training-active:not(.bomb-mode-active) .shot-flash{left:51%!important;bottom:33vh!important;}
+
+
+/* BUILD 0.6.135 — microajuste do clarão: um pouco à esquerda e abaixo na Sala de Teste */
+body.training-active:not(.bomb-mode-active) .shot-flash{left:50.5%!important;bottom:32vh!important;}
