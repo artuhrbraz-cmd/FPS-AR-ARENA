@@ -732,45 +732,45 @@ startMenuMusic();
  window.addEventListener('keydown',unlock,true);
 })();
 
-/* BUILD 0.6.119 — OPERADOR IA: reconhecimento de fala somente no menu inicial. */
+/* BUILD 0.6.121 — SARGENTO IA: voz e reconhecimento apenas no lobby. */
 (()=> {
- const panel=$('operatorAiPanel'),toggle=$('operatorAiToggle'),mute=$('operatorAiMute'),message=$('operatorAiMessage'),state=$('operatorAiState');
+ const panel=$('operatorAiPanel'),toggle=$('sergeantAiToggle'),mute=$('sergeantAiMute'),message=$('sergeantAiMessage'),state=$('sergeantAiState');
  if(!panel||!toggle||!message||!state)return;
  const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
  let recognition=null,listening=false,muted=false,busy=false,manualStop=false,lastRequest=0;
- const endpoint=FPSAR_SUPA_URL+'/functions/v1/operator-ai';
+ const endpoint=FPSAR_SUPA_URL+'/functions/v1/sergeant-ai';
  function onHome(){return $('home')?.classList.contains('active')===true;}
  function setState(value){state.textContent=value;}
  function speak(text){
   if(muted||!('speechSynthesis'in window))return;
   window.speechSynthesis.cancel();
   const utterance=new SpeechSynthesisUtterance(text);
-  utterance.lang='pt-BR';utterance.rate=1.04;utterance.pitch=1.12;utterance.volume=1;
+  utterance.lang='pt-BR';utterance.rate=.94;utterance.pitch=.82;utterance.volume=1;
   const voices=window.speechSynthesis.getVoices();
-  const female=voices.find(v=>/pt-BR/i.test(v.lang)&&/female|feminina|luciana|google.*portugu[eê]s/i.test(v.name))
-    ||voices.find(v=>/pt-BR/i.test(v.lang));
-  if(female)utterance.voice=female;
+  const pt=voices.filter(v=>/pt-BR/i.test(v.lang));
+  const male=pt.find(v=>/male|mascul|ricardo|daniel|felipe|google.*brasil/i.test(v.name))
+    ||pt.find(v=>!/female|feminina|luciana|francisca/i.test(v.name));
+  if(male)utterance.voice=male;
   window.speechSynthesis.speak(utterance);
  }
- async function askOperator(text){
-  const now=Date.now();if(busy||now-lastRequest<1200)return;busy=true;lastRequest=now;setState('PENSANDO…');
+ async function askSergeant(text){
+  const now=Date.now();if(busy||now-lastRequest<1200)return;busy=true;lastRequest=now;setState('NO RÁDIO…');
   try{
-   const name=(localStorage.getItem('fpsar_player_name')||$('playerName')?.value||'operador').trim().slice(0,24);
-   const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json','apikey':FPSAR_SUPA_KEY},body:JSON.stringify({message:text,playerName:name})});
+   const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json','apikey':FPSAR_SUPA_KEY},body:JSON.stringify({message:text})});
    const data=await response.json();
    if(!response.ok||!data.reply)throw new Error(data.error||'Sem resposta');
    message.textContent=data.reply;setState(listening?'ESCUTANDO':'PRONTO');speak(data.reply);
-  }catch(error){message.textContent='Até minha conexão está melhor que sua mira. Tente de novo.';setState('SEM SINAL');}
+  }catch(error){message.textContent='CÂMBIO… conexão com o comando central falhou. Tente novamente, recruta.';setState('SEM SINAL');}
   finally{busy=false;}
  }
  function stopListening(){
   manualStop=true;listening=false;
   if(recognition){try{recognition.stop()}catch(e){}}
-  toggle.textContent='ATIVAR MICROFONE';setState('EM ESPERA');
+  toggle.textContent='ATIVAR COMUNICAÇÃO';setState('EM ESPERA');
  }
  function startListening(){
-  if(!onHome()){message.textContent='Eu só trabalho no menu, recruta.';return;}
-  if(!Recognition){message.textContent='Seu navegador não oferece reconhecimento de voz compatível. Tente abrir pelo Chrome.';setState('INDISPONÍVEL');return;}
+  if(!onHome()){message.textContent='Eu só trabalho no lobby, recruta.';return;}
+  if(!Recognition){message.textContent='Reconhecimento de voz indisponível neste navegador. Abra o jogo pelo Chrome.';setState('INDISPONÍVEL');return;}
   manualStop=false;
   if(!recognition){
    recognition=new Recognition();recognition.lang='pt-BR';recognition.continuous=true;recognition.interimResults=false;recognition.maxAlternatives=1;
@@ -778,7 +778,7 @@ startMenuMusic();
     for(let i=event.resultIndex;i<event.results.length;i++){
      if(event.results[i].isFinal){
       const heard=event.results[i][0]?.transcript?.trim();
-      if(heard){message.textContent='Você: “'+heard+'”';askOperator(heard);}
+      if(heard){message.textContent='RECRUTA: “'+heard+'”';askSergeant(heard);}
      }
     }
    };
@@ -787,11 +787,11 @@ startMenuMusic();
    };
    recognition.onend=()=>{
     if(listening&&!manualStop&&onHome()){try{recognition.start()}catch(e){}}
-    else if(!listening){toggle.textContent='ATIVAR MICROFONE';}
+    else if(!listening){toggle.textContent='ATIVAR COMUNICAÇÃO';}
    };
   }
-  listening=true;toggle.textContent='DESATIVAR MICROFONE';setState('ESCUTANDO');
-  try{recognition.start();}catch(error){listening=false;toggle.textContent='ATIVAR MICROFONE';setState('TENTE NOVAMENTE');}
+  listening=true;toggle.textContent='DESATIVAR COMUNICAÇÃO';setState('ESCUTANDO');
+  try{recognition.start();}catch(error){listening=false;toggle.textContent='ATIVAR COMUNICAÇÃO';setState('TENTE NOVAMENTE');}
  }
  toggle.addEventListener('click',()=>{if(listening)stopListening();else startListening();});
  mute.addEventListener('click',()=>{muted=!muted;mute.textContent=muted?'ATIVAR VOZ':'SILENCIAR VOZ';if(muted&&'speechSynthesis'in window)window.speechSynthesis.cancel();});
