@@ -732,7 +732,7 @@ startMenuMusic();
  window.addEventListener('keydown',unlock,true);
 })();
 
-/* BUILD 0.6.121 — SARGENTO IA: voz e reconhecimento apenas no lobby. */
+/* BUILD 0.6.122 — SARGENTO IA: voz e reconhecimento apenas no lobby. */
 (()=> {
  const panel=$('operatorAiPanel'),toggle=$('sergeantAiToggle'),mute=$('sergeantAiMute'),message=$('sergeantAiMessage'),state=$('sergeantAiState');
  if(!panel||!toggle||!message||!state)return;
