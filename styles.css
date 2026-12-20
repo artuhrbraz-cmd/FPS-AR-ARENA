@@ -1895,3 +1895,13 @@ body.bomb-mode-active #training #trainingWeapon,
 body.training-active #training #trainingWeapon{position:absolute!important;left:50%!important;right:auto!important;bottom:-4vh!important;height:min(82vh,740px)!important;width:auto!important;max-width:62vw!important;max-height:none!important;object-fit:contain!important;object-position:center bottom!important;transform:translateX(-50%)!important;transform-origin:70% 92%!important;z-index:100!important;pointer-events:none!important}
 @media(orientation:portrait){body.bomb-mode-active #training #trainingWeapon,body.training-active #training #trainingWeapon{height:52vh!important;max-width:78vw!important;bottom:0!important}}
 @media(max-height:440px) and (orientation:landscape){body.bomb-mode-active #training #trainingWeapon,body.training-active #training #trainingWeapon{height:86vh!important;max-width:60vw!important;bottom:-4vh!important}}
+
+
+/* BUILD 0.6.145 — conjunto visual da arma idêntico na Sala de Teste e no Modo Bomba */
+body.training-active #training #trainingWeapon{left:50%!important;right:auto!important;bottom:-4vh!important;height:min(82vh,740px)!important;width:auto!important;max-width:62vw!important;max-height:none!important;object-fit:contain!important;object-position:center bottom!important;transform:translateX(-50%)!important;transform-origin:70% 92%!important;z-index:100!important;pointer-events:none!important}
+body.training-active #training .shot-flash{left:48.5%!important;top:auto!important;right:auto!important;bottom:32vh!important;width:216px!important;height:216px!important;transform:translate(-50%,50%) scale(.12)!important;z-index:101!important}
+body.training-active #training .shot-flash.active{animation:shotFlashMuzzleV071 .17s ease-out!important}
+body.training-active #training .casing-layer{position:absolute!important;inset:0!important;z-index:102!important;overflow:hidden!important;pointer-events:none!important}
+body.training-active #training .spent-casing{left:var(--sx)!important;top:var(--sy)!important;width:9px!important;height:21px!important;z-index:102!important;animation-name:casingArcExitV070!important;animation-duration:var(--flight)!important;animation-timing-function:linear!important;animation-fill-mode:forwards!important}
+@media(orientation:portrait){body.training-active #training #trainingWeapon{height:52vh!important;max-width:78vw!important;bottom:0!important}}
+@media(max-height:440px) and (orientation:landscape){body.training-active #training #trainingWeapon{height:86vh!important;max-width:60vw!important;bottom:-4vh!important}}
