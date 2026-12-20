@@ -1658,26 +1658,27 @@ body.training-active .spent-casing{z-index:11!important}
 }
 
 
-/* BUILD 0.6.106 — camada própria para movimentar a imagem do menu.
-   Isola o movimento das regras antigas aplicadas ao elemento .backdrop. */
+/* BUILD 0.6.107 — animação direta da imagem original do fundo.
+   Sem :has(), sem múltiplas URLs sobrepostas e sem depender do .backdrop antigo. */
 .backdrop{background:transparent!important;animation:none!important}
 .menu-background-motion{
- position:fixed;inset:-7%;z-index:0;pointer-events:none;
- background-color:#081018;
- background-image:url('https://www.winorm.com/pictures/blog/large/strategies-to-dominate-in-war-themed-video-games_1.webp'),url('https://images.squarespace-cdn.com/content/v1/62fbfbed423b4f1bb8caed31/0cbfa318-9a3e-46e3-9d0f-70557c310eee/3.jpg'),url('./warzone-bg.webp');
- background-position:center center,center center,center center;
- background-size:cover,cover,cover;background-repeat:no-repeat;
- transform:translate3d(-1.3%,.5%,0) scale(1.08);
+ position:fixed!important;inset:-8%!important;z-index:0!important;pointer-events:none!important;
+ background-color:#081018!important;
+ background-image:url('https://warrock2.com.tr/assets/images/thumb3.jpg')!important;
+ background-position:center center!important;background-size:cover!important;background-repeat:no-repeat!important;
+ transform:translate3d(-2.2%,1.2%,0) scale(1.10)!important;
+ transform-origin:50% 50%!important;
  will-change:transform;
+ animation:menuBackgroundLayerV06107 10s ease-in-out infinite alternate!important;
 }
-body:has(#home.active) .menu-background-motion{
- animation:menuBackgroundLayerV06106 16s ease-in-out infinite alternate!important;
-}
-@keyframes menuBackgroundLayerV06106{
- 0%{transform:translate3d(-1.8%,.6%,0) scale(1.08)}
- 50%{transform:translate3d(1.2%,-.5%,0) scale(1.12)}
- 100%{transform:translate3d(-.7%,-1.1%,0) scale(1.09)}
+@keyframes menuBackgroundLayerV06107{
+ 0%{transform:translate3d(-2.2%,1.2%,0) scale(1.10)}
+ 50%{transform:translate3d(1.8%,-1.1%,0) scale(1.16)}
+ 100%{transform:translate3d(-1.4%,-1.8%,0) scale(1.12)}
 }
 @media(orientation:portrait){
- .menu-background-motion{background-position:58% center,58% center,58% center}
+ .menu-background-motion{background-position:58% center!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .menu-background-motion{animation:menuBackgroundLayerV06107 10s ease-in-out infinite alternate!important}
 }
