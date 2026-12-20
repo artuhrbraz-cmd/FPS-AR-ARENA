@@ -199,7 +199,7 @@ function setTacticalVision(enabled){const screen=$('training');if(!screen)return
 
 let autoFireTimer=null,weaponRecoilAnimation=null,shotCadenceTimer=null,shotsFired=0;
 
-function ejectCasing(){const layer=$('casingLayer');if(!layer)return;while(layer.childElementCount>=5)layer.firstElementChild.remove();const shell=document.createElement('span');shell.className='spent-casing';const h=window.innerHeight;const dx=330+Math.random()*190;const fall=h*(.88+Math.random()*.24);const arc=-(95+Math.random()*55);const spin=(760+Math.random()*900)*(Math.random()<.5?-1:1);const variation=Math.random();const startX=49+Math.random()*4;const startY=65+Math.random()*6;shell.style.setProperty('--sx',startX+'%');shell.style.setProperty('--sy',startY+'%');shell.style.setProperty('--dx',dx.toFixed(1)+'px');shell.style.setProperty('--dx10',(dx*.12).toFixed(1)+'px');shell.style.setProperty('--dx35',(dx*.36).toFixed(1)+'px');shell.style.setProperty('--dx68',(dx*.72).toFixed(1)+'px');shell.style.setProperty('--dy',fall.toFixed(1)+'px');shell.style.setProperty('--dy10',(-22-variation*13).toFixed(1)+'px');shell.style.setProperty('--dy35',arc.toFixed(1)+'px');shell.style.setProperty('--dy68',(fall*.46).toFixed(1)+'px');shell.style.setProperty('--arc',arc.toFixed(1)+'px');shell.style.setProperty('--depth',(20+Math.random()*50).toFixed(1)+'px');shell.style.setProperty('--tilt',((Math.random()*70-35).toFixed(1))+'deg');shell.style.setProperty('--spin',spin.toFixed(1)+'deg');shell.style.setProperty('--scale35',(1.08+variation*.1).toFixed(2));shell.style.setProperty('--scale68',(1.04+variation*.12).toFixed(2));shell.style.setProperty('--end-scale',(0.82+variation*.2).toFixed(2));shell.style.setProperty('--flight',(.78+Math.random()*.16)+'s');layer.appendChild(shell);shell.addEventListener('animationend',()=>shell.remove(),{once:true});}
+function ejectCasing(){const layer=$('casingLayer');if(!layer)return;while(layer.childElementCount>=5)layer.firstElementChild.remove();const shell=document.createElement('span');shell.className='spent-casing';const h=window.innerHeight;const dx=330+Math.random()*190;const fall=h*(.88+Math.random()*.24);const arc=-(95+Math.random()*55);const spin=(760+Math.random()*900)*(Math.random()<.5?-1:1);const variation=Math.random();const startX=49+Math.random()*4;const startY=69+Math.random()*6;shell.style.setProperty('--sx',startX+'%');shell.style.setProperty('--sy',startY+'%');shell.style.setProperty('--dx',dx.toFixed(1)+'px');shell.style.setProperty('--dx10',(dx*.12).toFixed(1)+'px');shell.style.setProperty('--dx35',(dx*.36).toFixed(1)+'px');shell.style.setProperty('--dx68',(dx*.72).toFixed(1)+'px');shell.style.setProperty('--dy',fall.toFixed(1)+'px');shell.style.setProperty('--dy10',(-22-variation*13).toFixed(1)+'px');shell.style.setProperty('--dy35',arc.toFixed(1)+'px');shell.style.setProperty('--dy68',(fall*.46).toFixed(1)+'px');shell.style.setProperty('--arc',arc.toFixed(1)+'px');shell.style.setProperty('--depth',(20+Math.random()*50).toFixed(1)+'px');shell.style.setProperty('--tilt',((Math.random()*70-35).toFixed(1))+'deg');shell.style.setProperty('--spin',spin.toFixed(1)+'deg');shell.style.setProperty('--scale35',(1.08+variation*.1).toFixed(2));shell.style.setProperty('--scale68',(1.04+variation*.12).toFixed(2));shell.style.setProperty('--end-scale',(0.82+variation*.2).toFixed(2));shell.style.setProperty('--flight',(.78+Math.random()*.16)+'s');layer.appendChild(shell);shell.addEventListener('animationend',()=>shell.remove(),{once:true});}
 function fireOnce(){
  if(reloading)return false;
  if(ammo<=0){stopAutoFire();$('ammoState').textContent='SEM MUNIÇÃO · RECARREGUE';toast('PENTE VAZIO · RECARREGUE');return false;}
@@ -678,18 +678,21 @@ window.addEventListener('pagehide',()=>{
 });
 
 
-/* BUILD 0.6.110 — slideshow do fundo do menu com crossfade e movimento contínuo. */
+/* BUILD 0.6.111 — slideshow independente do movimento da camada de fundo. */
 (()=>{
+ const stage=document.querySelector('.menu-background-stage');
  const first=document.querySelector('.menu-background-motion');
  const second=document.querySelector('.menu-background-motion-next');
- if(!first||!second)return;
+ if(!stage||!first||!second)return;
  const images=[
   'https://warrock2.com.tr/assets/images/thumb3.jpg',
   './warzone-bg.webp',
   'https://images.squarespace-cdn.com/content/v1/62fbfbed423b4f1bb8caed31/0cbfa318-9a3e-46e3-9d0f-70557c310eee/3.jpg'
  ];
  let activeIndex=0,front=first,back=second;
- images.forEach(src=>{const preload=new Image();preload.src=src;});
+ images.forEach(src=>{const preload=new Image();preload.decoding='async';preload.src=src;});
+ first.style.backgroundImage='url("'+images[0]+'")';
+ second.style.backgroundImage='url("'+images[1]+'")';
  window.setInterval(()=>{
   activeIndex=(activeIndex+1)%images.length;
   back.style.backgroundImage='url("'+images[activeIndex]+'")';
