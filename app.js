@@ -731,3 +731,72 @@ startMenuMusic();
  window.addEventListener('touchstart',unlock,true);
  window.addEventListener('keydown',unlock,true);
 })();
+
+/* BUILD 0.6.119 — OPERADOR IA: reconhecimento de fala somente no menu inicial. */
+(()=> {
+ const panel=$('operatorAiPanel'),toggle=$('operatorAiToggle'),mute=$('operatorAiMute'),message=$('operatorAiMessage'),state=$('operatorAiState');
+ if(!panel||!toggle||!message||!state)return;
+ const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+ let recognition=null,listening=false,muted=false,busy=false,manualStop=false,lastRequest=0;
+ const endpoint=FPSAR_SUPA_URL+'/functions/v1/operator-ai';
+ function onHome(){return $('home')?.classList.contains('active')===true;}
+ function setState(value){state.textContent=value;}
+ function speak(text){
+  if(muted||!('speechSynthesis'in window))return;
+  window.speechSynthesis.cancel();
+  const utterance=new SpeechSynthesisUtterance(text);
+  utterance.lang='pt-BR';utterance.rate=1.04;utterance.pitch=1.12;utterance.volume=1;
+  const voices=window.speechSynthesis.getVoices();
+  const female=voices.find(v=>/pt-BR/i.test(v.lang)&&/female|feminina|luciana|google.*portugu[eê]s/i.test(v.name))
+    ||voices.find(v=>/pt-BR/i.test(v.lang));
+  if(female)utterance.voice=female;
+  window.speechSynthesis.speak(utterance);
+ }
+ async function askOperator(text){
+  const now=Date.now();if(busy||now-lastRequest<1200)return;busy=true;lastRequest=now;setState('PENSANDO…');
+  try{
+   const name=(localStorage.getItem('fpsar_player_name')||$('playerName')?.value||'operador').trim().slice(0,24);
+   const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json','apikey':FPSAR_SUPA_KEY},body:JSON.stringify({message:text,playerName:name})});
+   const data=await response.json();
+   if(!response.ok||!data.reply)throw new Error(data.error||'Sem resposta');
+   message.textContent=data.reply;setState(listening?'ESCUTANDO':'PRONTO');speak(data.reply);
+  }catch(error){message.textContent='Até minha conexão está melhor que sua mira. Tente de novo.';setState('SEM SINAL');}
+  finally{busy=false;}
+ }
+ function stopListening(){
+  manualStop=true;listening=false;
+  if(recognition){try{recognition.stop()}catch(e){}}
+  toggle.textContent='ATIVAR MICROFONE';setState('EM ESPERA');
+ }
+ function startListening(){
+  if(!onHome()){message.textContent='Eu só trabalho no menu, recruta.';return;}
+  if(!Recognition){message.textContent='Seu navegador não oferece reconhecimento de voz compatível. Tente abrir pelo Chrome.';setState('INDISPONÍVEL');return;}
+  manualStop=false;
+  if(!recognition){
+   recognition=new Recognition();recognition.lang='pt-BR';recognition.continuous=true;recognition.interimResults=false;recognition.maxAlternatives=1;
+   recognition.onresult=event=>{
+    for(let i=event.resultIndex;i<event.results.length;i++){
+     if(event.results[i].isFinal){
+      const heard=event.results[i][0]?.transcript?.trim();
+      if(heard){message.textContent='Você: “'+heard+'”';askOperator(heard);}
+     }
+    }
+   };
+   recognition.onerror=event=>{
+    if(event.error==='not-allowed'||event.error==='service-not-allowed'){stopListening();message.textContent='Permissão de microfone negada. Libere o acesso nas configurações do navegador.';setState('MICROFONE BLOQUEADO');}
+   };
+   recognition.onend=()=>{
+    if(listening&&!manualStop&&onHome()){try{recognition.start()}catch(e){}}
+    else if(!listening){toggle.textContent='ATIVAR MICROFONE';}
+   };
+  }
+  listening=true;toggle.textContent='DESATIVAR MICROFONE';setState('ESCUTANDO');
+  try{recognition.start();}catch(error){listening=false;toggle.textContent='ATIVAR MICROFONE';setState('TENTE NOVAMENTE');}
+ }
+ toggle.addEventListener('click',()=>{if(listening)stopListening();else startListening();});
+ mute.addEventListener('click',()=>{muted=!muted;mute.textContent=muted?'ATIVAR VOZ':'SILENCIAR VOZ';if(muted&&'speechSynthesis'in window)window.speechSynthesis.cancel();});
+ const observer=new MutationObserver(()=>{if(!onHome()&&listening)stopListening();});
+ observer.observe(document.querySelector('main')||document.body,{subtree:true,attributes:true,attributeFilter:['class']});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&listening)stopListening();});
+ window.addEventListener('pagehide',stopListening);
+})();
