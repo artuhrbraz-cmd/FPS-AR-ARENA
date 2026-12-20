@@ -1915,6 +1915,6 @@ body.bomb-mode-active.training-active #training .shot-flash{width:250px!importan
 
 
 /* BUILD 0.6.148 — prioridade máxima da arma sobre o clarão no Modo Bomba */
-body.bomb-mode-active.training-active #training #trainingWeapon{position:relative!important;z-index:2147483000!important}
+body.bomb-mode-active.training-active #training #trainingWeapon{z-index:2147483000!important}
 body.bomb-mode-active.training-active #training #shotFlash{z-index:1!important}
 body.bomb-mode-active.training-active #training .shot-flash:before,body.bomb-mode-active.training-active #training .shot-flash:after{z-index:0!important}
