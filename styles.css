@@ -1828,3 +1828,9 @@ body.training-active .spent-casing{
 /* BUILD 0.6.124 — botão de desarme permanece visível, bloqueado até detectar a bomba */
 .disarm-control:disabled{opacity:.48;filter:grayscale(.65);box-shadow:none;cursor:not-allowed}
 .disarm-control:not(:disabled){opacity:1;filter:none}
+
+
+/* BUILD 0.6.125 — botão contextual fora da silhueta da arma */
+.disarm-control{z-index:80;left:clamp(105px,24vw,300px);right:auto;bottom:clamp(28px,8vh,76px);transform:none;min-width:176px}
+.disarm-control[hidden]{display:none!important}
+.training-weapon{z-index:2}
