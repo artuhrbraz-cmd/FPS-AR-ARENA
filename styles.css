@@ -1695,3 +1695,32 @@ body.training-active .casing-layer,
 body.training-active .spent-casing{
  z-index:8!important;
 }
+
+
+/* BUILD 0.6.109 — alternância suave de fundos e camadas explícitas do HUD. */
+.menu-background-motion,
+.menu-background-motion-next{
+ position:fixed!important;inset:-8%!important;z-index:0!important;pointer-events:none!important;
+ background-color:#081018!important;background-position:center center!important;
+ background-size:cover!important;background-repeat:no-repeat!important;
+ transform:translate3d(-2.2%,1.2%,0) scale(1.10)!important;
+ transform-origin:50% 50%!important;will-change:transform,opacity;
+ animation:menuBackgroundLayerV06107 10s ease-in-out infinite alternate!important;
+ transition:opacity 1800ms ease-in-out!important;
+}
+.menu-background-motion{background-image:url('https://warrock2.com.tr/assets/images/thumb3.jpg')!important;opacity:1!important}
+.menu-background-motion-next{background-image:url('./warzone-bg.webp')!important;opacity:0!important}
+@media(orientation:portrait){
+ .menu-background-motion,.menu-background-motion-next{background-position:58% center!important}
+}
+/* Ordem real dentro da tela de treino: avisos > arma > cápsulas. */
+#training #trainingToast{
+ position:absolute!important;z-index:1000!important;
+}
+#training #trainingWeapon{
+ position:absolute!important;z-index:100!important;
+}
+#training #casingLayer{
+ position:absolute!important;z-index:50!important;
+}
+#training #casingLayer .spent-casing{z-index:auto!important}
