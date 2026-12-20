@@ -206,7 +206,7 @@ function fireOnce(){
  ammo--;updateAmmo();
  const hitZone=targetActive?getVirtualHitZone():null;
  if(hitZone)window.registerTargetHit(hitZone.damage,hitZone.label);
- if(bombMode&&bombDetections.destroy&&!bombTargets.destroy.done)bombShotHit();
+ if(bombMode&&bombDetections.destroy&&bombTargets.destroy.done<BOMB_REQUIRED)bombShotHit();
  showShotFlash();playSfx('shot');shotsFired++;ejectCasing();
  $('ammoState').textContent=ammo===0?'PENTE VAZIO':'DISPARO';
  const weapon=$('trainingWeapon');
