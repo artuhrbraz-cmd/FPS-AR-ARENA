@@ -678,43 +678,40 @@ window.addEventListener('pagehide',()=>{
 });
 
 
-/* BUILD 0.6.113 — duas imagens de guerra confirmadas como fontes do slideshow. */
+/* BUILD 0.6.114 — duas imagens diferentes, carregadas antes da alternância. */
 (()=>{
  const first=document.querySelector('.menu-background-motion');
  const second=document.querySelector('.menu-background-motion-next');
  if(!first||!second)return;
  const images=[
-  './warzone-bg.webp',
-  'https://warrock2.com.tr/assets/images/thumb3.jpg'
+  'https://upload.wikimedia.org/wikipedia/commons/c/cd/Battlefield_View_1.jpeg',
+  'https://upload.wikimedia.org/wikipedia/commons/5/5b/Meuse-Argonne_Offensive2.jpg'
  ];
- const loaded=[images[0]];
+ let front=first,back=second,index=0,transitioning=false,ready=[false,false];
  first.style.backgroundImage='url("'+images[0]+'")';
- second.style.backgroundImage='url("'+images[0]+'")';
- let front=first,back=second,index=0,transitioning=false;
- const preload=new Image();
- preload.decoding='async';
- preload.onload=()=>{
-  if(preload.naturalWidth>0&&!loaded.includes(images[1]))loaded.push(images[1]);
- };
- preload.onerror=()=>{};
- preload.src=images[1];
+ first.style.opacity='1';second.style.opacity='0';
+ images.forEach((src,i)=>{
+  const probe=new Image();probe.decoding='async';
+  probe.onload=()=>{if(probe.naturalWidth>0)ready[i]=true;};
+  probe.onerror=()=>{ready[i]=false;};
+  probe.src=src;
+ });
  window.setInterval(()=>{
-  if(transitioning||loaded.length!==2)return;
-  const nextIndex=index===0?1:0,nextSrc=loaded[nextIndex],probe=new Image();
-  probe.decoding='async';
-  probe.onload=()=>{
-   if(!probe.naturalWidth||transitioning)return;
+  if(transitioning||!ready[0]||!ready[1])return;
+  const nextIndex=index===0?1:0,nextSrc=images[nextIndex],check=new Image();
+  check.decoding='async';
+  check.onload=()=>{
+   if(!check.naturalWidth||transitioning)return;
    transitioning=true;
    back.style.backgroundImage='url("'+nextSrc+'")';
-   back.style.opacity='1';
-   front.style.opacity='0';
+   back.style.opacity='1';front.style.opacity='0';
    const oldFront=front;front=back;back=oldFront;index=nextIndex;
    window.setTimeout(()=>{
-    back.style.backgroundImage='url("'+loaded[index===0?1:0]+'")';
+    back.style.backgroundImage='url("'+images[index===0?1:0]+'")';
     transitioning=false;
-   },1900);
+   },2500);
   };
-  probe.onerror=()=>{};
-  probe.src=nextSrc;
- },16000);
+  check.onerror=()=>{ready[nextIndex]=false;};
+  check.src=nextSrc;
+ },18000);
 })();
