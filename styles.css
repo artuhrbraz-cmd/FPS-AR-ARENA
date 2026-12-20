@@ -1669,7 +1669,7 @@ body.training-active .spent-casing{z-index:11!important}
  transform:translate3d(-2.2%,1.2%,0) scale(1.10)!important;
  transform-origin:50% 50%!important;
  will-change:transform;
- animation:menuBackgroundLayerV06107 10s ease-in-out infinite alternate!important;
+ animation:menuBackgroundLayerV06110 10s ease-in-out infinite alternate!important;
 }
 @keyframes menuBackgroundLayerV06107{
  0%{transform:translate3d(-2.2%,1.2%,0) scale(1.10)}
@@ -1703,8 +1703,7 @@ body.training-active .spent-casing{
  position:fixed!important;inset:-8%!important;z-index:0!important;pointer-events:none!important;
  background-color:#081018!important;background-position:center center!important;
  background-size:cover!important;background-repeat:no-repeat!important;
- transform:translate3d(-2.2%,1.2%,0) scale(1.10)!important;
- transform-origin:50% 50%!important;will-change:transform,opacity;
+ transform-origin:50% 50%;will-change:transform,opacity;
  animation:menuBackgroundLayerV06107 10s ease-in-out infinite alternate!important;
  transition:opacity 1800ms ease-in-out!important;
 }
@@ -1724,3 +1723,14 @@ body.training-active .spent-casing{
  position:absolute!important;z-index:50!important;
 }
 #training #casingLayer .spent-casing{z-index:auto!important}
+
+
+/* BUILD 0.6.110 — movimento do fundo sem transform estático bloqueando os keyframes. */
+@keyframes menuBackgroundLayerV06110{
+ 0%{transform:translate3d(-2.8%,1.4%,0) scale(1.10)}
+ 50%{transform:translate3d(2.4%,-1.5%,0) scale(1.17)}
+ 100%{transform:translate3d(-1.8%,-2.1%,0) scale(1.12)}
+}
+.menu-background-motion,.menu-background-motion-next{
+ animation:menuBackgroundLayerV06110 10s ease-in-out infinite alternate!important;
+}
