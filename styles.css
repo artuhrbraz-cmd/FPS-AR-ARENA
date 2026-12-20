@@ -1849,3 +1849,9 @@ body.training-active .spent-casing{
 #training .bomb-object-outline{z-index:12!important;border-width:3px!important}
 #training .bomb-object-outline span{font-size:12px!important;padding:5px 8px!important}
 @media(max-width:760px){#training .training-weapon{right:18vw!important;height:54vh!important;max-width:34vw!important}#training .disarm-control{bottom:clamp(100px,16vh,132px)!important;width:min(185px,34vw)!important;min-width:138px!important}}
+
+
+/* BUILD 0.6.129 — posição original da arma somente na Sala de Teste */
+body:not(.bomb-mode-active) #training .training-weapon{left:auto!important;right:clamp(48px,8vw,170px)!important;bottom:-4vh!important;height:min(82vh,740px)!important;width:auto!important;max-width:62vw!important;max-height:none!important;object-fit:contain!important;transform:none!important;transform-origin:70% 92%!important;z-index:10!important;pointer-events:none}
+@media(orientation:portrait){body:not(.bomb-mode-active) #training .training-weapon{height:52vh!important;max-width:78vw!important;right:4vw!important;bottom:0!important}}
+@media(max-height:440px) and (orientation:landscape){body:not(.bomb-mode-active) #training .training-weapon{height:86vh!important;max-width:60vw!important;right:10vw!important;bottom:-4vh!important}}
