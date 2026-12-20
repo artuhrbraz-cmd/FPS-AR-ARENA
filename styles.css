@@ -1708,8 +1708,8 @@ body.training-active .spent-casing{
  animation:menuBackgroundLayerV06107 10s ease-in-out infinite alternate!important;
  transition:opacity 1800ms ease-in-out!important;
 }
-.menu-background-motion{background-image:url('https://warrock2.com.tr/assets/images/thumb3.jpg')!important;opacity:1!important}
-.menu-background-motion-next{background-image:url('./warzone-bg.webp')!important;opacity:0!important}
+.menu-background-motion{background-image:url('https://warrock2.com.tr/assets/images/thumb3.jpg')!important;opacity:1}
+.menu-background-motion-next{background-image:url('./warzone-bg.webp')!important;opacity:0}
 @media(orientation:portrait){
  .menu-background-motion,.menu-background-motion-next{background-position:58% center!important}
 }
