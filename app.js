@@ -297,7 +297,7 @@ if(!isInstalledApp())installNoticeTimer=setTimeout(showInstallNotice,4200);
 
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{}));
 
-/* BUILD 0.6.126 — bloqueio do menu nativo de vídeo no toque longo */
+/* BUILD 0.6.127 — jogabilidade revisada, detecção tolerante e progresso estável */
 let bombMode=false,bombColors={disarm:{id:'red',name:'VERMELHO',hex:'#ef3434',test:(r,g,b)=>r>125&&r>g*1.42&&r>b*1.35},destroy:{id:'yellow',name:'AMARELO',hex:'#ffd43b',test:(r,g,b)=>r>145&&g>125&&b<105&&Math.abs(r-g)<100}},bombScanTimer=null,bombScanBusy=false,bombDetections={disarm:null,destroy:null},bombHoldTimer=null,bombHoldActive=false,bombTargets={disarm:{done:0,progress:0,completed:[],current:null},destroy:{done:0,hp:100,completed:[],current:null}},bombTimeLeft=180,bombClock=null,bombCanvasContext=null;
 const BOMB_REQUIRED=3;
 function randomBombColors(){
@@ -316,7 +316,7 @@ function openBombBriefing(){
 $('soloBombBtn')?.addEventListener('click',openBombBriefing);
 async function startBombMatch(){
  $('bombBriefing').hidden=true;$('bombBriefing').classList.remove('ready');document.body.classList.remove('bomb-briefing-active');bombMode=true;
- bombTargets={disarm:{done:0,progress:0,locked:null,current:null},destroy:{done:0,hp:100,locked:null,current:null}};bombDetections={disarm:null,destroy:null};
+ bombTargets={disarm:{done:0,progress:0,completed:[],current:null,misses:0},destroy:{done:0,hp:100,completed:[],current:null,misses:0}};bombDetections={disarm:null,destroy:null};
  $('bombMilestone').hidden=true;clearTimeout(window.bombMilestoneTimer);bombTimeLeft=180;bombHoldActive=false;
  targetActive=false;clearInterval(bombClock);clearTimeout(bombScanTimer);
  ammo=30;reserveMags=10;updateAmmo();$('bombResult').hidden=true;$('bombMissionHud').hidden=false;
@@ -346,32 +346,38 @@ function paintBombOutline(type,box,color){
  el.querySelector('span').textContent=(type==='disarm'?'DESARMAR · ':'DESTRUIR · ')+color.name;
 }
 function findColorComponents(data,w,h,color){
- const gw=w/2,gh=h/2,mask=new Uint8Array(gw*gh),seen=new Uint8Array(gw*gh);
+ const gw=w/2,gh=h/2,total=gw*gh,mask=new Uint8Array(total),seen=new Uint8Array(total);
  for(let gy=0;gy<gh;gy++)for(let gx=0;gx<gw;gx++){
   const i=((gy*2)*w+gx*2)*4,r=data[i],g=data[i+1],b=data[i+2];
-  if(Math.max(r,g,b)-Math.min(r,g,b)>42&&color.test(r,g,b))mask[gy*gw+gx]=1;
+  if(Math.max(r,g,b)-Math.min(r,g,b)>34&&color.test(r,g,b))mask[gy*gw+gx]=1;
  }
- const components=[],queue=new Int32Array(gw*gh);
- for(let p=0;p<mask.length;p++){
+ const components=[],queue=new Int32Array(total);
+ for(let p=0;p<total;p++){
   if(!mask[p]||seen[p])continue;
-  let head=0,tail=0,minX=gw,minY=gh,maxX=0,maxY=0,count=0;queue[tail++]=p;seen[p]=1;
+  let head=0,tail=0,minX=gw,minY=gh,maxX=0,maxY=0,count=0;
+  queue[tail++]=p;seen[p]=1;
   while(head<tail){
-   const q=queue[head++],x=q%gw,y=(q/gw)|0;count++;minX=Math.min(minX,x);maxX=Math.max(maxX,x);minY=Math.min(minY,y);maxY=Math.max(maxY,y);
-   const neighbors=[x>0?q-1:-1,x<gw-1?q+1:-1,y>0?q-gw:-1,y<gh-1?q+gw:-1];
-   for(const n of neighbors)if(n>=0&&mask[n]&&!seen[n]){seen[n]=1;queue[tail++]=n;}
+   const q=queue[head++],x=q%gw,y=(q/gw)|0;count++;
+   if(x<minX)minX=x;if(x>maxX)maxX=x;if(y<minY)minY=y;if(y>maxY)maxY=y;
+   for(let oy=-1;oy<=1;oy++)for(let ox=-1;ox<=1;ox++){
+    if(!ox&&!oy)continue;const nx=x+ox,ny=y+oy;
+    if(nx<0||nx>=gw||ny<0||ny>=gh)continue;
+    const n=ny*gw+nx;if(mask[n]&&!seen[n]){seen[n]=1;queue[tail++]=n;}
+   }
   }
-  if(count>=9&&maxX-minX>=3&&maxY-minY>=3)components.push({x:minX*2/w*100,y:minY*2/h*100,w:(maxX-minX+1)*2/w*100,h:(maxY-minY+1)*2/h*100,cx:(minX+maxX+1)/gw/2,cy:(minY+maxY+1)/gh/2,area:count});
+  if(count>=5&&maxX-minX>=1&&maxY-minY>=1)components.push({
+   x:minX*2/w*100,y:minY*2/h*100,w:(maxX-minX+1)*2/w*100,h:(maxY-minY+1)*2/h*100,
+   cx:(minX+maxX+1)/gw/2,cy:(minY+maxY+1)/gh/2,area:count
+  });
  }
  return components.sort((a,b)=>b.area-a.area);
 }
 function selectBombComponent(type,components){
  const state=bombTargets[type];if(state.done>=BOMB_REQUIRED)return null;
- // Alvos já concluídos ficam bloqueados pela posição: não podem pontuar novamente
- // mesmo que a detecção oscile ou o objeto permaneça no enquadramento.
- const available=components.filter(c=>!(state.completed||[]).some(done=>Math.hypot(c.cx-done.cx,c.cy-done.cy)<.16));
+ const available=components.filter(c=>!(state.completed||[]).some(done=>Math.hypot(c.cx-done.cx,c.cy-done.cy)<.13));
  if(state.current){
-  const sameCurrent=available.find(c=>Math.hypot(c.cx-state.current.cx,c.cy-state.current.cy)<.16);
-  if(sameCurrent){state.current={cx:sameCurrent.cx,cy:sameCurrent.cy};return sameCurrent;}
+  const same=available.find(c=>Math.hypot(c.cx-state.current.cx,c.cy-state.current.cy)<.20);
+  if(same){state.current={cx:same.cx,cy:same.cy};return same;}
   state.current=null;
  }
  const target=available[0]||null;if(target)state.current={cx:target.cx,cy:target.cy};return target;
@@ -385,18 +391,25 @@ function scanBombColor(){
    const ctx=bombCanvasContext||(bombCanvasContext=canvas.getContext('2d',{willReadFrequently:true}));
    ctx.drawImage(video,0,0,w,h);const data=ctx.getImageData(0,0,w,h).data;
    for(const type of ['disarm','destroy']){
-    const components=findColorComponents(data,w,h,bombColors[type]),box=selectBombComponent(type,components);
-    bombDetections[type]=box?{visible:true,box}:null;paintBombOutline(type,box,bombColors[type]);
+    const state=bombTargets[type],previous=bombDetections[type];
+    const components=findColorComponents(data,w,h,bombColors[type]),found=selectBombComponent(type,components);
+    if(found){state.misses=0;bombDetections[type]={visible:true,box:found};}
+    else if(previous&&state.misses<4){state.misses++;bombDetections[type]=previous;}
+    else{state.misses=0;bombDetections[type]=null;}
+    paintBombOutline(type,bombDetections[type]?.box||null,bombColors[type]);
    }
-   const disarmSeen=!!bombDetections.disarm&&!bombHoldActive&&bombTargets.disarm.done<BOMB_REQUIRED;
+   const disarmSeen=!!bombDetections.disarm&&bombTargets.disarm.done<BOMB_REQUIRED;
    const destroySeen=!!bombDetections.destroy&&bombTargets.destroy.done<BOMB_REQUIRED;
    $('disarmBtn').hidden=!disarmSeen;$('disarmBtn').disabled=!disarmSeen;
-   if(bombHoldActive&&!bombDetections.disarm)stopBombDisarmHold();
-   $('bombDetectionStatus').textContent=disarmSeen&&destroySeen?'DUAS BOMBAS IDENTIFICADAS':disarmSeen?'BOMBA VERMELHA IDENTIFICADA':destroySeen?'BOMBA AMARELA IDENTIFICADA':'APONTE A CÂMERA PARA AS BOMBAS';
-   $('presenceStatus').textContent=disarmSeen||destroySeen?'BOMBA IDENTIFICADA · CONTORNO ATIVO':'PROCURANDO BOMBAS';
+   if(bombHoldActive&&!disarmSeen)stopBombDisarmHold();
+   $('bombDetectionStatus').textContent=bombHoldActive?'DESARMANDO BOMBA VERMELHA · '+Math.round(bombTargets.disarm.progress)+'%':
+    disarmSeen&&destroySeen?'DUAS BOMBAS IDENTIFICADAS':disarmSeen?'BOMBA VERMELHA IDENTIFICADA · SEGURE DESARMAR':destroySeen?'BOMBA AMARELA IDENTIFICADA · SEGURE ATIRAR':'MOVA A CÂMERA DEVAGAR ATÉ ENCONTRAR AS CORES';
+   $('presenceStatus').textContent=disarmSeen||destroySeen?'ALVO COLORIDO IDENTIFICADO':'PROCURANDO ALVOS';
   }
- }catch(e){bombDetections={disarm:null,destroy:null};paintBombOutline('disarm',null,bombColors.disarm);paintBombOutline('destroy',null,bombColors.destroy);}
- finally{bombScanBusy=false;if(bombMode)bombScanTimer=setTimeout(scanBombColor,180);}
+ }catch(e){
+  bombDetections={disarm:null,destroy:null};
+  paintBombOutline('disarm',null,bombColors.disarm);paintBombOutline('destroy',null,bombColors.destroy);
+ }finally{bombScanBusy=false;if(bombMode)bombScanTimer=setTimeout(scanBombColor,160);}
 }
 function updateBombProgress(){
  const disarmPct=(bombTargets.disarm.done*100+bombTargets.disarm.progress)/BOMB_REQUIRED;
@@ -423,7 +436,7 @@ function bombShotHit(){
  bombTargets.destroy.hp=Math.max(0,bombTargets.destroy.hp-12.5);updateBombProgress();
  $('bombDetectionStatus').textContent='DESTRUINDO BOMBA AMARELA · '+Math.ceil(bombTargets.destroy.hp)+'%';
  if(bombTargets.destroy.hp<=0){
-  bombTargets.destroy.done++;bombTargets.destroy.hp=100;bombTargets.destroy.completed.push({cx:bombDetections.destroy.box.cx,cy:bombDetections.destroy.box.cy});bombTargets.destroy.current=null;
+  bombTargets.destroy.done++;bombTargets.destroy.hp=100;bombTargets.destroy.completed.push({cx:bombDetections.destroy.box.cx,cy:bombDetections.destroy.box.cy});bombTargets.destroy.misses=0;bombTargets.destroy.current=null;
   bombDetections.destroy=null;$('bombOutlineDestroy').hidden=true;
   showBombMilestone('BOMBA AMARELA DESTRUÍDA!',bombTargets.destroy.done+'/'+BOMB_REQUIRED+' bombas amarelas neutralizadas.',bombTargets.destroy.done>=BOMB_REQUIRED?'Agora conclua as bombas vermelhas.':'Encontre outra bomba amarela e destrua-a.');
   updateBombProgress();checkBombVictory();if(bombMode)$('bombDetectionStatus').textContent='BOMBA DESTRUÍDA · PROCURE A PRÓXIMA';
@@ -432,20 +445,20 @@ function bombShotHit(){
 function startBombDisarmHold(e){
  if(!bombMode||bombHoldActive||bombTargets.disarm.done>=BOMB_REQUIRED)return;e.preventDefault();
  if(!bombDetections.disarm){toast('ENCONTRE UMA BOMBA VERMELHA');return;}
- bombHoldActive=true;$('disarmBtn').classList.add('holding');
+ bombHoldActive=true;$('disarmBtn').classList.add('holding');$('disarmBtn').querySelector('b').textContent='DESARMANDO 0%';
  bombHoldTimer=setInterval(()=>{
   if(!bombMode||!bombHoldActive||!bombDetections.disarm||bombTargets.disarm.done>=BOMB_REQUIRED){stopBombDisarmHold();return;}
   bombTargets.disarm.progress=Math.min(100,bombTargets.disarm.progress+2.5);updateBombProgress();
-  $('bombDetectionStatus').textContent='DESARMANDO BOMBA VERMELHA · '+Math.round(bombTargets.disarm.progress)+'%';
+  $('bombDetectionStatus').textContent='DESARMANDO BOMBA VERMELHA · '+Math.round(bombTargets.disarm.progress)+'%';$('disarmBtn').querySelector('b').textContent='DESARMANDO '+Math.round(bombTargets.disarm.progress)+'%';
   if(bombTargets.disarm.progress>=100){
-   bombTargets.disarm.done++;bombTargets.disarm.progress=0;bombTargets.disarm.completed.push({cx:bombDetections.disarm.box.cx,cy:bombDetections.disarm.box.cy});bombTargets.disarm.current=null;
+   bombTargets.disarm.done++;bombTargets.disarm.progress=0;bombTargets.disarm.completed.push({cx:bombDetections.disarm.box.cx,cy:bombDetections.disarm.box.cy});bombTargets.disarm.misses=0;bombTargets.disarm.current=null;
    stopBombDisarmHold();bombDetections.disarm=null;$('bombOutlineDisarm').hidden=true;
    showBombMilestone('BOMBA VERMELHA DESARMADA!',bombTargets.disarm.done+'/'+BOMB_REQUIRED+' bombas vermelhas neutralizadas.',bombTargets.disarm.done>=BOMB_REQUIRED?'Agora conclua as bombas amarelas.':'Encontre outra bomba vermelha e desarme-a.');
    updateBombProgress();checkBombVictory();if(bombMode)$('bombDetectionStatus').textContent='BOMBA DESARMADA · PROCURE A PRÓXIMA';
   }
  },100);
 }
-function stopBombDisarmHold(){bombHoldActive=false;clearInterval(bombHoldTimer);$('disarmBtn')?.classList.remove('holding');}
+function stopBombDisarmHold(){bombHoldActive=false;clearInterval(bombHoldTimer);$('disarmBtn')?.classList.remove('holding');if($('disarmBtn')&&!$('disarmBtn').hidden&&bombTargets.disarm.done<BOMB_REQUIRED)$('disarmBtn').querySelector('b').textContent=bombTargets.disarm.progress>0?'CONTINUAR '+Math.round(bombTargets.disarm.progress)+'%':'DESARMAR';}
 // Evita o menu nativo de contexto do vídeo durante o toque longo no controle.
 $('trainingCamera')?.addEventListener('contextmenu',e=>e.preventDefault());
 $('disarmBtn')?.addEventListener('contextmenu',e=>e.preventDefault());
