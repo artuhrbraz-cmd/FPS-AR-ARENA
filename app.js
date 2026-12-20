@@ -676,3 +676,25 @@ window.addEventListener('pagehide',()=>{
   fetch(FPSAR_SUPA_URL+'/functions/v1/laser-wars-authority',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json','apikey':FPSAR_SUPA_KEY},body:JSON.stringify({action:'leave',room:activeRoom,playerId:onlinePlayerId,name:onlinePlayerName,token:onlineRoomToken})});
  }catch(e){}
 });
+
+
+/* BUILD 0.6.109 — slideshow do fundo do menu com crossfade e movimento contínuo. */
+(()=>{
+ const first=document.querySelector('.menu-background-motion');
+ const second=document.querySelector('.menu-background-motion-next');
+ if(!first||!second)return;
+ const images=[
+  'https://warrock2.com.tr/assets/images/thumb3.jpg',
+  './warzone-bg.webp',
+  'https://images.squarespace-cdn.com/content/v1/62fbfbed423b4f1bb8caed31/0cbfa318-9a3e-46e3-9d0f-70557c310eee/3.jpg'
+ ];
+ let activeIndex=0,front=first,back=second;
+ images.forEach(src=>{const preload=new Image();preload.src=src;});
+ window.setInterval(()=>{
+  activeIndex=(activeIndex+1)%images.length;
+  back.style.backgroundImage='url("'+images[activeIndex]+'")';
+  back.style.opacity='1';front.style.opacity='0';
+  const oldFront=front;front=back;back=oldFront;
+  window.setTimeout(()=>{back.style.backgroundImage='url("'+images[(activeIndex+1)%images.length]+'")';},1900);
+ },16000);
+})();
