@@ -1876,5 +1876,5 @@ body.training-active:not(.bomb-mode-active) .shot-flash{left:49.5%!important;bot
 body.training-active:not(.bomb-mode-active) .shot-flash{left:51%!important;bottom:33vh!important;}
 
 
-/* BUILD 0.6.136 — clarão deslocado para a esquerda, mantendo a mesma altura na Sala de Teste */
-body.training-active:not(.bomb-mode-active) .shot-flash{left:48.5%!important;bottom:32vh!important;}
+/* BUILD 0.6.137 — clarão mais à esquerda, mantendo a altura na Sala de Teste */
+body.training-active:not(.bomb-mode-active) .shot-flash{left:46.5%!important;bottom:32vh!important;}
