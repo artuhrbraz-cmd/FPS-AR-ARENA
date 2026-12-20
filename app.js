@@ -678,39 +678,43 @@ window.addEventListener('pagehide',()=>{
 });
 
 
-/* BUILD 0.6.112 — slideshow só alterna para imagens carregadas com sucesso. */
+/* BUILD 0.6.113 — duas imagens de guerra confirmadas como fontes do slideshow. */
 (()=>{
  const first=document.querySelector('.menu-background-motion');
  const second=document.querySelector('.menu-background-motion-next');
  if(!first||!second)return;
- const fallback='./warzone-bg.webp';
- const candidates=[
-  'https://warrock2.com.tr/assets/images/thumb3.jpg',
-  fallback,
-  'https://images.squarespace-cdn.com/content/v1/62fbfbed423b4f1bb8caed31/0cbfa318-9a3e-46e3-9d0f-70557c310eee/3.jpg'
+ const images=[
+  './warzone-bg.webp',
+  'https://warrock2.com.tr/assets/images/thumb3.jpg'
  ];
- const loaded=[fallback];
- first.style.backgroundImage='url("'+fallback+'")';
- second.style.backgroundImage='url("'+fallback+'")';
+ const loaded=[images[0]];
+ first.style.backgroundImage='url("'+images[0]+'")';
+ second.style.backgroundImage='url("'+images[0]+'")';
  let front=first,back=second,index=0,transitioning=false;
- candidates.filter(src=>src!==fallback).forEach(src=>{
-  const image=new Image();image.decoding='async';
-  image.onload=()=>{if(image.naturalWidth>0&&!loaded.includes(src))loaded.push(src);};
-  image.onerror=()=>{};image.src=src;
- });
+ const preload=new Image();
+ preload.decoding='async';
+ preload.onload=()=>{
+  if(preload.naturalWidth>0&&!loaded.includes(images[1]))loaded.push(images[1]);
+ };
+ preload.onerror=()=>{};
+ preload.src=images[1];
  window.setInterval(()=>{
-  if(transitioning||loaded.length<2)return;
-  const nextIndex=(index+1)%loaded.length,nextSrc=loaded[nextIndex],probe=new Image();
+  if(transitioning||loaded.length!==2)return;
+  const nextIndex=index===0?1:0,nextSrc=loaded[nextIndex],probe=new Image();
+  probe.decoding='async';
   probe.onload=()=>{
-   if(!probe.naturalWidth)return;
-   transitioning=true;back.style.backgroundImage='url("'+nextSrc+'")';
-   back.style.opacity='1';front.style.opacity='0';
+   if(!probe.naturalWidth||transitioning)return;
+   transitioning=true;
+   back.style.backgroundImage='url("'+nextSrc+'")';
+   back.style.opacity='1';
+   front.style.opacity='0';
    const oldFront=front;front=back;back=oldFront;index=nextIndex;
    window.setTimeout(()=>{
-    back.style.backgroundImage='url("'+loaded[(index+1)%loaded.length]+'")';
+    back.style.backgroundImage='url("'+loaded[index===0?1:0]+'")';
     transitioning=false;
    },1900);
   };
-  probe.onerror=()=>{};probe.src=nextSrc;
+  probe.onerror=()=>{};
+  probe.src=nextSrc;
  },16000);
 })();
