@@ -1918,3 +1918,19 @@ body.bomb-mode-active.training-active #training .shot-flash{width:250px!importan
 body.bomb-mode-active.training-active #training #trainingWeapon{z-index:2147483000!important}
 body.bomb-mode-active.training-active #training #shotFlash{z-index:1!important}
 body.bomb-mode-active.training-active #training .shot-flash:before,body.bomb-mode-active.training-active #training .shot-flash:after{z-index:0!important}
+
+
+/* BUILD 0.6.149 — interface e avisos sempre acima da arma */
+body.training-active #training #trainingWeapon{z-index:10!important}
+body.training-active #training #shotFlash{z-index:9!important}
+body.training-active #training .training-top,
+body.training-active #training .training-hud-left,
+body.training-active #training .training-ammo,
+body.training-active #training .training-reticle,
+body.training-active #training .training-controls,
+body.training-active #training .online-scoreboard{z-index:60!important}
+body.training-active #training .bomb-mission-hud,
+body.training-active #training .bomb-milestone,
+body.training-active #training .bomb-briefing,
+body.training-active #training .bomb-result{z-index:80!important}
+body.training-active #training #trainingToast{z-index:1000!important}
