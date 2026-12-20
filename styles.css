@@ -1888,3 +1888,10 @@ body.training-active .shot-flash:after{transition:none!important;}
 #training #trainingWeapon{position:absolute!important;left:50%!important;right:auto!important;bottom:-4vh!important;height:min(82vh,740px)!important;width:auto!important;max-width:62vw!important;max-height:none!important;object-fit:contain!important;object-position:center bottom!important;transform:translateX(-50%)!important;transform-origin:70% 92%!important;z-index:100!important;pointer-events:none!important}
 @media(orientation:portrait){#training #trainingWeapon{height:52vh!important;max-width:78vw!important;bottom:0!important}}
 @media(max-height:440px) and (orientation:landscape){#training #trainingWeapon{height:86vh!important;max-width:60vw!important;bottom:-4vh!important}}
+
+
+/* BUILD 0.6.144 — força o Modo Bomba a usar a mesma arma e ancoragem da Sala de Teste */
+body.bomb-mode-active #training #trainingWeapon,
+body.training-active #training #trainingWeapon{position:absolute!important;left:50%!important;right:auto!important;bottom:-4vh!important;height:min(82vh,740px)!important;width:auto!important;max-width:62vw!important;max-height:none!important;object-fit:contain!important;object-position:center bottom!important;transform:translateX(-50%)!important;transform-origin:70% 92%!important;z-index:100!important;pointer-events:none!important}
+@media(orientation:portrait){body.bomb-mode-active #training #trainingWeapon,body.training-active #training #trainingWeapon{height:52vh!important;max-width:78vw!important;bottom:0!important}}
+@media(max-height:440px) and (orientation:landscape){body.bomb-mode-active #training #trainingWeapon,body.training-active #training #trainingWeapon{height:86vh!important;max-width:60vw!important;bottom:-4vh!important}}
