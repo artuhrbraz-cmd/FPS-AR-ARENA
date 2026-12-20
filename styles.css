@@ -1766,3 +1766,11 @@ body.training-active .spent-casing{
 @media(prefers-reduced-motion:reduce){
  .menu-background-stage{animation:menuBackgroundStageV06111 10s ease-in-out infinite alternate!important}
 }
+
+
+/* BUILD 0.6.112 — reserva local para ambas as camadas durante o carregamento. */
+.menu-background-stage .menu-background-motion,
+.menu-background-stage .menu-background-motion-next{
+ background-image:url('./warzone-bg.webp');
+ background-color:#081018;
+}
