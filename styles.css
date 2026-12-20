@@ -1908,3 +1908,7 @@ body.training-active #training .spent-casing{left:var(--sx)!important;top:var(--
 
 /* BUILD 0.6.146 — clarão ligeiramente mais baixo somente no Modo Bomba */
 body.bomb-mode-active.training-active #training .shot-flash{bottom:30vh!important}
+
+/* BUILD 0.6.147 — arma à frente do clarão e clarão maior somente no Modo Bomba */
+body.bomb-mode-active.training-active #training #trainingWeapon{z-index:104!important}
+body.bomb-mode-active.training-active #training .shot-flash{width:250px!important;height:250px!important;z-index:101!important}
