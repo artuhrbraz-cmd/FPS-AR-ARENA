@@ -678,36 +678,50 @@ window.addEventListener('pagehide',()=>{
 });
 
 
-/* BUILD 0.6.114 — duas imagens diferentes, carregadas antes da alternância. */
+/* BUILD 0.6.115 — sete imagens de guerra, com alternância suave e sem telas vazias. */
 (()=>{
  const first=document.querySelector('.menu-background-motion');
  const second=document.querySelector('.menu-background-motion-next');
  if(!first||!second)return;
  const images=[
   'https://upload.wikimedia.org/wikipedia/commons/c/cd/Battlefield_View_1.jpeg',
-  'https://upload.wikimedia.org/wikipedia/commons/5/5b/Meuse-Argonne_Offensive2.jpg'
+  'https://upload.wikimedia.org/wikipedia/commons/5/5b/Meuse-Argonne_Offensive2.jpg',
+  'https://upload.wikimedia.org/wikipedia/commons/2/2d/T-72%2C_Operation_Desert_Storm.jpg',
+  'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/IrakDesertStorm1991.jpg/1280px-IrakDesertStorm1991.jpg',
+  'https://upload.wikimedia.org/wikipedia/commons/d/d5/Wounded_and_abandoned_Iraqi_tank%2C_1991.jpg',
+  'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/1st_Tank_Bn._blasts_through_Exercise_Desert_Scimitar_2014_140515-M-PC317-376.jpg/3840px-1st_Tank_Bn._blasts_through_Exercise_Desert_Scimitar_2014_140515-M-PC317-376.jpg',
+  'https://upload.wikimedia.org/wikipedia/commons/d/de/Tanks_and_Infantrymen_on_the_way.jpg'
  ];
- let front=first,back=second,index=0,transitioning=false,ready=[false,false];
+ let front=first,back=second,index=0,transitioning=false;
+ const ready=images.map(()=>false);
  first.style.backgroundImage='url("'+images[0]+'")';
  first.style.opacity='1';second.style.opacity='0';
- images.forEach((src,i)=>{
+ const probes=images.map((src,i)=>{
   const probe=new Image();probe.decoding='async';
-  probe.onload=()=>{if(probe.naturalWidth>0)ready[i]=true;};
+  probe.onload=()=>{ready[i]=probe.naturalWidth>0;};
   probe.onerror=()=>{ready[i]=false;};
-  probe.src=src;
+  probe.src=src;return probe;
  });
+ function nextReadyIndex(){
+  for(let step=1;step<images.length;step++){
+   const candidate=(index+step)%images.length;
+   if(ready[candidate])return candidate;
+  }
+  return -1;
+ }
  window.setInterval(()=>{
-  if(transitioning||!ready[0]||!ready[1])return;
-  const nextIndex=index===0?1:0,nextSrc=images[nextIndex],check=new Image();
-  check.decoding='async';
+  if(transitioning)return;
+  const nextIndex=nextReadyIndex();
+  if(nextIndex<0)return;
+  const nextSrc=images[nextIndex],check=new Image();check.decoding='async';
   check.onload=()=>{
    if(!check.naturalWidth||transitioning)return;
-   transitioning=true;
+   ready[nextIndex]=true;transitioning=true;
    back.style.backgroundImage='url("'+nextSrc+'")';
    back.style.opacity='1';front.style.opacity='0';
    const oldFront=front;front=back;back=oldFront;index=nextIndex;
    window.setTimeout(()=>{
-    back.style.backgroundImage='url("'+images[index===0?1:0]+'")';
+    back.style.backgroundImage='url("'+images[nextIndex]+'")';
     transitioning=false;
    },2500);
   };
