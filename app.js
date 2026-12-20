@@ -678,7 +678,7 @@ window.addEventListener('pagehide',()=>{
 });
 
 
-/* BUILD 0.6.117 — sequência fixa: percorre as cinco imagens sem voltar à primeira antes da hora. */
+/* BUILD 0.6.118 — slideshow sequencial e desbloqueio de áudio no primeiro gesto permitido. */
 (()=>{
  const first=document.querySelector('.menu-background-motion');
  const second=document.querySelector('.menu-background-motion-next');
@@ -714,4 +714,20 @@ window.addEventListener('pagehide',()=>{
   probe.src=images[nextIndex];
  }
  window.setInterval(advance,18000);
+})();
+/* O navegador pode bloquear áudio automático; tenta ao abrir e retoma no primeiro gesto permitido. */
+startMenuMusic();
+(()=>{
+ const unlock=()=>{
+  const c=audioReady();
+  if(c&&c.state==='running'&&!musicStarted)startMenuMusic();
+  if(c&&c.state==='running'){
+   window.removeEventListener('pointerdown',unlock,true);
+   window.removeEventListener('touchstart',unlock,true);
+   window.removeEventListener('keydown',unlock,true);
+  }
+ };
+ window.addEventListener('pointerdown',unlock,true);
+ window.addEventListener('touchstart',unlock,true);
+ window.addEventListener('keydown',unlock,true);
 })();
