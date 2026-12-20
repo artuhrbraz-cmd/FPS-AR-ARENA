@@ -391,7 +391,7 @@ html,body{min-height:100%;overscroll-behavior:none}
 @media(max-height:520px) and (orientation:landscape){.promo-copy{left:39%;bottom:12%;padding:12px;max-width:48vw}.promo-copy h2{font-size:38px;margin:8px 0}.promo-copy p{margin:5px 0}.promo-actions{margin-top:8px}.promo-foot{margin-top:6px;font-size:7px}.promo-weapon{width:35vw;bottom:0}}
 
 /* v0.6.43 — menu com atmosfera cinematográfica e arma em idle */
-.backdrop{background:#081018 url('/warzone-bg.webp?v=0644') center center/cover no-repeat;background-color:#081018;animation:arenaDrift 34s ease-in-out infinite alternate;will-change:transform}
+.backdrop{background:#081018 url('./warzone-bg.webp?v=0644') center center/cover no-repeat;background-color:#081018;animation:arenaDrift 34s ease-in-out infinite alternate;will-change:transform}
 .battle-haze{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden;opacity:.45;background:radial-gradient(ellipse at 72% 76%,#a6b2a51c 0,transparent 42%),linear-gradient(115deg,transparent 35%,#c2c9c90a 50%,transparent 67%);animation:hazeShift 18s ease-in-out infinite alternate}
 .battle-haze:before,.battle-haze:after{content:"";position:absolute;inset:-25%;background:radial-gradient(ellipse at 50% 55%,#bfc8c817 0,transparent 35%);filter:blur(24px);animation:smokeDrift 23s ease-in-out infinite alternate}
 .battle-haze:after{background:radial-gradient(ellipse at 70% 45%,#d0d6d40e 0,transparent 30%);animation-duration:31s;animation-direction:alternate-reverse}
@@ -404,13 +404,13 @@ html,body{min-height:100%;overscroll-behavior:none}
 @media(prefers-reduced-motion:reduce){.backdrop,.battle-haze,.battle-haze:before,.battle-haze:after,.promo-weapon{animation:none!important}}
 
 /* v0.6.44 — fundo local confiável e arma apoiada na borda inferior */
-.backdrop{background-image:url('/warzone-bg.webp?v=0644')!important;background-position:center center!important;background-size:cover!important}
+.backdrop{background-image:url('./warzone-bg.webp?v=0644')!important;background-position:center center!important;background-size:cover!important}
 .promo-weapon{bottom:0!important}
 @media(max-width:760px){.promo-weapon{bottom:0!important}}
 @media(orientation:portrait){.promo-weapon{bottom:0!important}}
 
 /* BUILD 0.6.45 — fundo de guerra com fontes alternativas */
-.backdrop{background-image:url('https://www.winorm.com/pictures/blog/large/strategies-to-dominate-in-war-themed-video-games_1.webp'),url('https://images.squarespace-cdn.com/content/v1/62fbfbed423b4f1bb8caed31/0cbfa318-9a3e-46e3-9d0f-70557c310eee/3.jpg'),url('/warzone-bg.webp')!important;background-position:center center!important;background-size:cover!important;background-repeat:no-repeat!important;background-color:#081018!important;animation:none!important;transform:none!important;filter:none!important}
+.backdrop{background-image:url('https://www.winorm.com/pictures/blog/large/strategies-to-dominate-in-war-themed-video-games_1.webp'),url('https://images.squarespace-cdn.com/content/v1/62fbfbed423b4f1bb8caed31/0cbfa318-9a3e-46e3-9d0f-70557c310eee/3.jpg'),url('./warzone-bg.webp')!important;background-position:center center!important;background-size:cover!important;background-repeat:no-repeat!important;background-color:#081018!important;animation:none!important;transform:none!important;filter:none!important}
 .main-menu{background:linear-gradient(135deg,rgba(3,9,14,.84),rgba(4,10,15,.72))!important;backdrop-filter:blur(7px)!important;-webkit-backdrop-filter:blur(7px)!important}
 @media(orientation:portrait){.backdrop{background-position:58% center!important}.main-menu{background:linear-gradient(135deg,rgba(3,9,14,.82),rgba(4,10,15,.72))!important}}
 
@@ -791,7 +791,7 @@ body.training-active .shot-flash{
  filter:drop-shadow(0 0 11px #fff4b8) drop-shadow(0 0 27px #ff7417)!important;
 }
 body.training-active .shot-flash:before{inset:4%!important;background:radial-gradient(ellipse at 50% 50%,#fff 0 7%,#fff2ae 15%,#ffc04d 24%,#ff731dcc 43%,transparent 72%)!important;transform:scaleX(1.28) rotate(-10deg)!important;filter:blur(1.5px)!important}
-body.training-active .shot-flash:after{inset:-20% -20%!important;border-radius:0!important;background:conic-gradient(from 7deg at 50% 50%,transparent 0deg 8deg,#ffb52c 9deg 11deg,transparent 13deg 35deg,#fff0a4 36deg 38deg,transparent 40deg 79deg,#ff8a1c 80deg 83deg,transparent 85deg 123deg,#ffe9a0 124deg 127deg,transparent 129deg 169deg,#ff9b22 170deg 173deg,transparent 175deg 215deg,#fff0a4 216deg 219deg,transparent 221deg 259deg,#ff8a1c 260deg 263deg,transparent 265deg 305deg,#ffe9a0 306deg 309deg,transparent 311deg 359deg)!important;clip-path:polygon(50% 0,56% 34%,78% 5%,68% 39%,100% 28%,73% 51%,98% 75%,63% 65%,70% 100%,49% 70%,28% 100%,37% 65%,0 76%,27% 50%,0 27%,37% 38%,23% 4%,47% 33%)!important;filter:blur(1px) drop-shadow(0 0 7px #ffad35)!important;transform:scale(1.18) rotate(8deg)!important}
+body.training-active .shot-flash:after{inset:-42% -42%!important;border-radius:0!important;background:conic-gradient(from 7deg at 50% 50%,transparent 0deg 7deg,#ffb52c 8deg 12deg,transparent 14deg 31deg,#fff0a4 32deg 36deg,transparent 38deg 67deg,#ff8a1c 68deg 73deg,transparent 75deg 105deg,#ffe9a0 106deg 110deg,transparent 112deg 143deg,#ff9b22 144deg 149deg,transparent 151deg 183deg,#fff0a4 184deg 188deg,transparent 190deg 221deg,#ff8a1c 222deg 227deg,transparent 229deg 261deg,#ffe9a0 262deg 267deg,transparent 269deg 301deg,#ff9b22 302deg 307deg,transparent 309deg 359deg)!important;clip-path:var(--shot-ray-shape,polygon(50% 0,58% 34%,84% 4%,70% 40%,100% 24%,75% 52%,98% 82%,63% 66%,72% 100%,49% 72%,24% 100%,37% 65%,0 78%,27% 50%,0 22%,38% 38%,18% 2%,47% 34%))!important;filter:blur(1px) drop-shadow(0 0 10px #ffad35)!important;transform:scale(1.5) rotate(var(--shot-ray-rotation,8deg))!important}
 body.training-active .shot-flash.active{animation:shotFlashMuzzleV071 .17s ease-out!important}
 @keyframes shotFlashMuzzleV070{0%{opacity:0;transform:translate(-50%,50%) scale(.12)}12%{opacity:1;transform:translate(-50%,50%) scale(1.08)}35%{opacity:1;transform:translate(-50%,50%) scale(1.26)}100%{opacity:0;transform:translate(-50%,50%) scale(.58)}}
 body.training-active .spent-casing{width:9px!important;height:21px!important;animation-name:casingArcExitV070!important;animation-duration:var(--flight)!important;animation-timing-function:linear!important;animation-fill-mode:forwards!important;will-change:transform!important}
@@ -803,3 +803,1082 @@ body.training-active .spent-casing{width:9px!important;height:21px!important;ani
  76%{opacity:1;transform:translate3d(var(--dx68),calc(var(--dy)*.66),0) rotate(calc(var(--spin)*1.08)) scale(var(--scale68))}
  100%{opacity:1;transform:translate3d(var(--dx),var(--dy),0) rotate(var(--spin)) scale(var(--end-scale))}
 }
+
+
+/* BUILD 0.6.72 — interface da missão solo e reconhecimento de cores */
+.solo-mode-entry{width:100%;text-align:left;cursor:pointer}
+.bomb-briefing{position:absolute;inset:0;z-index:40;display:grid;place-items:center;padding:18px;background:#02070aee;overflow:auto}
+.bomb-briefing[hidden],.bomb-mission-hud[hidden],.disarm-control[hidden],.bomb-result[hidden]{display:none!important}
+.bomb-briefing-card{width:min(680px,94vw);padding:clamp(16px,3vw,28px);border:1px solid #65dfff66;background:linear-gradient(145deg,#0d1b25f5,#050b10f5);box-shadow:0 18px 60px #000b;text-align:center}
+.bomb-briefing-card h2,.bomb-result h2{margin:8px 0;font:900 clamp(24px,4vw,38px) 'Barlow Condensed';letter-spacing:2px}
+.bomb-briefing-card h2 em{color:#65e5ff;font-style:normal}
+.bomb-briefing-card p{color:#b9c9ce;font:600 13px Rajdhani;line-height:1.5}
+.bomb-mission-options{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.bomb-mission-option{min-height:145px;padding:14px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;color:#fff;background:#101c24;border:1px solid #ffffff35;border-radius:8px;font-family:'Barlow Condensed';cursor:pointer}
+.bomb-mission-option.selected{border:2px solid #65e5ff;background:#102b36;box-shadow:0 0 18px #42dfff33}
+.bomb-color-swatch{width:36px;height:36px;border:2px solid #fff;border-radius:6px;box-shadow:0 0 16px #ffffff44}
+.bomb-mission-option b{font-size:17px;letter-spacing:1px}.bomb-mission-option small{font:700 9px Rajdhani;color:#b7c8cc}
+.bomb-briefing .start-match,.bomb-result .start-match{width:100%;margin-top:8px}
+.bomb-cancel{margin-top:10px;padding:10px 18px;background:transparent;border:1px solid #ffffff55;color:#d5e0e3;font:800 11px 'Barlow Condensed';letter-spacing:1px}
+.bomb-mission-hud{position:absolute;z-index:20;top:clamp(84px,14vh,110px);left:50%;transform:translateX(-50%);min-width:min(300px,80vw);display:flex;flex-direction:column;gap:5px;padding:9px 14px;background:#06131de8;border:1px solid #63eaff88;color:#fff;text-align:center;font:800 10px Rajdhani;letter-spacing:1px;pointer-events:none}
+.bomb-mission-hud b{font:900 14px 'Barlow Condensed';color:#6cf2ff}
+.bomb-mission-hud span:last-of-type{color:#c7e2e8}
+.bomb-progress{height:5px;background:#ffffff26;overflow:hidden;border-radius:5px}.bomb-progress i{display:block;width:0;height:100%;background:#6cf2ff;transition:width .1s linear}
+.disarm-control{position:absolute;z-index:24;left:50%;bottom:clamp(18px,5vh,48px);transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:15px 22px;border:2px solid #67e8ff;border-radius:9px;background:#071923ed;color:#fff;box-shadow:0 0 20px #36dfff55;touch-action:none}
+.disarm-control span{font-size:24px}.disarm-control b{font:900 12px 'Barlow Condensed';letter-spacing:1px}
+.disarm-control.holding{background:#07536a;box-shadow:0 0 25px #36dfffaa}
+.bomb-result{position:absolute;z-index:45;inset:0;display:grid;place-items:center;padding:18px;background:#02070aeb;text-align:center}
+.bomb-result>div{width:min(480px,92vw);padding:26px;background:#0b1922;border:1px solid #65dfff88}
+.bomb-result p{color:#d2e1e5;font:600 14px Rajdhani}
+body.training-active .bomb-hud-hidden{display:none!important}
+@media(max-width:520px){.bomb-mission-options{gap:8px}.bomb-mission-option{min-height:125px;padding:9px 5px}.bomb-mission-option b{font-size:14px}.bomb-mission-option small{font-size:8px}.disarm-control{bottom:clamp(14px,3vh,28px)}}
+
+.bomb-scan-frame{position:absolute;z-index:7;left:50%;top:50%;width:clamp(82px,16vw,142px);height:clamp(82px,16vw,142px);transform:translate(-50%,-50%);border:2px solid #72eaffaa;border-radius:12px;box-shadow:0 0 0 9999px #00000008,0 0 18px #4de5ff55;pointer-events:none}
+.bomb-scan-frame:before,.bomb-scan-frame:after{content:"";position:absolute;background:#b8f7ff;opacity:.9}
+.bomb-scan-frame:before{width:2px;height:18px;left:50%;top:-9px}
+.bomb-scan-frame:after{height:2px;width:18px;top:50%;left:-9px}
+.bomb-scan-frame[hidden]{display:none!important}
+
+/* BUILD 0.6.74 — disparo da arma no menu e contorno dinâmico das bombas */
+.promo-weapon{transform-origin:72% 82%}
+.promo-weapon.menu-shot{animation:menuWeaponShot .19s ease-out!important}
+@keyframes menuWeaponShot{0%{translate:0 0;rotate:0}28%{translate:-7px 12px;rotate:-1.25deg}100%{translate:0 0;rotate:0}}
+.menu-muzzle-flash{position:absolute;z-index:4;right:clamp(16%,calc(3% + 120px),31%);bottom:clamp(13%,110px,24%);width:38px;height:38px;border-radius:50%;opacity:0;pointer-events:none;background:radial-gradient(circle,#fff 0 8%,#fff8a6 12%,#ff9a36bb 30%,#ff5b1c44 52%,transparent 72%);filter:blur(1px)}
+.menu-muzzle-flash.active{animation:menuMuzzle .16s ease-out}
+@keyframes menuMuzzle{0%{opacity:0;scale:.25}25%{opacity:1;scale:1.25}100%{opacity:0;scale:.65}}
+.bomb-object-outline{position:absolute;z-index:9;border:2px dashed var(--bomb-outline-color,#fff);border-radius:8px;box-shadow:0 0 12px color-mix(in srgb,var(--bomb-outline-color,#fff) 55%,transparent),inset 0 0 10px color-mix(in srgb,var(--bomb-outline-color,#fff) 12%,transparent);pointer-events:none;min-width:22px;min-height:22px;animation:bombOutlinePulse 1.3s ease-in-out infinite}
+.bomb-object-outline span{position:absolute;left:-2px;top:-23px;padding:3px 7px;background:#02080ddd;border:1px dashed var(--bomb-outline-color);color:#fff;font:900 10px 'Barlow Condensed';letter-spacing:1px;white-space:nowrap;text-shadow:0 1px 3px #000}
+@keyframes bombOutlinePulse{0%,100%{opacity:.78}50%{opacity:1}}
+.disarm-control{padding:9px 15px;border:1px solid #ffffff70;border-radius:6px;background:#061019aa;color:#fff;box-shadow:0 2px 8px #0006;backdrop-filter:blur(4px);font:800 11px 'Barlow Condensed';letter-spacing:1px}
+.disarm-control.holding{background:#07536acc;border-color:#67e8ff}
+.bomb-mission-option{cursor:default}
+.bomb-scan-frame{display:none!important}
+
+
+/* BUILD 0.6.75 — briefing de missão isolado e visual azul antes de abrir a câmera */
+body.bomb-briefing-active #trainingCamera,body.bomb-briefing-active .training-vignette,body.bomb-briefing-active #trainingWeapon,body.bomb-briefing-active .casing-layer,body.bomb-briefing-active .impact-layer,body.bomb-briefing-active #shotFlash,body.bomb-briefing-active .training-top,body.bomb-briefing-active .training-reticle,body.bomb-briefing-active .training-hud-left,body.bomb-briefing-active .training-ammo,body.bomb-briefing-active .training-controls,body.bomb-briefing-active .training-toast,body.bomb-briefing-active #trainingTarget,body.bomb-briefing-active #bombMissionHud,body.bomb-briefing-active #bombOutlineDisarm,body.bomb-briefing-active #bombOutlineDestroy{display:none!important}
+body.bomb-briefing-active #training{background:radial-gradient(ellipse at 50% 12%,#174b72 0%,#0b2944 42%,#061522 100%)!important}
+body.bomb-briefing-active #bombBriefing{display:grid!important;position:absolute;inset:0;z-index:80;background:linear-gradient(145deg,#123d60f5,#071827fa)!important;padding:clamp(14px,3vw,30px)}
+body.bomb-briefing-active #bombBriefing[hidden]{display:none!important}
+body.bomb-briefing-active .bomb-briefing-card{border:1px solid #71dfff99;background:linear-gradient(145deg,#12334af5,#081725f8);border-radius:12px;box-shadow:0 20px 70px #0009}
+body.bomb-briefing-active .bomb-briefing-card .eyebrow{color:#7de6ff}
+body.bomb-briefing-active .bomb-briefing-card h2 em{color:#70e5ff}
+body.bomb-briefing-active .bomb-mission-option{background:#0b2639;border-color:#70c9ed66}
+body.bomb-briefing-active .bomb-briefing .start-match{min-height:52px;background:linear-gradient(90deg,#0879a8,#13a6c6);border:1px solid #8cecff;color:#fff;font-weight:900;letter-spacing:1.5px}
+body.bomb-briefing-active .bomb-cancel{border-color:#7dbbd066;color:#d9f4ff}
+
+
+/* BUILD 0.6.76 — sequência de tiro completa no menu e reconhecimento por etapa */
+.promo-weapon{animation:menuIdleWeapon 3.8s ease-in-out infinite;transform-origin:74% 82%;z-index:8}
+@keyframes menuIdleWeapon{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -5px;rotate:.28deg}}
+.promo-weapon.menu-shot{animation:menuWeaponShot .19s ease-out!important}
+.menu-muzzle-flash{z-index:6!important;right:clamp(16%,calc(3% + 120px),31%);bottom:clamp(13%,110px,24%);pointer-events:none}
+.menu-casing-layer{position:absolute;inset:0;z-index:7;overflow:hidden;pointer-events:none}
+.menu-spent-casing{z-index:7;left:77%;top:64%;width:7px;height:16px;animation:casingFlight var(--flight) cubic-bezier(.18,.65,.28,1) forwards!important}
+.promo-weapon{z-index:9!important}
+.bomb-milestone{position:absolute;z-index:35;top:clamp(68px,13vh,112px);left:50%;transform:translateX(-50%);width:min(88vw,440px);padding:14px 18px;border:1px solid #8de8ffb0;border-radius:12px;background:linear-gradient(135deg,#082d43f5,#061521f5);box-shadow:0 12px 38px #000a,0 0 22px #36cfff35;color:#f2fbff;text-align:center;pointer-events:none;animation:milestoneIn .28s ease-out}
+.bomb-milestone[hidden]{display:none!important}
+.bomb-milestone .eyebrow{display:block;color:#78e5ff;font-size:10px;letter-spacing:2px;font-weight:900}
+.bomb-milestone>b{display:block;margin:5px 0;color:#fff;font-size:clamp(17px,3vw,22px);font-weight:1000}
+.bomb-milestone p{margin:4px 0 7px;font-size:13px;line-height:1.4}
+.bomb-milestone small{display:block;color:#8eeaff;font-size:11px;font-weight:800;line-height:1.35}
+@keyframes milestoneIn{from{opacity:0;translate:0 -9px}to{opacity:1;translate:0 0}}
+
+
+/* BUILD 0.6.77 — animações robustas e recuo lateral para a direita */
+.promo-weapon{animation:menuIdleWeapon 4.2s ease-in-out infinite!important;transform-origin:74% 82%;will-change:translate,rotate;z-index:9!important}
+@keyframes menuIdleWeapon{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -5px;rotate:.24deg}}
+.promo-weapon.menu-shot{animation:menuIdleWeapon 4.2s ease-in-out infinite!important}
+.menu-muzzle-flash{z-index:6!important;mix-blend-mode:screen;will-change:opacity,scale}
+.menu-casing-layer{z-index:7!important}
+.menu-spent-casing{z-index:7!important}
+body.training-active .training-weapon{z-index:10!important;will-change:translate,rotate,transform}
+body.training-active .shot-flash{z-index:9!important}
+body.training-active .casing-layer{z-index:11!important;pointer-events:none}
+body.training-active .spent-casing{z-index:11!important}
+
+
+/* BUILD 0.6.78 — menu: arma menor e disparo acionado no toque */
+#home .promo-weapon{width:min(34vw,460px)!important;right:2%!important;bottom:0!important;z-index:10!important;animation:menuIdleWeaponV678 4.2s ease-in-out infinite!important;transform-origin:74% 82%;will-change:transform}
+#home .promo-weapon img{width:100%;height:auto;display:block}
+@keyframes menuIdleWeaponV678{0%,100%{transform:translate3d(0,0,0) rotate(0)}50%{transform:translate3d(0,-5px,0) rotate(.22deg)}}
+#home .promo-weapon.menu-shot{animation:menuWeaponShotV678 .23s cubic-bezier(.18,.72,.25,1)!important}
+@keyframes menuWeaponShotV678{0%{transform:translate3d(0,0,0) rotate(0)}28%{transform:translate3d(13px,1px,0) rotate(1deg)}100%{transform:translate3d(0,0,0) rotate(0)}}
+#home #menuMuzzleFlash{z-index:11!important;right:clamp(18%,calc(4% + 105px),29%)!important;bottom:clamp(14%,108px,23%)!important;width:68px!important;height:68px!important;opacity:0;background:radial-gradient(circle,#fff 0 7%,#fff9c4 12%,#ffd05b 23%,#ff8a24 39%,#f0441544 60%,transparent 75%)!important;filter:drop-shadow(0 0 9px #ffb13b) drop-shadow(0 0 18px #ff5a19)!important;mix-blend-mode:screen;pointer-events:none}
+#home #menuMuzzleFlash.active{animation:menuFlashV678 .18s ease-out forwards!important}
+@keyframes menuFlashV678{0%{opacity:0;transform:scale(.2)}20%{opacity:1;transform:scale(1.2)}48%{opacity:.95;transform:scale(1.05)}100%{opacity:0;transform:scale(.58)}}
+#home #menuCasingLayer{z-index:12!important;overflow:visible!important;pointer-events:none}
+#home .menu-spent-casing{z-index:12!important}
+@media(max-width:760px) and (orientation:landscape){#home .promo-weapon{width:32vw!important;right:1%!important}}
+@media(orientation:portrait){#home .promo-weapon{width:min(56vw,320px)!important;right:1%!important;bottom:0!important}#home #menuMuzzleFlash{right:clamp(17%,calc(3% + 70px),25%)!important;bottom:clamp(12%,90px,19%)!important;width:54px!important;height:54px!important}}
+@media(max-height:520px) and (orientation:landscape){#home .promo-weapon{width:30vw!important}#home #menuMuzzleFlash{bottom:17%!important}}
+
+
+/* BUILD 0.6.79 — clarão no cano e cápsula ejetada pela lateral da arma */
+#home #menuMuzzleFlash{right:auto!important;bottom:auto!important;left:0;top:0;z-index:11!important}
+#home .menu-spent-casing{left:var(--sx)!important;top:var(--sy)!important;z-index:12!important}
+
+
+/* BUILD 0.6.80 — recuo nítido, cápsula à direita atrás da arma e clarão no cano */
+#home .promo-weapon{z-index:10!important;transform-origin:40% 10%;will-change:transform}
+#home .promo-weapon.menu-shot{animation:menuWeaponRecoilV680 .24s cubic-bezier(.18,.72,.25,1)!important}
+@keyframes menuWeaponRecoilV680{
+ 0%{transform:translate3d(0,0,0) rotate(0)}
+ 22%{transform:translate3d(17px,4px,0) rotate(1.7deg)}
+ 52%{transform:translate3d(7px,1px,0) rotate(.65deg)}
+ 100%{transform:translate3d(0,0,0) rotate(0)}
+}
+#home #menuCasingLayer{z-index:9!important;overflow:visible!important;pointer-events:none}
+#home .menu-spent-casing{left:var(--sx)!important;top:var(--sy)!important;z-index:9!important}
+#home #menuMuzzleFlash{
+ z-index:11!important;right:auto!important;bottom:auto!important;
+ width:clamp(52px,7vw,76px)!important;height:clamp(52px,7vw,76px)!important;
+ border-radius:50%;opacity:0;pointer-events:none;
+ background:radial-gradient(circle,#fff 0 8%,#fffde0 13%,#ffe36a 25%,#ff982d 43%,#ff4b18aa 61%,transparent 76%)!important;
+ filter:drop-shadow(0 0 10px #ffda62) drop-shadow(0 0 24px #ff5a19)!important;
+ mix-blend-mode:screen;isolation:isolate
+}
+#home #menuMuzzleFlash.active{animation:menuFlashVisibleV680 .19s ease-out forwards!important}
+@keyframes menuFlashVisibleV680{
+ 0%{opacity:0;transform:scale(.18)}
+ 18%{opacity:1;transform:scale(1.35)}
+ 48%{opacity:.98;transform:scale(1.08)}
+ 100%{opacity:0;transform:scale(.62)}
+}
+@media(orientation:portrait){#home #menuMuzzleFlash{width:58px!important;height:58px!important}}
+
+
+/* BUILD 0.6.81 — clarão preso ao cano e cápsulas maiores com arco alto */
+#home .promo-weapon{z-index:20!important;position:absolute!important;isolation:isolate}
+#home .promo-weapon img{position:relative;z-index:1;display:block}
+#home #menuCasingLayer{z-index:9!important;overflow:visible!important;pointer-events:none}
+#home .menu-spent-casing{
+ left:var(--sx)!important;top:var(--sy)!important;
+ width:12px!important;height:27px!important;
+ z-index:9!important;
+ animation:menuCasingFlightV681 .78s cubic-bezier(.18,.65,.28,1) forwards!important;
+}
+@keyframes menuCasingFlightV681{
+ 0%{opacity:1;transform:translate3d(0,0,0) rotate(0) scale(1)}
+ 18%{opacity:1;transform:translate3d(18px,-32px,0) rotate(115deg) scale(1.12)}
+ 42%{opacity:1;transform:translate3d(calc(var(--dx)*.48),var(--arc),0) rotate(250deg) scale(1.16)}
+ 68%{opacity:1;transform:translate3d(calc(var(--dx)*.82),calc(var(--dy)*.42),0) rotate(430deg) scale(1.08)}
+ 100%{opacity:0;transform:translate3d(var(--dx),var(--dy),0) rotate(650deg) scale(.94)}
+}
+#home .promo-weapon #menuMuzzleFlash{
+ position:absolute!important;left:40.5%!important;top:7.5%!important;
+ right:auto!important;bottom:auto!important;z-index:30!important;
+ width:clamp(64px,9vw,88px)!important;height:clamp(64px,9vw,88px)!important;
+ display:block!important;opacity:0;pointer-events:none;
+ transform:translate(-50%,-50%) scale(.2);
+ border-radius:50%;
+ background:radial-gradient(ellipse at center,#fff 0 9%,#fffde8 14%,#ffe36a 28%,#ff982d 45%,#ff4b18bb 62%,transparent 79%)!important;
+ filter:drop-shadow(0 0 12px #fff0a0) drop-shadow(0 0 26px #ff5a19)!important;
+ mix-blend-mode:screen!important
+}
+#home .promo-weapon #menuMuzzleFlash.active{animation:menuFlashAtMuzzleV681 .23s ease-out forwards!important}
+@keyframes menuFlashAtMuzzleV681{
+ 0%{opacity:0;transform:translate(-50%,-50%) scale(.18)}
+ 16%{opacity:1;transform:translate(-50%,-50%) scale(1.38)}
+ 52%{opacity:1;transform:translate(-50%,-50%) scale(1.12)}
+ 100%{opacity:0;transform:translate(-50%,-50%) scale(.62)}
+}
+@media(orientation:portrait){#home .promo-weapon #menuMuzzleFlash{width:66px!important;height:66px!important}}
+
+
+/* BUILD 0.6.82 — cápsula maior em arco alto para cima/direita; recuo reforçado; clarão via pseudo-elemento */
+#home .promo-weapon.menu-shot{animation:menuWeaponRecoilV682 .34s cubic-bezier(.12,.78,.18,1)!important}
+@keyframes menuWeaponRecoilV682{
+ 0%{transform:translate3d(0,0,0) rotate(0) scale(1)}
+ 18%{transform:translate3d(32px,7px,0) rotate(3.2deg) scale(1.015)}
+ 42%{transform:translate3d(17px,3px,0) rotate(1.5deg) scale(1.006)}
+ 70%{transform:translate3d(-3px,-1px,0) rotate(-.25deg) scale(1)}
+ 100%{transform:translate3d(0,0,0) rotate(0) scale(1)}
+}
+#home .menu-spent-casing{
+ width:16px!important;height:36px!important;
+ animation:menuCasingFlightV682 .82s cubic-bezier(.16,.72,.25,1) forwards!important;
+}
+@keyframes menuCasingFlightV682{
+ 0%{opacity:1;transform:translate3d(0,0,0) rotate(0) scale(1)}
+ 18%{opacity:1;transform:translate3d(25px,-48px,0) rotate(130deg) scale(1.12)}
+ 42%{opacity:1;transform:translate3d(calc(var(--dx)*.52),var(--arc),0) rotate(290deg) scale(1.18)}
+ 68%{opacity:1;transform:translate3d(calc(var(--dx)*.82),calc(var(--arc)*.48),0) rotate(470deg) scale(1.12)}
+ 100%{opacity:0;transform:translate3d(var(--dx),calc(var(--arc)*.62),0) rotate(690deg) scale(1)}
+}
+/* O pseudo-elemento não depende do nó de clarão externo nem de sua ordem no HTML. */
+#home .promo-weapon{overflow:visible!important;isolation:isolate!important}
+#home .promo-weapon::after{
+ content:"";position:absolute;left:40.5%;top:7.5%;width:clamp(74px,10vw,104px);height:clamp(74px,10vw,104px);
+ z-index:40;pointer-events:none;opacity:0;display:block;
+ transform:translate(-50%,-50%) scale(.12);
+ border-radius:50%;
+ background:radial-gradient(ellipse at center,#fff 0 8%,#fffef0 13%,#fff06a 26%,#ffad32 43%,#ff501c 58%,rgba(255,65,15,.38) 68%,transparent 80%);
+ filter:drop-shadow(0 0 14px #fff2a0) drop-shadow(0 0 30px #ff6a19);
+}
+#home .promo-weapon.menu-muzzle-blast::after{animation:menuMuzzlePseudoV682 .28s ease-out forwards!important}
+@keyframes menuMuzzlePseudoV682{
+ 0%{opacity:0;transform:translate(-50%,-50%) scale(.12)}
+ 14%{opacity:1;transform:translate(-50%,-50%) scale(1.48)}
+ 52%{opacity:1;transform:translate(-50%,-50%) scale(1.18)}
+ 100%{opacity:0;transform:translate(-50%,-50%) scale(.58)}
+}
+@media(orientation:portrait){#home .promo-weapon::after{width:76px;height:76px}}
+
+
+/* BUILD 0.6.83 — recuo seco à direita, cápsula mais alta e clarão reiniciado em cada tiro */
+#home .promo-weapon.menu-shot{animation:menuWeaponRecoilV683 .30s cubic-bezier(.06,.92,.16,1)!important}
+@keyframes menuWeaponRecoilV683{
+  0%{transform:translate3d(0,0,0) rotate(0) scale(1)}
+  9%{transform:translate3d(54px,5px,0) rotate(4.8deg) scale(1.02)}
+  24%{transform:translate3d(34px,3px,0) rotate(2.8deg) scale(1.01)}
+  52%{transform:translate3d(8px,0,0) rotate(.6deg) scale(1)}
+  100%{transform:translate3d(0,0,0) rotate(0) scale(1)}
+}
+#home .menu-spent-casing{animation:menuCasingFlightV683 .82s cubic-bezier(.16,.72,.25,1) forwards!important}
+@keyframes menuCasingFlightV683{
+  0%{opacity:1;transform:translate3d(0,0,0) rotate(0) scale(1)}
+  18%{opacity:1;transform:translate3d(30px,-62px,0) rotate(130deg) scale(1.12)}
+  42%{opacity:1;transform:translate3d(calc(var(--dx)*.52),var(--arc),0) rotate(290deg) scale(1.18)}
+  68%{opacity:1;transform:translate3d(calc(var(--dx)*.82),calc(var(--arc)*.48),0) rotate(470deg) scale(1.12)}
+  100%{opacity:0;transform:translate3d(var(--dx),calc(var(--arc)*.62),0) rotate(690deg) scale(1)}
+}
+#home .promo-weapon .menu-muzzle-flash-instance{
+  position:absolute!important;left:40.5%!important;top:7.5%!important;
+  width:clamp(82px,11vw,112px)!important;height:clamp(82px,11vw,112px)!important;
+  z-index:60!important;display:block!important;pointer-events:none!important;
+  border-radius:50%!important;opacity:0;transform:translate(-50%,-50%) scale(.12);
+  background:radial-gradient(ellipse at center,#fff 0 8%,#fffef0 13%,#fff06a 26%,#ffad32 43%,#ff501c 58%,rgba(255,65,15,.38) 68%,transparent 80%);
+  filter:drop-shadow(0 0 16px #fff2a0) drop-shadow(0 0 34px #ff6a19);
+  animation:menuMuzzleFlashV683 .30s ease-out forwards!important;
+}
+@keyframes menuMuzzleFlashV683{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.12)}
+  12%{opacity:1;transform:translate(-50%,-50%) scale(1.52)}
+  48%{opacity:1;transform:translate(-50%,-50%) scale(1.22)}
+  100%{opacity:0;transform:translate(-50%,-50%) scale(.58)}
+}
+@media(orientation:portrait){#home .promo-weapon .menu-muzzle-flash-instance{width:84px!important;height:84px!important}}
+
+
+/* BUILD 0.6.84 — recuo lateral extremo, clarão mais baixo e cápsula em diagonal */
+#home .promo-weapon.menu-shot{animation:menuWeaponRecoilV684 .34s cubic-bezier(.04,.96,.12,1)!important}
+@keyframes menuWeaponRecoilV684{
+  0%{transform:translate3d(0,0,0) rotate(0) scale(1)}
+  7%{transform:translate3d(88px,4px,0) rotate(6deg) scale(1.025)}
+  22%{transform:translate3d(58px,3px,0) rotate(3.8deg) scale(1.012)}
+  48%{transform:translate3d(17px,1px,0) rotate(1deg) scale(1)}
+  100%{transform:translate3d(0,0,0) rotate(0) scale(1)}
+}
+#home .promo-weapon .menu-muzzle-flash-instance{top:13.5%!important}
+#home .promo-weapon::after{top:13.5%!important}
+@keyframes menuCasingFlightV683{
+  0%{opacity:1;transform:translate3d(0,0,0) rotate(0) scale(1)}
+  18%{opacity:1;transform:translate3d(38px,-38px,0) rotate(130deg) scale(1.12)}
+  42%{opacity:1;transform:translate3d(calc(var(--dx)*.52),var(--arc),0) rotate(290deg) scale(1.18)}
+  68%{opacity:1;transform:translate3d(calc(var(--dx)*.82),calc(var(--arc)*.48),0) rotate(470deg) scale(1.12)}
+  100%{opacity:0;transform:translate3d(var(--dx),calc(var(--arc)*.62),0) rotate(690deg) scale(1)}
+}
+
+
+/* BUILD 0.6.85 — fumaça contínua no cano e cápsula com trajetória balística */
+#home .promo-weapon{overflow:visible!important}
+#home .promo-weapon .menu-muzzle-smoke{
+ position:absolute!important;left:40.5%!important;top:13.5%!important;
+ width:18px;height:18px;z-index:55;pointer-events:none;border-radius:50%;
+ opacity:.62;transform:translate(-50%,-50%);
+ background:radial-gradient(circle,#d9e0e4a8 0 12%,#aeb9c080 34%,#8b969c38 58%,transparent 74%);
+ filter:blur(3px);mix-blend-mode:screen;
+ animation:muzzleSmokeDriftV685 1.55s ease-out infinite;
+}
+#home .promo-weapon .menu-muzzle-smoke::before,
+#home .promo-weapon .menu-muzzle-smoke::after{
+ content:"";position:absolute;left:50%;top:50%;width:100%;height:100%;
+ border-radius:50%;background:radial-gradient(circle,#dce2e5a0 0 10%,#aeb9c06b 38%,transparent 72%);
+ filter:blur(4px);animation:muzzleSmokePuffV685 2.1s ease-out infinite;
+}
+#home .promo-weapon .menu-muzzle-smoke::after{animation-delay:-1.05s;transform:scale(.72)}
+@keyframes muzzleSmokeDriftV685{
+ 0%{opacity:.48;transform:translate(-50%,-50%) translate(0,0) scale(.48)}
+ 45%{opacity:.38;transform:translate(-50%,-50%) translate(-8px,-17px) scale(1.15)}
+ 100%{opacity:0;transform:translate(-50%,-50%) translate(-17px,-37px) scale(1.8)}
+}
+@keyframes muzzleSmokePuffV685{
+ 0%{opacity:0;transform:translate(-50%,-50%) scale(.35)}
+ 20%{opacity:.42}
+ 100%{opacity:0;transform:translate(-80%,-190%) scale(2.15)}
+}
+#home .menu-spent-casing{
+ width:13px!important;height:29px!important;
+ animation:menuCasingBallisticV685 .92s cubic-bezier(.16,.68,.28,1) forwards!important;
+ transform-origin:50% 50%;
+}
+@keyframes menuCasingBallisticV685{
+ 0%{opacity:1;transform:translate3d(0,0,0) rotate(0) scale(1)}
+ 10%{opacity:1;transform:translate3d(12px,-24px,0) rotate(calc(var(--spin)*.12)) scale(1.06)}
+ 27%{opacity:1;transform:translate3d(calc(var(--dx)*.34),calc(var(--up)*-1),0) rotate(calc(var(--spin)*.34)) scale(1.08)}
+ 48%{opacity:1;transform:translate3d(calc(var(--dx)*.66),calc(var(--up)*-.72),0) rotate(calc(var(--spin)*.62)) scale(1.03)}
+ 70%{opacity:.92;transform:translate3d(calc(var(--dx)*.88),calc(var(--drop)*-.12),0) rotate(calc(var(--spin)*.86)) scale(.98)}
+ 88%{opacity:.72;transform:translate3d(var(--dx),calc(var(--drop)*.62),0) rotate(calc(var(--spin)*1.04)) scale(.92)}
+ 100%{opacity:0;transform:translate3d(calc(var(--dx)*1.06),var(--drop),0) rotate(var(--spin)) scale(.86)}
+}
+
+
+/* BUILD 0.6.86 — clarão mais baixo, fumaça mais densa e sincronização do menu */
+#home .promo-weapon .menu-muzzle-flash-instance{top:18.5%!important}
+#home .promo-weapon .menu-muzzle-smoke{top:18.5%!important;width:27px;height:27px;opacity:.9;filter:blur(2.4px)}
+#home .promo-weapon .menu-muzzle-smoke::before,
+#home .promo-weapon .menu-muzzle-smoke::after{
+ width:145%;height:145%;
+ background:radial-gradient(circle,#e2e7e9c9 0 13%,#bfc8cbb0 35%,#929da16e 59%,transparent 78%);
+ filter:blur(5px)
+}
+#home .promo-weapon .menu-muzzle-smoke::after{width:175%;height:165%}
+#home .promo-weapon .menu-muzzle-flash-instance{animation-duration:.32s!important}
+#home .promo-weapon.menu-shot{will-change:transform}
+
+
+/* BUILD 0.6.87 — recuo em todo toque, arma acima dos efeitos e cápsula elevada */
+#home .menu-casing-layer{z-index:6!important}
+#home .promo-weapon{position:absolute!important;z-index:20!important;isolation:isolate!important;overflow:visible!important}
+#home .promo-weapon img{position:relative!important;z-index:100!important;display:block}
+#home .promo-weapon .menu-muzzle-smoke{z-index:1!important}
+#home .promo-weapon .menu-muzzle-flash-instance{z-index:2!important}
+#home .promo-weapon::after{z-index:2!important}
+#home .promo-weapon.menu-shot{animation:menuWeaponRecoilV684 .34s cubic-bezier(.04,.96,.12,1)!important}
+
+
+/* BUILD 0.6.89 — movimento mais orgânico e renderização leve no menu */
+#home .promo-weapon{transform-origin:74% 82%;backface-visibility:hidden}
+#home .promo-weapon .menu-muzzle-smoke,
+#home .promo-weapon .menu-muzzle-smoke::before,
+#home .promo-weapon .menu-muzzle-smoke::after{
+ filter:none!important;
+ mix-blend-mode:normal!important;
+ will-change:transform,opacity;
+}
+#home .promo-weapon .menu-muzzle-smoke{opacity:.82!important}
+#home .menu-spent-casing{
+ animation-duration:.98s!important;
+ animation-timing-function:cubic-bezier(.18,.72,.24,1)!important;
+ will-change:transform,opacity;
+ backface-visibility:hidden;
+}
+#home .promo-weapon .menu-muzzle-flash-instance{
+ will-change:transform,opacity;
+ backface-visibility:hidden;
+}
+
+
+/* BUILD 0.6.90 — clarão de disparo em camadas: núcleo quente, chama direcional e faíscas */
+#home .promo-weapon .menu-muzzle-flash-instance{
+ position:absolute!important;left:40.5%!important;top:13.5%!important;
+ width:74px;height:58px;z-index:4!important;pointer-events:none;
+ transform:translate(-50%,-50%);transform-origin:0 50%;
+ animation:menuFireBurstV690 230ms ease-out both;
+}
+#home .promo-weapon .menu-flame-core{
+ position:absolute;left:0;top:50%;width:36px;height:30px;border-radius:50%;
+ transform:translate(-50%,-50%);
+ background:radial-gradient(ellipse,#fff 0 13%,#fffbd0 24%,#ffd45a 43%,#ff8b22 62%,#f34b12aa 76%,transparent 100%);
+}
+#home .promo-weapon .menu-flame-tongue{
+ position:absolute;left:3px;top:50%;width:65px;height:25px;
+ transform:translateY(-50%) skewX(-17deg);
+ clip-path:polygon(0 18%,36% 0,100% 47%,39% 100%,0 78%);
+ background:linear-gradient(90deg,#fffbdc 0%,#ffd15b 22%,#ff8b25 53%,#f34b13 76%,transparent 100%);
+}
+#home .promo-weapon .menu-flame-spark{
+ position:absolute;left:3px;top:50%;width:5px;height:3px;border-radius:50%;
+ background:#fff3a8;box-shadow:0 0 5px 2px #ff9b36a8;
+ animation:menuSparkFlyV690 190ms cubic-bezier(.12,.72,.2,1) var(--spark-delay) both;
+}
+@keyframes menuFireBurstV690{
+ 0%{opacity:0;transform:translate(-50%,-50%) scale(.12)}
+ 13%{opacity:1;transform:translate(-50%,-50%) scale(1.12)}
+ 36%{opacity:1;transform:translate(-50%,-50%) scale(1)}
+ 100%{opacity:0;transform:translate(-50%,-50%) scale(.68)}
+}
+@keyframes menuSparkFlyV690{
+ 0%{opacity:0;transform:translate(0,-50%) scale(.45)}
+ 18%{opacity:1}
+ 100%{opacity:0;transform:translate(var(--spark-x),calc(-50% + var(--spark-y))) scale(.12)}
+}
+ 
+
+/* BUILD 0.6.92 — pequena esfera incandescente com raios curtos de fogo */
+#home .promo-weapon .menu-muzzle-flash-instance{
+ position:absolute!important;left:40.5%!important;top:13.5%!important;
+ width:72px;height:64px;z-index:4!important;pointer-events:none;
+ transform:translate(-50%,-50%);transform-origin:0 50%;
+ animation:menuFireBallBurstV692 205ms ease-out both;
+}
+#home .promo-weapon .menu-flame-ray{
+ position:absolute;left:0;top:50%;width:var(--ray-length);height:var(--ray-width);
+ transform-origin:0 50%;border-radius:55% 10% 55% 10%;
+ transform:rotate(var(--ray-angle)) scaleX(.08);
+ clip-path:polygon(0 35%,24% 8%,55% 27%,100% 50%,61% 72%,25% 94%,7% 63%);
+ background:linear-gradient(90deg,#fff 0%,#fff5bd 18%,#ffd15a 43%,#ff8b27 73%,#f34b13 92%,transparent 100%);
+ animation:menuFlameRayV692 175ms cubic-bezier(.12,.72,.2,1) var(--ray-delay) both;
+}
+#home .promo-weapon .menu-flame-core{
+ position:absolute;left:0;top:50%;width:23px;height:23px;border-radius:50%;
+ transform:translate(-50%,-50%);
+ background:radial-gradient(circle at 48% 48%,#fff 0 18%,#fffbd0 32%,#ffd45a 51%,#ff8b22 70%,#f34b13 82%,transparent 100%);
+ box-shadow:0 0 5px 2px #ffd45a,0 0 11px 4px #ff7b22a8;
+}
+#home .promo-weapon .menu-flame-spark{
+ position:absolute;left:2px;top:50%;width:4px;height:3px;border-radius:50%;
+ background:#fff3a8;box-shadow:0 0 4px 1px #ff9b36a8;
+ animation:menuSparkFlyV690 190ms cubic-bezier(.12,.72,.2,1) var(--spark-delay) both;
+}
+@keyframes menuFireBallBurstV692{
+ 0%{opacity:0;transform:translate(-50%,-50%) scale(.22)}
+ 13%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}
+ 38%{opacity:1;transform:translate(-50%,-50%) scale(1)}
+ 100%{opacity:0;transform:translate(-50%,-50%) scale(.78)}
+}
+@keyframes menuFlameRayV692{
+ 0%{opacity:0;transform:rotate(var(--ray-angle)) scaleX(.08)}
+ 22%{opacity:1;transform:rotate(var(--ray-angle)) scaleX(1)}
+ 100%{opacity:0;transform:rotate(var(--ray-angle)) scaleX(.58)}
+}
+
+
+/* BUILD 0.6.93 — clarão ampliado e animação com prioridade explícita */
+#home .promo-weapon .menu-muzzle-flash-instance{
+ position:absolute!important;left:40.5%!important;top:13.5%!important;
+ width:148px!important;height:132px!important;z-index:999!important;
+ display:block!important;visibility:visible!important;overflow:visible!important;
+ opacity:0;pointer-events:none!important;transform:translate(-50%,-50%) scale(.18);
+ background:radial-gradient(circle at center,#fff 0 8%,#fffde0 15%,#ffe36a 27%,#ff9a2d 44%,#f34b13 61%,#f34b1355 73%,transparent 86%)!important;
+ filter:drop-shadow(0 0 12px #fff3a0) drop-shadow(0 0 26px #ff9b28)!important;
+ animation:menuFireBallBurstV693 330ms ease-out both!important;
+}
+#home .promo-weapon .menu-flame-core{
+ width:42px!important;height:42px!important;
+ background:radial-gradient(circle,#fff 0 20%,#fffbd0 34%,#ffd45a 53%,#ff8b22 73%,#f34b13 86%,transparent 100%)!important;
+ box-shadow:0 0 10px 5px #fff0a0,0 0 24px 10px #ff8b22,0 0 38px 14px #f34b1388!important;
+}
+#home .promo-weapon .menu-flame-ray{
+ width:var(--ray-length)!important;height:var(--ray-width)!important;
+ filter:drop-shadow(0 0 4px #ffb13b)!important;
+ animation:menuFlameRayV693 300ms cubic-bezier(.12,.72,.2,1) var(--ray-delay) both!important;
+}
+#home .promo-weapon .menu-flame-spark{
+ width:6px!important;height:5px!important;
+ box-shadow:0 0 7px 3px #ff9b36!important;
+ animation:menuSparkFlyV693 310ms ease-out var(--spark-delay) both!important;
+}
+@keyframes menuFireBallBurstV693{
+ 0%{opacity:0;transform:translate(-50%,-50%) scale(.28)}
+ 12%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}
+ 45%{opacity:1;transform:translate(-50%,-50%) scale(1)}
+ 100%{opacity:0;transform:translate(-50%,-50%) scale(.78)}
+}
+@keyframes menuFlameRayV693{
+ 0%{opacity:0;transform:rotate(var(--ray-angle)) scaleX(.05)}
+ 18%{opacity:1;transform:rotate(var(--ray-angle)) scaleX(1)}
+ 72%{opacity:.95;transform:rotate(var(--ray-angle)) scaleX(.88)}
+ 100%{opacity:0;transform:rotate(var(--ray-angle)) scaleX(.52)}
+}
+@keyframes menuSparkFlyV693{
+ 0%{opacity:0;transform:translate(0,-50%) scale(.35)}
+ 20%{opacity:1}
+ 100%{opacity:0;transform:translate(var(--spark-x),calc(-50% + var(--spark-y))) scale(.12)}
+}
+@media(orientation:portrait){
+ #home .promo-weapon .menu-muzzle-flash-instance{width:126px!important;height:116px!important}
+ #home .promo-weapon .menu-flame-core{width:38px!important;height:38px!important}
+}
+
+
+/* BUILD 0.6.94 — clarão fora da camada da imagem da arma */
+#home .menu-muzzle-flash-overlay{
+ position:absolute!important;z-index:9999!important;
+ display:block!important;visibility:visible!important;opacity:0;
+ width:148px!important;height:132px!important;
+ margin:0!important;padding:0!important;border:0!important;
+ border-radius:50%!important;overflow:visible!important;
+ pointer-events:none!important;transform:translate(-50%,-50%) scale(.18);
+ background:radial-gradient(circle at center,#fff 0 8%,#fffde0 15%,#ffe36a 27%,#ff9a2d 44%,#f34b13 61%,#f34b1355 73%,transparent 86%)!important;
+ filter:drop-shadow(0 0 12px #fff3a0) drop-shadow(0 0 26px #ff9b28)!important;
+ animation:menuFireBallBurstV693 380ms ease-out both!important;
+}
+#home .menu-muzzle-flash-overlay .menu-flame-ray{z-index:2!important}
+#home .menu-muzzle-flash-overlay .menu-flame-core{z-index:3!important}
+#home .menu-muzzle-flash-overlay .menu-flame-spark{z-index:4!important}
+
+
+/* BUILD 0.6.95 — efeito de disparo substituído por um X de fogo */
+#home .menu-muzzle-flash-overlay{
+ width:148px!important;height:132px!important;
+ border-radius:0!important;background:none!important;
+ filter:none!important;transform:translate(-50%,-50%) scale(.72);
+ animation:menuFireCrossBurstV695 380ms cubic-bezier(.12,.72,.2,1) both!important;
+}
+#home .menu-muzzle-flash-overlay .menu-flame-cross-arm{
+ position:absolute!important;left:50%!important;top:50%!important;
+ display:block!important;width:116px!important;height:18px!important;
+ margin:0!important;padding:0!important;border:0!important;
+ border-radius:50% 12% 50% 12%!important;
+ transform:translate(-50%,-50%) rotate(var(--cross-angle)) scaleX(.08);
+ transform-origin:center!important;
+ clip-path:polygon(0 50%,12% 22%,66% 0,100% 50%,66% 100%,12% 78%)!important;
+ background:linear-gradient(90deg,transparent 0%,#f34b13 9%,#ff8b22 28%,#ffd45a 58%,#fffbd0 76%,#fff 86%,#ffd45a 94%,transparent 100%)!important;
+ box-shadow:0 0 8px 3px #ff8b22,0 0 17px 6px #ff5b1c99!important;
+ filter:drop-shadow(0 0 5px #ffb13b)!important;
+ animation:menuFireCrossArmV695 300ms cubic-bezier(.12,.72,.2,1) both!important;
+}
+#home .menu-muzzle-flash-overlay .menu-flame-cross-arm:nth-child(2){
+ animation-delay:12ms!important;
+}
+@keyframes menuFireCrossBurstV695{
+ 0%{opacity:0;transform:translate(-50%,-50%) scale(.58)}
+ 18%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}
+ 62%{opacity:1;transform:translate(-50%,-50%) scale(1)}
+ 100%{opacity:0;transform:translate(-50%,-50%) scale(.84)}
+}
+@keyframes menuFireCrossArmV695{
+ 0%{transform:translate(-50%,-50%) rotate(var(--cross-angle)) scaleX(.06);opacity:.2}
+ 34%{transform:translate(-50%,-50%) rotate(var(--cross-angle)) scaleX(1.08);opacity:1}
+ 100%{transform:translate(-50%,-50%) rotate(var(--cross-angle)) scaleX(.78);opacity:0}
+}
+
+
+/* BUILD 0.6.96 — X de fogo volumoso com labaredas e fumaça, sem esfera central */
+#home .menu-muzzle-flash-overlay{
+ width:176px!important;height:156px!important;
+ border-radius:0!important;background:none!important;
+ filter:none!important;transform:translate(-50%,-50%) scale(.72);
+ animation:menuFireCrossBurstV696 430ms ease-out both!important;
+}
+#home .menu-muzzle-flash-overlay .menu-flame-cross-arm{
+ position:absolute!important;left:50%!important;top:50%!important;
+ display:block!important;width:150px!important;height:52px!important;
+ margin:0!important;padding:0!important;border:0!important;
+ border-radius:48%!important;overflow:visible!important;
+ transform:translate(-50%,-50%) rotate(var(--cross-angle)) scaleX(.08);
+ transform-origin:center!important;clip-path:none!important;
+ background:
+  radial-gradient(ellipse at 9% 51%,#fff0 0 8%,#b96b3d99 26%,transparent 48%),
+  radial-gradient(ellipse at 25% 45%,#fff7d9 0 13%,#ffe0a0 27%,#b66a3caa 54%,transparent 76%),
+  radial-gradient(ellipse at 45% 55%,#fff 0 16%,#fff4cf 32%,#e8a46b 56%,#9d6148aa 74%,transparent 88%),
+  radial-gradient(ellipse at 67% 43%,#fff9e8 0 13%,#ffd69a 29%,#b87950aa 55%,transparent 78%),
+  radial-gradient(ellipse at 91% 52%,#ffe7bd 0 8%,#a96b4b99 35%,transparent 62%)!important;
+ box-shadow:0 0 8px 3px #ffce8a88,0 0 18px 8px #b96b3d66!important;
+ filter:blur(2.2px) drop-shadow(0 0 5px #ffcf9a)!important;
+ animation:menuFireCrossArmV696 360ms cubic-bezier(.12,.72,.2,1) both!important;
+}
+#home .menu-muzzle-flash-overlay .menu-flame-cross-arm::before,
+#home .menu-muzzle-flash-overlay .menu-flame-cross-arm::after{
+ content:"";position:absolute;display:block;top:50%;
+ width:56px;height:50px;border-radius:48%;
+ background:
+  radial-gradient(ellipse,#fff 0 12%,#fff0d0 29%,#e8a46b 48%,#9d6148aa 68%,transparent 82%);
+ filter:blur(3px);
+}
+#home .menu-muzzle-flash-overlay .menu-flame-cross-arm::before{left:4%;transform:translateY(-62%) rotate(-22deg) scale(.92,1.12)}
+#home .menu-muzzle-flash-overlay .menu-flame-cross-arm::after{right:2%;transform:translateY(-38%) rotate(20deg) scale(1.05,.94)}
+#home .menu-muzzle-flash-overlay .menu-flame-cross-arm:nth-child(2){animation-delay:10ms!important}
+@keyframes menuFireCrossBurstV696{
+ 0%{opacity:0;transform:translate(-50%,-50%) scale(.55)}
+ 22%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}
+ 58%{opacity:.96;transform:translate(-50%,-50%) scale(1)}
+ 100%{opacity:0;transform:translate(-50%,-50%) scale(.9)}
+}
+@keyframes menuFireCrossArmV696{
+ 0%{transform:translate(-50%,-50%) rotate(var(--cross-angle)) scaleX(.05);opacity:.1}
+ 32%{transform:translate(-50%,-50%) rotate(var(--cross-angle)) scaleX(1.08);opacity:1}
+ 100%{transform:translate(-50%,-50%) rotate(var(--cross-angle)) scaleX(.82);opacity:0}
+}
+@media(orientation:portrait){
+ #home .menu-muzzle-flash-overlay{width:158px!important;height:146px!important}
+ #home .menu-muzzle-flash-overlay .menu-flame-cross-arm{width:136px!important;height:48px!important}
+}
+
+
+/* BUILD 0.6.97 — X de fogo mais nítido, largo e reconhecível em cada disparo */
+#home .menu-muzzle-flash-overlay{
+ width:190px!important;height:174px!important;background:none!important;
+ border-radius:0!important;filter:none!important;overflow:visible!important;
+ transform:translate(-50%,-50%) scale(.72);
+ animation:menuFireCrossBurstV697 390ms cubic-bezier(.12,.72,.2,1) both!important;
+}
+#home .menu-muzzle-flash-overlay .menu-flame-cross-arm{
+ position:absolute!important;left:50%!important;top:50%!important;
+ display:block!important;width:166px!important;height:48px!important;
+ margin:0!important;padding:0!important;border:0!important;
+ border-radius:0!important;overflow:visible!important;
+ transform:translate(-50%,-50%) rotate(var(--cross-angle)) scaleX(.04);
+ transform-origin:center!important;
+ clip-path:polygon(0 50%,8% 34%,18% 39%,29% 15%,42% 29%,50% 0,59% 27%,73% 12%,83% 38%,94% 30%,100% 50%,92% 66%,80% 62%,69% 88%,57% 72%,49% 100%,39% 73%,25% 87%,17% 61%,7% 68%)!important;
+ background:
+  radial-gradient(ellipse at 50% 50%,#fff 0 9%,#fffbdc 17%,#ffe08a 29%,transparent 48%),
+  linear-gradient(90deg,transparent 0%,#a94a22 5%,#f16a24 15%,#ffad42 30%,#fff0b5 46%,#fff 50%,#fff0b5 55%,#ffad42 70%,#f16a24 86%,#a94a22 96%,transparent 100%)!important;
+ box-shadow:0 0 5px 2px #ffb34e,0 0 13px 5px #ff762cbb!important;
+ filter:drop-shadow(0 0 3px #ffb85c)!important;
+ animation:menuFireCrossArmV697 330ms cubic-bezier(.12,.72,.2,1) var(--cross-delay) both!important;
+}
+#home .menu-muzzle-flash-overlay .menu-flame-cross-arm::before,
+#home .menu-muzzle-flash-overlay .menu-flame-cross-arm::after{
+ content:"";position:absolute;display:block;top:50%;height:100%;
+ width:48%;pointer-events:none;
+ clip-path:polygon(0 50%,14% 30%,29% 43%,46% 0,57% 35%,74% 18%,86% 43%,100% 50%,85% 61%,71% 88%,55% 64%,43% 100%,28% 61%,12% 72%)!important;
+ background:linear-gradient(90deg,transparent,#ff8a2c 18%,#ffd36a 48%,#fff5d6 68%,#ff9b31 88%,transparent)!important;
+ filter:drop-shadow(0 0 5px #ff8c32);
+}
+#home .menu-muzzle-flash-overlay .menu-flame-cross-arm::before{left:0;transform:translateY(-50%) rotate(-5deg)}
+#home .menu-muzzle-flash-overlay .menu-flame-cross-arm::after{right:0;transform:translateY(-50%) rotate(5deg)}
+#home .menu-muzzle-flash-overlay .menu-flame-cross-arm:nth-child(2){animation-delay:18ms!important}
+@keyframes menuFireCrossBurstV697{
+ 0%{opacity:0;transform:translate(-50%,-50%) scale(.66)}
+ 16%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}
+ 64%{opacity:1;transform:translate(-50%,-50%) scale(1)}
+ 100%{opacity:0;transform:translate(-50%,-50%) scale(.94)}
+}
+@keyframes menuFireCrossArmV697{
+ 0%{transform:translate(-50%,-50%) rotate(var(--cross-angle)) scaleX(.04);opacity:.15}
+ 28%{transform:translate(-50%,-50%) rotate(var(--cross-angle)) scaleX(1.06);opacity:1}
+ 100%{transform:translate(-50%,-50%) rotate(var(--cross-angle)) scaleX(.94);opacity:0}
+}
+@media(orientation:portrait){
+ #home .menu-muzzle-flash-overlay{width:172px!important;height:158px!important}
+ #home .menu-muzzle-flash-overlay .menu-flame-cross-arm{width:150px!important;height:44px!important}
+}
+
+
+/* BUILD 0.6.98 — X de fogo mais opaco e intenso, ligeiramente mais baixo */
+#home .menu-muzzle-flash-overlay{
+ animation:menuFireCrossBurstV698 390ms cubic-bezier(.12,.72,.2,1) both!important;
+}
+#home .menu-muzzle-flash-overlay .menu-flame-cross-arm{
+ background:
+  radial-gradient(ellipse at 50% 50%,#fff 0 16%,#fffef0 29%,#ffe49b 43%,transparent 58%),
+  linear-gradient(90deg,#a93b16 0%,#f15a1b 9%,#ff8b24 23%,#ffc45b 36%,#fff0bd 46%,#fff 50%,#fff0bd 54%,#ffc45b 64%,#ff8b24 77%,#f15a1b 91%,#a93b16 100%)!important;
+ box-shadow:0 0 8px 3px #ffcf70,0 0 20px 9px #ff762ce0,0 0 30px 12px #e95b2866!important;
+ filter:drop-shadow(0 0 5px #fff0b8) drop-shadow(0 0 9px #ff8b32)!important;
+}
+#home .menu-muzzle-flash-overlay .menu-flame-cross-arm::before,
+#home .menu-muzzle-flash-overlay .menu-flame-cross-arm::after{
+ background:linear-gradient(90deg,#e85b1d 0%,#ff9b32 22%,#ffd77a 48%,#fff8df 66%,#ffb34b 84%,#e85b1d 100%)!important;
+ filter:drop-shadow(0 0 7px #ff9d3d) drop-shadow(0 0 4px #fff0b8)!important;
+}
+@keyframes menuFireCrossBurstV698{
+ 0%{opacity:0;transform:translate(-50%,-50%) scale(.7)}
+ 14%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}
+ 68%{opacity:1;transform:translate(-50%,-50%) scale(1.02)}
+ 100%{opacity:0;transform:translate(-50%,-50%) scale(.96)}
+}
+
+
+/* BUILD 0.6.99 — fogo mais realista, luminoso e legível; X recriado em cada disparo */
+#home .menu-muzzle-flash-overlay{
+ width:218px!important;height:198px!important;
+ display:block!important;visibility:visible!important;opacity:0;
+ overflow:visible!important;pointer-events:none!important;
+ mix-blend-mode:screen!important;isolation:isolate!important;
+ animation:menuFireCrossBurstV699 470ms cubic-bezier(.12,.72,.2,1) both!important;
+}
+#home .menu-muzzle-flash-overlay .menu-flame-cross-arm{
+ width:190px!important;height:62px!important;
+ opacity:1!important;overflow:visible!important;
+ clip-path:polygon(0 50%,5% 42%,12% 30%,18% 37%,25% 13%,32% 31%,39% 20%,46% 4%,51% 25%,58% 9%,64% 29%,72% 15%,78% 37%,87% 26%,94% 43%,100% 50%,94% 58%,86% 75%,78% 63%,70% 91%,62% 69%,54% 96%,48% 73%,40% 90%,33% 66%,25% 84%,18% 62%,10% 72%,5% 58%)!important;
+ background:
+  radial-gradient(ellipse at 50% 50%,#fff 0 13%,#fffef2 22%,#fff0b4 34%,#ffbd54 48%,transparent 65%),
+  radial-gradient(ellipse at 17% 50%,#fff8df 0 9%,#ffd18a 23%,transparent 48%),
+  radial-gradient(ellipse at 83% 50%,#fff5d5 0 8%,#ffb34f 24%,transparent 48%),
+  linear-gradient(90deg,#bd421b 0%,#f45b1b 8%,#ff9b2e 20%,#ffd06c 34%,#fff0c4 45%,#fff 50%,#fff0c4 55%,#ffd06c 66%,#ff9b2e 80%,#f45b1b 92%,#bd421b 100%)!important;
+ box-shadow:0 0 9px 4px #ffd27b,0 0 22px 10px #ff8a36e8,0 0 38px 14px #f05a2877!important;
+ filter:drop-shadow(0 0 5px #fff0bf) drop-shadow(0 0 11px #ff8a32)!important;
+ animation:menuFireCrossArmV699 390ms cubic-bezier(.12,.72,.2,1) var(--cross-delay) both!important;
+}
+#home .menu-muzzle-flash-overlay .menu-flame-cross-arm::before,
+#home .menu-muzzle-flash-overlay .menu-flame-cross-arm::after{
+ content:"";position:absolute;display:block;top:50%;
+ width:54%;height:118%;pointer-events:none;
+ clip-path:polygon(0 50%,10% 35%,22% 40%,34% 12%,47% 28%,56% 0,66% 30%,79% 13%,90% 39%,100% 50%,88% 62%,76% 88%,64% 68%,53% 100%,41% 70%,28% 88%,17% 62%,7% 68%)!important;
+ background:
+  radial-gradient(ellipse,#fff 0 10%,#fff2cf 28%,#ffb94e 52%,#e65a20 72%,transparent 88%)!important;
+ filter:drop-shadow(0 0 7px #ffc36a) drop-shadow(0 0 13px #ff7c2d)!important;
+}
+#home .menu-muzzle-flash-overlay .menu-flame-cross-arm::before{left:0;transform:translateY(-50%) rotate(-8deg)}
+#home .menu-muzzle-flash-overlay .menu-flame-cross-arm::after{right:0;transform:translateY(-50%) rotate(8deg)}
+@keyframes menuFireCrossBurstV699{
+ 0%{opacity:0;transform:translate(-50%,-50%) scale(.62)}
+ 12%{opacity:1;transform:translate(-50%,-50%) scale(1.12)}
+ 74%{opacity:1;transform:translate(-50%,-50%) scale(1.04)}
+ 100%{opacity:0;transform:translate(-50%,-50%) scale(.98)}
+}
+@keyframes menuFireCrossArmV699{
+ 0%{transform:translate(-50%,-50%) rotate(var(--cross-angle)) scaleX(.03);opacity:.2}
+ 24%{transform:translate(-50%,-50%) rotate(var(--cross-angle)) scaleX(1.08);opacity:1}
+ 72%{transform:translate(-50%,-50%) rotate(var(--cross-angle)) scaleX(1.02);opacity:1}
+ 100%{transform:translate(-50%,-50%) rotate(var(--cross-angle)) scaleX(.96);opacity:0}
+}
+@media(orientation:portrait){
+ #home .menu-muzzle-flash-overlay{width:194px!important;height:178px!important}
+ #home .menu-muzzle-flash-overlay .menu-flame-cross-arm{width:170px!important;height:56px!important}
+}
+
+
+/* BUILD 0.6.100 — menu reutiliza o clarão original da arma na tela de jogo */
+#home .menu-muzzle-flash-overlay.menu-game-shot-flash{
+ position:absolute!important;left:auto;top:auto;
+ width:178px!important;height:178px!important;
+ border-radius:50%!important;display:block!important;
+ background:radial-gradient(ellipse at 50% 50%,#fff 0 4%,#fffde8 8%,#ffe38a 14%,#ffb12e 24%,#ff641bdc 39%,#e8320870 55%,transparent 73%)!important;
+ filter:drop-shadow(0 0 11px #fff4b8) drop-shadow(0 0 27px #ff7417)!important;
+ mix-blend-mode:screen!important;pointer-events:none!important;
+ transform:translate(-50%,-50%) scale(.12);
+ animation:menuGameShotFlashV06100 .17s ease-out both!important;
+}
+#home .menu-muzzle-flash-overlay.menu-game-shot-flash::before{
+ content:"";position:absolute;inset:4%!important;border-radius:50%;
+ background:radial-gradient(ellipse at 50% 50%,#fff 0 7%,#fff2ae 15%,#ffc04d 24%,#ff731dcc 43%,transparent 72%)!important;
+ transform:scaleX(1.28) rotate(-10deg)!important;filter:blur(1.5px)!important;
+}
+#home .menu-muzzle-flash-overlay.menu-game-shot-flash::after{
+ content:"";position:absolute;inset:-20% -20%!important;border-radius:0!important;
+ background:conic-gradient(from 7deg at 50% 50%,transparent 0deg 8deg,#ffb52c 9deg 11deg,transparent 13deg 35deg,#fff0a4 36deg 38deg,transparent 40deg 79deg,#ff8a1c 80deg 83deg,transparent 85deg 123deg,#ffe9a0 124deg 127deg,transparent 129deg 169deg,#ff9b22 170deg 173deg,transparent 175deg 215deg,#fff0a4 216deg 219deg,transparent 221deg 259deg,#ff8a1c 260deg 263deg,transparent 265deg 305deg,#ffe9a0 306deg 309deg,transparent 311deg 359deg)!important;
+ clip-path:polygon(50% 0,56% 34%,78% 5%,68% 39%,100% 28%,73% 51%,98% 75%,63% 65%,70% 100%,49% 70%,28% 100%,37% 65%,0 76%,27% 50%,0 27%,37% 38%,23% 4%,47% 33%)!important;
+ filter:blur(1px) drop-shadow(0 0 7px #ffad35)!important;transform:scale(1.18) rotate(8deg)!important;
+}
+@keyframes menuGameShotFlashV06100{
+ 0%{opacity:0;transform:translate(-50%,-50%) scale(.12)}
+ 12%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}
+ 35%{opacity:1;transform:translate(-50%,-50%) scale(1.26)}
+ 100%{opacity:0;transform:translate(-50%,-50%) scale(.58)}
+}
+
+
+/* BUILD 0.6.101 — menu sem disparos; somente idle suave, fumaça e fundo animado */
+#home .menu-muzzle-flash,
+#home .menu-muzzle-flash-instance,
+#home .menu-muzzle-flash-overlay,
+#home .menu-casing-layer,
+#home .menu-spent-casing{display:none!important;animation:none!important}
+#home .promo-weapon{animation:weaponIdleMenuV06101 6.8s ease-in-out infinite!important;transform-origin:70% 82%!important;will-change:transform}
+#home .promo-weapon .menu-muzzle-smoke{display:block!important;opacity:.46!important;animation:muzzleSmokeDriftV685 2.2s ease-out infinite!important}
+#home .promo-weapon .menu-muzzle-smoke::before{animation-duration:2.7s!important}
+#home .promo-weapon .menu-muzzle-smoke::after{animation-duration:3.1s!important;animation-delay:-1.55s!important}
+#home~.backdrop{animation:arenaBackgroundIdleV06101 42s ease-in-out infinite alternate!important}
+.backdrop{animation:arenaBackgroundIdleV06101 42s ease-in-out infinite alternate!important;transform-origin:center center;will-change:transform}
+@keyframes weaponIdleMenuV06101{
+ 0%,100%{transform:translate3d(0,0,0) rotate(0deg)}
+ 28%{transform:translate3d(-2px,-3px,0) rotate(-.14deg)}
+ 58%{transform:translate3d(2px,1px,0) rotate(.12deg)}
+ 82%{transform:translate3d(1px,-1px,0) rotate(.04deg)}
+}
+@keyframes arenaBackgroundIdleV06101{
+ 0%{transform:scale(1.025) translate3d(0,0,0)}
+ 50%{transform:scale(1.055) translate3d(-.35%,.18%,0)}
+ 100%{transform:scale(1.075) translate3d(.25%,-.15%,0)}
+}
+@media(prefers-reduced-motion:reduce){
+ #home .promo-weapon,.backdrop{animation:none!important}
+}
+
+
+/* BUILD 0.6.102 — bloqueio definitivo de qualquer disparo residual no menu */
+#home .promo-weapon.menu-shot,
+#home .promo-weapon.menu-muzzle-blast{
+ animation:weaponIdleMenuV06101 6.8s ease-in-out infinite!important;
+}
+#home .promo-weapon::after,
+#home .promo-weapon::before{
+ content:none!important;
+ display:none!important;
+ animation:none!important;
+ opacity:0!important;
+}
+#home .menu-muzzle-flash,
+#home .menu-muzzle-flash-instance,
+#home .menu-muzzle-flash-overlay,
+#home .menu-game-shot-flash,
+#home .menu-casing-layer,
+#home .menu-spent-casing{
+ display:none!important;
+ visibility:hidden!important;
+ opacity:0!important;
+ animation:none!important;
+}
+#home .promo-weapon .menu-muzzle-smoke{display:block!important}
+
+
+/* BUILD 0.6.103 — movimento independente e discreto da imagem da arma no menu */
+#home .promo-weapon img{
+ animation:menuWeaponImageDriftV06103 9.4s ease-in-out infinite!important;
+ transform-origin:68% 78%!important;
+ will-change:transform;
+}
+@keyframes menuWeaponImageDriftV06103{
+ 0%,100%{transform:translate3d(0,0,0) rotate(0deg) scale(1)}
+ 24%{transform:translate3d(1px,-1px,0) rotate(.10deg) scale(1.002)}
+ 52%{transform:translate3d(-1px,1px,0) rotate(-.08deg) scale(1.004)}
+ 78%{transform:translate3d(1px,0,0) rotate(.06deg) scale(1.002)}
+}
+@media(prefers-reduced-motion:reduce){
+ #home .promo-weapon img{animation:none!important}
+}
+
+
+/* BUILD 0.6.104 — movimento perceptível e independente da imagem de fundo */
+.backdrop{
+ animation:menuBackgroundDriftV06104 34s ease-in-out infinite alternate!important;
+ transform-origin:50% 50%!important;
+ will-change:transform;
+}
+@keyframes menuBackgroundDriftV06104{
+ 0%{transform:scale(1.035) translate3d(-.45%,.25%,0)}
+ 50%{transform:scale(1.075) translate3d(.35%,-.2%,0)}
+ 100%{transform:scale(1.11) translate3d(-.25%,-.35%,0)}
+}
+/* O fundo mantém seu movimento mesmo quando o sistema reduz outras animações */
+@media(prefers-reduced-motion:reduce){
+ .backdrop{animation:menuBackgroundDriftV06104 34s ease-in-out infinite alternate!important}
+}
+
+
+/* BUILD 0.6.105 — deslocamento real por background-position.
+   Não usa transform, pois uma regra histórica aplica transform:none!important. */
+.backdrop{
+ background-size:116% 116%!important;
+ background-position:42% 48%!important;
+ animation:menuBackgroundPositionV06105 18s ease-in-out infinite alternate!important;
+ will-change:background-position;
+}
+@keyframes menuBackgroundPositionV06105{
+ 0%{background-position:42% 48%}
+ 50%{background-position:58% 54%}
+ 100%{background-position:46% 44%}
+}
+@media(prefers-reduced-motion:reduce){
+ .backdrop{animation:menuBackgroundPositionV06105 18s ease-in-out infinite alternate!important}
+}
+
+
+/* BUILD 0.6.107 — animação direta da imagem original do fundo.
+   Sem :has(), sem múltiplas URLs sobrepostas e sem depender do .backdrop antigo. */
+.backdrop{background:transparent!important;animation:none!important}
+.menu-background-motion{
+ position:fixed!important;inset:-8%!important;z-index:0!important;pointer-events:none!important;
+ background-color:#081018!important;
+ background-image:url('https://warrock2.com.tr/assets/images/thumb3.jpg');
+ background-position:center center!important;background-size:cover!important;background-repeat:no-repeat!important;
+ transform-origin:50% 50%!important;
+ will-change:transform;
+ animation:menuBackgroundLayerV06110 10s ease-in-out infinite alternate!important;
+}
+@keyframes menuBackgroundLayerV06107{
+ 0%{transform:translate3d(-2.2%,1.2%,0) scale(1.10)}
+ 50%{transform:translate3d(1.8%,-1.1%,0) scale(1.16)}
+ 100%{transform:translate3d(-1.4%,-1.8%,0) scale(1.12)}
+}
+@media(orientation:portrait){
+ .menu-background-motion{background-position:58% center!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .menu-background-motion{animation:menuBackgroundLayerV06107 10s ease-in-out infinite alternate!important}
+}
+
+
+/* BUILD 0.6.108 — hierarquia visual da partida: mensagens > arma > cápsulas. */
+body.training-active .training-toast{
+ z-index:20!important;
+}
+body.training-active .training-weapon{
+ z-index:10!important;
+}
+body.training-active .casing-layer,
+body.training-active .spent-casing{
+ z-index:8!important;
+}
+
+
+/* BUILD 0.6.109 — alternância suave de fundos e camadas explícitas do HUD. */
+.menu-background-motion,
+.menu-background-motion-next{
+ position:fixed!important;inset:-8%!important;z-index:0!important;pointer-events:none!important;
+ background-color:#081018!important;background-position:center center!important;
+ background-size:cover!important;background-repeat:no-repeat!important;
+ transform-origin:50% 50%;will-change:transform,opacity;
+ animation:menuBackgroundLayerV06107 10s ease-in-out infinite alternate!important;
+ transition:opacity 1800ms ease-in-out!important;
+}
+.menu-background-motion{background-image:url('https://warrock2.com.tr/assets/images/thumb3.jpg');opacity:1}
+.menu-background-motion-next{background-image:url('./warzone-bg.webp');opacity:0}
+@media(orientation:portrait){
+ .menu-background-motion,.menu-background-motion-next{background-position:58% center!important}
+}
+/* Ordem real dentro da tela de treino: avisos > arma > cápsulas. */
+#training #trainingToast{
+ position:absolute!important;z-index:1000!important;
+}
+#training #trainingWeapon{
+ position:absolute!important;z-index:100!important;
+}
+#training #casingLayer{
+ position:absolute!important;z-index:50!important;
+}
+#training #casingLayer .spent-casing{z-index:auto!important}
+
+
+/* BUILD 0.6.110 — movimento do fundo sem transform estático bloqueando os keyframes. */
+@keyframes menuBackgroundLayerV06110{
+ 0%{transform:translate3d(-2.8%,1.4%,0) scale(1.10)}
+ 50%{transform:translate3d(2.4%,-1.5%,0) scale(1.17)}
+ 100%{transform:translate3d(-1.8%,-2.1%,0) scale(1.12)}
+}
+.menu-background-motion,.menu-background-motion-next{
+ animation:menuBackgroundLayerV06110 10s ease-in-out infinite alternate!important;
+}
+
+
+/* BUILD 0.6.111 — movimento pertence ao palco, não à imagem carregada. */
+.menu-background-stage{
+ position:fixed!important;inset:-8%!important;z-index:0!important;
+ overflow:hidden!important;pointer-events:none!important;
+ transform-origin:50% 50%!important;will-change:transform!important;
+ animation:menuBackgroundStageV06111 10s ease-in-out infinite alternate!important;
+}
+.menu-background-stage .menu-background-motion,
+.menu-background-stage .menu-background-motion-next{
+ position:absolute!important;inset:0!important;
+ width:100%!important;height:100%!important;
+ background-color:#081018!important;background-position:center center!important;
+ background-size:cover!important;background-repeat:no-repeat!important;
+ transform:none!important;animation:none!important;
+ transition:opacity 1800ms ease-in-out!important;
+ will-change:opacity!important;
+}
+.menu-background-stage .menu-background-motion{opacity:1}
+.menu-background-stage .menu-background-motion-next{opacity:0}
+@keyframes menuBackgroundStageV06111{
+ 0%{transform:translate3d(-2.8%,1.4%,0) scale(1.10)}
+ 50%{transform:translate3d(2.4%,-1.5%,0) scale(1.17)}
+ 100%{transform:translate3d(-1.8%,-2.1%,0) scale(1.12)}
+}
+@media(orientation:portrait){
+ .menu-background-stage .menu-background-motion,
+ .menu-background-stage .menu-background-motion-next{background-position:58% center!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .menu-background-stage{animation:menuBackgroundStageV06111 10s ease-in-out infinite alternate!important}
+}
+
+
+/* BUILD 0.6.112 — reserva local para ambas as camadas durante o carregamento. */
+.menu-background-stage .menu-background-motion,
+.menu-background-stage .menu-background-motion-next{
+ background-image:url('./warzone-bg.webp');
+ background-color:#081018;
+}
+
+
+/* BUILD 0.6.114 — deslocamento lento e discreto do palco de fundo. */
+.menu-background-stage{
+ animation:menuBackgroundStageSmoothV06114 24s ease-in-out infinite alternate!important;
+}
+.menu-background-stage .menu-background-motion,
+.menu-background-stage .menu-background-motion-next{
+ transition:opacity 2500ms ease-in-out!important;
+}
+@keyframes menuBackgroundStageSmoothV06114{
+ 0%{transform:translate3d(-1.1%,.45%,0) scale(1.08)}
+ 50%{transform:translate3d(.75%,-.4%,0) scale(1.10)}
+ 100%{transform:translate3d(-.65%,-.75%,0) scale(1.12)}
+}
+
+
+
+/* BUILD 0.6.119 — painel do OPERADOR IA no menu inicial. */
+.operator-ai-panel{position:fixed;right:22px;bottom:26px;z-index:80;width:min(340px,calc(100vw - 28px));padding:15px 16px;background:rgba(7,13,19,.91);border:1px solid rgba(89,190,255,.38);border-radius:13px;box-shadow:0 14px 48px #0009;backdrop-filter:blur(14px);color:#eaf5ff}
+.operator-ai-head{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+.operator-ai-avatar{width:35px;height:35px;display:grid;place-items:center;border:1px solid #56b9e9;border-radius:50%;color:#8edcff;font-weight:900;font-size:12px;box-shadow:0 0 18px #269bd744}
+.operator-ai-heading{flex:1;min-width:0}.operator-ai-heading b{display:block;font-size:12px;letter-spacing:1.5px}.operator-ai-heading small{display:block;margin-top:3px;color:#82a3b8;font-size:9px;letter-spacing:1px}
+.operator-ai-state{font-size:9px;letter-spacing:1px;color:#8edcff;white-space:nowrap}
+.operator-ai-message{min-height:38px;margin:8px 0 12px;color:#e8f2f8;font-size:13px;line-height:1.45}
+.operator-ai-actions{display:flex;gap:8px}
+.operator-ai-actions button{flex:1;min-height:38px;border:1px solid #397b9e;border-radius:7px;background:#102b3a;color:#dff5ff;font-weight:800;font-size:10px;letter-spacing:.8px}
+.operator-ai-actions button.primary{background:#1479a6;border-color:#48bce9;color:white}
+.operator-ai-actions button:disabled{opacity:.5}
+.operator-ai-disclaimer{display:block;margin-top:9px;color:#7891a1;font-size:9px;line-height:1.35}
+@media(max-width:700px){.operator-ai-panel{right:12px;bottom:12px;width:min(310px,calc(100vw - 24px));padding:12px}.operator-ai-message{font-size:12px;min-height:32px}}
+
+
+/* BUILD 0.6.120 — garantir painel do Operador visível no palco do menu. */
+#home.active .operator-ai-panel{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ position:absolute!important;right:clamp(12px,2.2vw,30px)!important;bottom:clamp(14px,2.5vh,28px)!important;
+ z-index:9999!important;width:min(340px,calc(100% - 24px))!important;
+ max-height:42vh;overflow:auto;pointer-events:auto!important;
+}
+@media(max-width:760px){
+ #home.active .operator-ai-panel{right:10px!important;bottom:10px!important;width:min(300px,calc(100% - 20px))!important;max-height:38vh;padding:11px!important}
+}
+
+/* BUILD 0.6.124 — HUD e botão de desarme legíveis em telas móveis */
+.bomb-mission-hud{z-index:30;top:clamp(62px,10vh,88px);min-width:min(340px,90vw);padding:10px 12px;background:#06131df2;border:1px solid #63eaffaa;box-shadow:0 5px 20px #0008}
+.bomb-mission-hud #bombTimer{font:900 clamp(21px,4vw,30px) 'Barlow Condensed';letter-spacing:2px;color:#fff;text-shadow:0 0 12px #58dfff;font-variant-numeric:tabular-nums}
+.disarm-control{z-index:60;left:50%;bottom:max(24px,env(safe-area-inset-bottom));min-width:190px;min-height:58px;justify-content:center;border:2px solid #8ff2ff;background:#052331f5;box-shadow:0 0 24px #36dfff88;touch-action:none;user-select:none}
+.disarm-control[hidden]{display:none!important}
+.disarm-control b{font-size:15px;letter-spacing:1.4px}
+
+/* BUILD 0.6.124 — botão de desarme permanece visível, bloqueado até detectar a bomba */
+.disarm-control:disabled{opacity:.48;filter:grayscale(.65);box-shadow:none;cursor:not-allowed}
+.disarm-control:not(:disabled){opacity:1;filter:none}
+
+
+/* BUILD 0.6.125 — botão contextual fora da silhueta da arma */
+.disarm-control{z-index:80;left:clamp(105px,24vw,300px);right:auto;bottom:clamp(28px,8vh,76px);transform:none;min-width:176px}
+.disarm-control[hidden]{display:none!important}
+.training-weapon{z-index:2}
+
+
+/* BUILD 0.6.126 — câmera apenas visual; toque pertence aos controles */
+#trainingCamera{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;pointer-events:none;touch-action:none}
+#training .disarm-control{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:none;overscroll-behavior:contain}
+
+
+/* BUILD 0.6.128 — controles claros e arma fora da área de toque */
+#training .training-weapon{left:auto!important;right:17vw!important;bottom:-5vh!important;height:64vh!important;width:auto!important;max-width:38vw!important;max-height:none!important;transform:none!important;z-index:2!important;pointer-events:none}
+#training .training-controls{z-index:65!important}
+#training .disarm-control{z-index:70!important;left:clamp(14px,3vw,42px)!important;right:auto!important;bottom:clamp(108px,17vh,148px)!important;transform:none!important;width:min(210px,36vw)!important;min-width:150px!important;min-height:62px!important;padding:12px 16px!important;border-radius:12px!important;background:linear-gradient(145deg,#063c4cfa,#04151ff5)!important;border:2px solid #8ff2ff!important;box-shadow:0 0 22px #36dfff66!important}
+#training .disarm-control b{font-size:clamp(13px,2vw,17px)!important;letter-spacing:1.2px!important}
+#training .bomb-object-outline{z-index:12!important;border-width:3px!important}
+#training .bomb-object-outline span{font-size:12px!important;padding:5px 8px!important}
+@media(max-width:760px){#training .training-weapon{right:18vw!important;height:54vh!important;max-width:34vw!important}#training .disarm-control{bottom:clamp(100px,16vh,132px)!important;width:min(185px,34vw)!important;min-width:138px!important}}
+
+
+/* BUILD 0.6.129 — posição original da arma somente na Sala de Teste */
+body:not(.bomb-mode-active) #training .training-weapon{left:auto!important;right:-10vw!important;bottom:-4vh!important;height:min(82vh,740px)!important;width:auto!important;max-width:62vw!important;max-height:none!important;object-fit:contain!important;transform:none!important;transform-origin:70% 92%!important;z-index:10!important;pointer-events:none}
+@media(orientation:portrait){body:not(.bomb-mode-active) #training .training-weapon{height:52vh!important;max-width:78vw!important;right:4vw!important;bottom:0!important}}
+@media(max-height:440px) and (orientation:landscape){body:not(.bomb-mode-active) #training .training-weapon{height:86vh!important;max-width:60vw!important;right:10vw!important;bottom:-4vh!important}}
+
+
+/* BUILD 0.6.130 — arma da Sala de Teste ancorada novamente no canto inferior direito */
+@media(orientation:landscape){body:not(.bomb-mode-active) #training .training-weapon{right:2vw!important;bottom:-4vh!important}}
+
+/* BUILD 0.6.131 — desloca a arma mais para a esquerda na Sala de Teste */
+@media(orientation:landscape){body:not(.bomb-mode-active) #training .training-weapon{right:2vw!important}}
+
+
+/* BUILD 0.6.132 — centraliza horizontalmente a arma somente na Sala de Teste */
+body:not(.bomb-mode-active) #training .training-weapon{left:50%!important;right:auto!important;transform:translateX(-50%)!important;}
+
+
+/* BUILD 0.6.133 — clarão do disparo ligeiramente à direita e abaixo na Sala de Teste */
+body.training-active:not(.bomb-mode-active) .shot-flash{left:49.5%!important;bottom:35vh!important;}
+
+
+/* BUILD 0.6.134 — pequeno ajuste do clarão: mais à direita e mais abaixo na Sala de Teste */
+body.training-active:not(.bomb-mode-active) .shot-flash{left:51%!important;bottom:33vh!important;}
+
+
+/* BUILD 0.6.140 — aumenta mais o clarão mantendo sua posição na Sala de Teste */
+body.training-active:not(.bomb-mode-active) .shot-flash{left:48.5%!important;bottom:32vh!important;width:216px!important;height:216px!important;}
+
+
+/* BUILD 0.6.141 — raios maiores que a bola de fogo, com silhuetas variáveis por disparo */
+body.training-active .shot-flash:after{transition:none!important;}
