@@ -1790,7 +1790,3 @@ body.training-active .spent-casing{
  100%{transform:translate3d(-.65%,-.75%,0) scale(1.12)}
 }
 
-
-/* BUILD 0.6.118 — as imagens do slideshow são controladas pelo JavaScript. */
-.menu-background-stage .menu-background-motion,
-.menu-background-stage .menu-background-motion-next{background-image:none!important;}
