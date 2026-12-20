@@ -1682,3 +1682,16 @@ body.training-active .spent-casing{z-index:11!important}
 @media(prefers-reduced-motion:reduce){
  .menu-background-motion{animation:menuBackgroundLayerV06107 10s ease-in-out infinite alternate!important}
 }
+
+
+/* BUILD 0.6.108 — hierarquia visual da partida: mensagens > arma > cápsulas. */
+body.training-active .training-toast{
+ z-index:20!important;
+}
+body.training-active .training-weapon{
+ z-index:10!important;
+}
+body.training-active .casing-layer,
+body.training-active .spent-casing{
+ z-index:8!important;
+}
