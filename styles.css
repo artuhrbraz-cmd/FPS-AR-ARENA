@@ -1805,3 +1805,15 @@ body.training-active .spent-casing{
 .operator-ai-actions button:disabled{opacity:.5}
 .operator-ai-disclaimer{display:block;margin-top:9px;color:#7891a1;font-size:9px;line-height:1.35}
 @media(max-width:700px){.operator-ai-panel{right:12px;bottom:12px;width:min(310px,calc(100vw - 24px));padding:12px}.operator-ai-message{font-size:12px;min-height:32px}}
+
+
+/* BUILD 0.6.120 — garantir painel do Operador visível no palco do menu. */
+#home.active .operator-ai-panel{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ position:absolute!important;right:clamp(12px,2.2vw,30px)!important;bottom:clamp(14px,2.5vh,28px)!important;
+ z-index:9999!important;width:min(340px,calc(100% - 24px))!important;
+ max-height:42vh;overflow:auto;pointer-events:auto!important;
+}
+@media(max-width:760px){
+ #home.active .operator-ai-panel{right:10px!important;bottom:10px!important;width:min(300px,calc(100% - 20px))!important;max-height:38vh;padding:11px!important}
+}
