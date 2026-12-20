@@ -1866,3 +1866,7 @@ body:not(.bomb-mode-active) #training .training-weapon{left:auto!important;right
 
 /* BUILD 0.6.132 — centraliza horizontalmente a arma somente na Sala de Teste */
 body:not(.bomb-mode-active) #training .training-weapon{left:50%!important;right:auto!important;transform:translateX(-50%)!important;}
+
+
+/* BUILD 0.6.133 — clarão do disparo ligeiramente à direita e abaixo na Sala de Teste */
+body.training-active:not(.bomb-mode-active) .shot-flash{left:49.5%!important;bottom:35vh!important;}
