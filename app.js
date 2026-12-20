@@ -167,7 +167,7 @@ async function enterTraining(){
 }
 $('trainingBtn').onclick=enterTraining;
 function stopTraining(){
- bombMode=false;clearInterval(bombClock);clearTimeout(bombScanTimer);stopBombDisarmHold();document.body.classList.remove('bomb-briefing-active');$('bombBriefing').hidden=true;$('bombMissionHud').hidden=true;$('bombResult').hidden=true;$('disarmBtn').hidden=true;$('bombOutlineDisarm').hidden=true;$('bombOutlineDestroy').hidden=true;
+ bombMode=false;clearInterval(bombClock);clearTimeout(bombScanTimer);stopBombDisarmHold();document.body.classList.remove('bomb-briefing-active','bomb-mode-active');$('bombBriefing').hidden=true;$('bombMissionHud').hidden=true;$('bombResult').hidden=true;$('disarmBtn').hidden=true;$('bombOutlineDisarm').hidden=true;$('bombOutlineDestroy').hidden=true;
  stopAutoFire();stopPresenceDetection();setTacticalVision(false);
  clearTimeout(targetRespawnTimer);clearTimeout(reloadTimer);reloading=false;targetActive=false;
  if(cameraStream){cameraStream.getTracks().forEach(t=>t.stop());cameraStream=null;}
@@ -315,7 +315,7 @@ function openBombBriefing(){
 }
 $('soloBombBtn')?.addEventListener('click',openBombBriefing);
 async function startBombMatch(){
- $('bombBriefing').hidden=true;$('bombBriefing').classList.remove('ready');document.body.classList.remove('bomb-briefing-active');bombMode=true;
+ $('bombBriefing').hidden=true;$('bombBriefing').classList.remove('ready');document.body.classList.remove('bomb-briefing-active');document.body.classList.add('bomb-mode-active');bombMode=true;
  bombTargets={disarm:{done:0,progress:0,completed:[],current:null,misses:0},destroy:{done:0,hp:100,completed:[],current:null,misses:0}};bombDetections={disarm:null,destroy:null};
  $('bombMilestone').hidden=true;clearTimeout(window.bombMilestoneTimer);bombTimeLeft=180;bombHoldActive=false;
  targetActive=false;clearInterval(bombClock);clearTimeout(bombScanTimer);
@@ -418,7 +418,7 @@ function updateBombProgress(){
  $('bombMissionTarget').textContent='VERMELHAS · DESARMAR '+bombTargets.disarm.done+'/'+BOMB_REQUIRED+'  |  AMARELAS · DESTRUIR '+bombTargets.destroy.done+'/'+BOMB_REQUIRED;
 }
 function finishBombMission(won,message){
- if(!bombMode)return;bombMode=false;clearInterval(bombClock);clearTimeout(bombScanTimer);stopBombDisarmHold();stopAutoFire();
+ if(!bombMode)return;bombMode=false;document.body.classList.remove('bomb-mode-active');clearInterval(bombClock);clearTimeout(bombScanTimer);stopBombDisarmHold();stopAutoFire();
  $('bombResultTitle').textContent=won?'MISSÃO CONCLUÍDA':'MISSÃO FALHOU';$('bombResultText').textContent=message;
  $('bombResult').hidden=false;$('disarmBtn').hidden=true;$('bombMissionHud').hidden=true;$('bombOutlineDisarm').hidden=true;$('bombOutlineDestroy').hidden=true;
  if(won){tone(880,.2,'sine',.12,350);toast('SEIS BOMBAS NEUTRALIZADAS!');}else toast('MISSÃO ENCERRADA');
